@@ -6,7 +6,7 @@
   "commit": "81e513a4a7a75a3248574740a5676e96f79bb0fa",
   "backend": "ibm_kingston"
  },
- "status": "Committed before any QPU job was submitted. No data had been seen.",
+ "status": "Committed AFTER the two QPU jobs were submitted (jobs.jsonl: dc679sqnj2vs73dmd1hg L0, dc679tlhdvas73bs1m20 L1, submitted 2026-11-29T18:54Z) but BEFORE any result was retrieved: no results/hardware/raw/ directory, no hw_results.csv, h6_retrieve.py never run on these jobs. This status line was corrected in a separate commit; the metrics, tests and thresholds are unchanged from commit 9b70d02.",
  "rules": [
   "Every test below is reported regardless of outcome.",
   "No test is added, dropped, or re-thresholded after data are seen.",
