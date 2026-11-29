@@ -1,4 +1,3 @@
-model,scenarios,circuits,cal_circuits,distinct_layouts,jobs,shots,shot_s,overhead_s,total_s
-nominal,3,24,8,4,2,4096,33.808384000000004,20.0,53.808384000000004
-conservative,3,24,8,4,2,4096,131.072,20.0,151.072
-"conservative, one job per circuit",3,24,8,4,32,4096,131.072,320.0,451.072
+model,main_circuits,cal_circuits,jobs,shots,conservative_qpu_s,total_s
+conservative (budget),42,4,2,4096,208.416,208.416
+nominal (ibm_kingston frozen layout),42,4,2,4096,208.416,68.704831488

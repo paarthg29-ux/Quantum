@@ -1,6 +1,4 @@
-backend fake_kingston: default rep_delay 250 us, measure 2.28 us; circuit durations 7.1-8.1 us
-       nominal: 24 circuits + 8 readout-cal (4 layouts) x 4096 shots in 2 jobs: shots 34 s + overhead 20 s = 54 s (0.90 min)
-  conservative: 24 circuits + 8 readout-cal (4 layouts) x 4096 shots in 2 jobs: shots 131 s + overhead 20 s = 151 s (2.52 min)
-  sensitivity, one job per circuit: 451 s (7.52 min)
-
-conservative total 151 s <= 480 s budget: FITS (329 s headroom); no cut needed.
+plan: 42 circuits (2 levels x 7 arms x 3 scenarios) + 4 readout-calibration circuits, 4096 shots each, 2 jobs
+  conservative (1 ms/shot + 10 s/job): 208 s (3.47 min)
+  nominal on ibm_kingston (rep_delay 250 us + circuit + measure, 10 s/job): 69 s
+conservative 208 s <= 480 s budget: FITS (272 s headroom); also under h5's 300 s submission limit

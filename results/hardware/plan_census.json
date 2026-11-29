@@ -1,0 +1,1406 @@
+{
+"0": [
+{
+"scenario": 0,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 1,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 2,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 3,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 4,
+"n_ground": 1,
+"D": 0,
+"F": 1,
+"C-milp": 0
+},
+{
+"scenario": 5,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 2
+},
+{
+"scenario": 6,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 7,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 8,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 2
+},
+{
+"scenario": 9,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 10,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 11,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 12,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 13,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 14,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 15,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 16,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 17,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 18,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 19,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 20,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 21,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 22,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 23,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 24,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 25,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 2
+},
+{
+"scenario": 26,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 27,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 28,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 29,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 2
+},
+{
+"scenario": 30,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 31,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 32,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 33,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 34,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 35,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 36,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 2
+},
+{
+"scenario": 37,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 38,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 39,
+"n_ground": 1,
+"D": 0,
+"F": 1,
+"C-milp": 0
+},
+{
+"scenario": 40,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 41,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 42,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 43,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 44,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 45,
+"n_ground": 1,
+"D": 2,
+"F": 4,
+"C-milp": 1
+},
+{
+"scenario": 46,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 47,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 48,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 49,
+"n_ground": 1,
+"D": 1,
+"F": 1,
+"C-milp": 0
+},
+{
+"scenario": 50,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 51,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 52,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 53,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 54,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 55,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 56,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 57,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 58,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 59,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 60,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 61,
+"n_ground": 1,
+"D": 1,
+"F": 1,
+"C-milp": 0
+},
+{
+"scenario": 62,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 63,
+"n_ground": 1,
+"D": 2,
+"F": 4,
+"C-milp": 1
+},
+{
+"scenario": 64,
+"n_ground": 1,
+"D": 1,
+"F": 1,
+"C-milp": 0
+},
+{
+"scenario": 65,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 2
+},
+{
+"scenario": 66,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 67,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 68,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 69,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 70,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 71,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 72,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 73,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 74,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 75,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 76,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 2
+},
+{
+"scenario": 77,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 78,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 79,
+"n_ground": 1,
+"D": 4,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 80,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 81,
+"n_ground": 1,
+"D": 0,
+"F": 1,
+"C-milp": 0
+},
+{
+"scenario": 82,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 83,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 84,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 85,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 2
+},
+{
+"scenario": 86,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 87,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 2
+},
+{
+"scenario": 88,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 89,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 90,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 2
+},
+{
+"scenario": 91,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 92,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 93,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 94,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 95,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 96,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 97,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 98,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 99,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+}
+],
+"1": [
+{
+"scenario": 0,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 1,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 2,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 3,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 4,
+"n_ground": 2,
+"D": 6,
+"F": 7,
+"C-milp": 2
+},
+{
+"scenario": 5,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 6,
+"n_ground": 2,
+"D": 3,
+"F": 4,
+"C-milp": 1
+},
+{
+"scenario": 7,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 8,
+"n_ground": 2,
+"D": 3,
+"F": 4,
+"C-milp": 1
+},
+{
+"scenario": 9,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 10,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 11,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 12,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 13,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 14,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 15,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 16,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 17,
+"n_ground": 2,
+"D": 3,
+"F": 4,
+"C-milp": 1
+},
+{
+"scenario": 18,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 19,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 20,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 21,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 22,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 23,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 24,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 25,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 26,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 27,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 28,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 29,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 30,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 31,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 32,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 33,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 34,
+"n_ground": 2,
+"D": 2,
+"F": 4,
+"C-milp": 2
+},
+{
+"scenario": 35,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 36,
+"n_ground": 2,
+"D": 3,
+"F": 4,
+"C-milp": 1
+},
+{
+"scenario": 37,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 38,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 39,
+"n_ground": 2,
+"D": 6,
+"F": 7,
+"C-milp": 2
+},
+{
+"scenario": 40,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 41,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 42,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 43,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 44,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 45,
+"n_ground": 1,
+"D": 2,
+"F": 4,
+"C-milp": 1
+},
+{
+"scenario": 46,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 47,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 48,
+"n_ground": 2,
+"D": 2,
+"F": 4,
+"C-milp": 2
+},
+{
+"scenario": 49,
+"n_ground": 1,
+"D": 1,
+"F": 1,
+"C-milp": 0
+},
+{
+"scenario": 50,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 51,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 52,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 53,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 54,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 55,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 56,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 57,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 58,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 59,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 60,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 61,
+"n_ground": 1,
+"D": 1,
+"F": 1,
+"C-milp": 0
+},
+{
+"scenario": 62,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 63,
+"n_ground": 1,
+"D": 2,
+"F": 4,
+"C-milp": 1
+},
+{
+"scenario": 64,
+"n_ground": 1,
+"D": 1,
+"F": 1,
+"C-milp": 0
+},
+{
+"scenario": 65,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 66,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 67,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 68,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 69,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 70,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 71,
+"n_ground": 1,
+"D": 2,
+"F": 2,
+"C-milp": 1
+},
+{
+"scenario": 72,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 73,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 74,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 75,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 76,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 77,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 78,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 79,
+"n_ground": 1,
+"D": 4,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 80,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 81,
+"n_ground": 2,
+"D": 6,
+"F": 7,
+"C-milp": 2
+},
+{
+"scenario": 82,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 83,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 84,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 85,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 86,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 87,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 88,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 89,
+"n_ground": 1,
+"D": 0,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 90,
+"n_ground": 1,
+"D": 2,
+"F": 3,
+"C-milp": 1
+},
+{
+"scenario": 91,
+"n_ground": 2,
+"D": 2,
+"F": 4,
+"C-milp": 2
+},
+{
+"scenario": 92,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 93,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 94,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 95,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 96,
+"n_ground": 1,
+"D": 1,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 97,
+"n_ground": 1,
+"D": 1,
+"F": 2,
+"C-milp": 0
+},
+{
+"scenario": 98,
+"n_ground": 1,
+"D": 3,
+"F": 3,
+"C-milp": 0
+},
+{
+"scenario": 99,
+"n_ground": 2,
+"D": 5,
+"F": 7,
+"C-milp": 2
+}
+]
+}

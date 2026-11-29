@@ -1,0 +1,6 @@
+ibm_kingston L0: frozen initial_layout [109, 110, 118, 108, 128, 106, 105, 107, 97, 129] (opt 3, seed 7; C-milp best CZ 105, CZ depth 45)
+   CZ per arm (over 3 scenarios): A [106], B [106], C-milp [106], C-oracle [106], D [106], E [106], F [106]
+   measured qubits: identical for all 21 circuits; union of 10 qubits [97, 105, 106, 107, 108, 109, 110, 118, 128, 129]
+ibm_kingston L1: frozen initial_layout [87, 97, 108, 107, 109, 110, 88, 91, 89, 90, 98, 111] (opt 3, seed 5; C-milp best CZ 143, CZ depth 42)
+   CZ per arm (over 3 scenarios): A [141], B [143], C-milp [143], C-oracle [143], D [143], E [143], F [143]
+   measured qubits: identical for all 21 circuits; union of 12 qubits [87, 88, 89, 90, 91, 97, 98, 107, 108, 109, 110, 111]

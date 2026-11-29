@@ -15,12 +15,15 @@
     by default (--l2-seeds to change); its spread is the binomial SE.
 (c) (a) vs (b): error of the model, and the effective s_eff that would make
     the model exact, s_eff = (r_aer - r_unif) / (r_ideal - r_unif).
-(d) Break-even s*. With a common s for every arm the model mixes each arm's
-    distribution with the SAME uniform one, so P_X(s) - P_E(s) = s (P1_X - P1_E)
-    never changes sign: in this model noise never makes a warm start worse
-    than arm E, at any s > 0 (s*_same = 0). The operational break-even is
-    therefore against arm E on an ideal device: the s at which arm X's noisy
-    best-of-1024 falls to arm E's ideal best-of-1024,
+(d) Detectability threshold s*_X. With a common s for every arm the model
+    mixes each arm's distribution with the SAME uniform one, so
+    P_X(s) - P_E(s) = s (P_X - P_E) never changes sign. s*_X is therefore the
+    noise level below which the difference to arm E can no longer be RESOLVED:
+    the smallest s with s |P_X - P_E| >= 3 sqrt(var_X + var_E), per-shot P_opt,
+    N = 4096 shots per circuit, binomial variances at the noisy probabilities.
+    Computed per scenario (the hardware compares arms within a scenario).
+    SUPERSEDED definition (still printed in noise_summary.csv as s_star): the
+    s at which arm X's noisy best-of-1024 falls to arm E's ideal best-of-1024,
         s* = (P1_E - u) / (P1_X - u),     u = g / 2^n,
     (best-of-K is monotone in P1, so the K = 1024 equation reduces to this),
     on the scenario-mean P1 per (level, arm). An arm with P1_X <= P1_E has no
@@ -104,6 +107,18 @@ def run_aer(backend, settings, l2_seeds):
                           f"({out['method']})", flush=True)
 
 
+N_DETECT = 4096
+
+
+def detect_threshold(p_x, p_e, u, n=N_DETECT, z=3.0):
+    """Smallest s in (0, 1] with s |p_x - p_e| >= z sqrt(var_x + var_e), var = P(s)(1 - P(s)) / n,
+    P(s) = s p + (1 - s) u (global depolarising). inf if not reached at s = 1."""
+    s = np.linspace(1e-5, 1.0, 100_000)
+    px, pe = s * p_x + (1 - s) * u, s * p_e + (1 - s) * u
+    ok = s * abs(p_x - p_e) >= z * np.sqrt((px * (1 - px) + pe * (1 - pe)) / n)
+    return float(s[np.argmax(ok)]) if ok.any() else float("inf")
+
+
 def sigmoid(z):
     return 1.0 / (1.0 + np.exp(-z))
 
@@ -171,7 +186,21 @@ def analyse(backend, settings):
                              ideal_ratio=m("ideal_ratio"), dep_ratio=m("dep_ratio"), aer_ratio=m("aer_ratio"),
                              ideal_P1=m("ideal_P1"), dep_P1=m("dep_P1"), aer_P1=m("aer_P1"),
                              ideal_P1024=m("ideal_P1024"), dep_P1024=m("dep_P1024"), aer_P1024=m("aer_P1024")))
-    # (d) break-even vs arm E on an ideal device, on scenario-mean P1 (u = mean g / 2^n)
+    # (d) detectability threshold, per scenario, then summarised per (level, arm)
+    byk = {(r["level"], r["arm"], r["scenario"]): r for r in rows}
+    for r in rows:
+        e = byk[(r["level"], "E", r["scenario"])]
+        u = r["n_ground"] / 2 ** r["n"]
+        r["s_detect"] = detect_threshold(r["ideal_P1"], e["ideal_P1"], u) if r["arm"] != "E" else float("nan")
+        r["sign_vs_E"] = "" if r["arm"] == "E" else ("X>E" if r["ideal_P1"] > e["ideal_P1"] else "X<E")
+    H.write_csv(H.OUT / "noise_runs.csv", rows)
+    for r in summ:
+        ss = [x["s_detect"] for x in rows if x["level"] == r["level"] and x["arm"] == r["arm"]]
+        sg = [x["sign_vs_E"] for x in rows if x["level"] == r["level"] and x["arm"] == r["arm"]]
+        r["s_detect_per_scenario"] = json.dumps([round(v, 4) if np.isfinite(v) else None for v in ss])
+        r["sign_vs_E_per_scenario"] = json.dumps(sg)
+        r["s_detect_median"] = float(np.median([v if np.isfinite(v) else np.inf for v in ss])) if r["arm"] != "E" else float("nan")
+    # SUPERSEDED break-even (kept for the record): arm X noisy = arm E ideal, on scenario-mean P1
     for r in summ:
         e = next(x for x in summ if x["level"] == r["level"] and x["arm"] == "E")
         u = float(np.mean([x["n_ground"] / 2 ** x["n"] for x in rows if x["level"] == r["level"]]))
@@ -214,13 +243,18 @@ def analyse(backend, settings):
                       f"(median over arms except F) {np.median(sp):.3f} | s_eff from Aer ratio "
                       f"{np.mean([r['s_eff'] for r in pts]):.3f}")
 
-    print("\n(d) break-even s*: arm X's noisy best-of-1024 = arm E's IDEAL best-of-1024 (scenario-mean P1).")
-    print("    Same-s comparison (X and E both noisy at one s): s*_same = 0, the model never reverses the order.")
+    print(f"\n(d) detectability threshold s*_X: smallest s with s |P_X - P_E| >= 3 sqrt(var_X + var_E), per-shot "
+          f"P_opt, N = {N_DETECT} shots per circuit, binomial variances at the noisy P(s) = s P + (1 - s) u.")
+    print("    Per scenario (3 representative scenarios); 'never' = not detectable even at s = 1; sign = X vs E.")
     for r in summ:
         if r["arm"] != "E":
-            txt = f"{r['s_star']:.4f}" if np.isfinite(r["s_star"]) else "  --  "
-            print(f"  {r['level']} {r['arm']:>8}: s* {txt}  (device s_model {r['s_model']:.3f}) "
-                  f"{r['s_star_note'] or r['s_device_vs_s_star']}")
+            ss = json.loads(r["s_detect_per_scenario"])
+            sg = json.loads(r["sign_vs_E_per_scenario"])
+            cells = ", ".join(f"{'never' if v is None else f'{v:.3f}'} ({g})" for v, g in zip(ss, sg))
+            med = r["s_detect_median"]
+            verdict = ("detectable on device" if med <= r["s_model"] else "NOT detectable on device (median)")
+            print(f"  {r['level']} {r['arm']:>8}: median {'never' if not np.isfinite(med) else f'{med:.3f}'} | "
+                  f"{cells} | device s_model {r['s_model']:.3f}: {verdict}")
     H.write_csv(H.OUT / "noise_summary.csv", summ)
 
     print("\n(e) band share: logistic LS fit of P_opt on log10(overlap0 / m_e05), all arms x levels x scenarios")

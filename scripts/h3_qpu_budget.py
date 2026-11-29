@@ -1,112 +1,83 @@
 """QPU-time budget for the planned hardware run (estimate only, no QPU calls).
 
-Plan: L0 and L1 x arms A, C-milp, D, F x 3 representative scenarios, 4096
-shots per circuit, plus readout-calibration circuits, on a Heron device.
+Plan (scripts/h_plan.py): L0 and L1 x arms A, B, C-milp, C-oracle, D, E, F x
+3 dose-span scenarios = 42 circuits at 4096 shots, plus one tensored readout
+calibration pair (all |0>, all |1>) per level on the frozen layout = 4
+circuits; one SamplerV2 job per level (2 jobs).
 
-Timing model (IBM "quantum seconds" are dominated by the shot loop and a
-per-job overhead):
-    per shot  = rep_delay + circuit duration + measurement
-                nominal:      the backend's default rep_delay (250 us) + the
-                              scheduled duration of the transpiled circuit
-                              (h1's best settings) + measure
-                CONSERVATIVE: 1.0 ms per shot, flat (~4x nominal; covers
-                              reset, longer rep_delay, compile-time and
-                              classical latency)
-    per job   = 10 s overhead (conservative); circuits of one level are
-                submitted as ONE Sampler job (one PUB per circuit)
-    readout calibration: 2 circuits (all |0>, all |1>) per distinct
-                physical layout, 4096 shots each. Layouts are read off the
-                transpiled circuits; fixing one initial_layout per level
-                (recommended) makes it 2 per level.
-Budget: 8 minutes. If the conservative total exceeds it, cut scenarios first
-(3 -> 2 -> 1), then shots (4096 -> 2048 -> 1024).
+Timing model:
+  CONSERVATIVE (the budget):  1.0 ms per shot flat (~4x nominal) + 10 s per job
+  nominal (for reference):    per shot = rep_delay (backend default, 250 us)
+                              + scheduled circuit duration on the frozen layout
+                              + measurement, + 10 s per job
+Budget: 8 min (h5 additionally refuses to submit above 300 s conservative).
+If the conservative total exceeded it: cut scenarios first, then shots.
 
-    python scripts/h3_qpu_budget.py  -> results/hardware/qpu_budget.csv
+    python scripts/h3_qpu_budget.py [--backend ibm_kingston]   -> results/hardware/qpu_budget.csv
 """
 
+import argparse
+import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import h_common as H  # noqa: E402
+import h_plan as P  # noqa: E402
 
-PLAN_LEVELS, PLAN_ARMS, SHOTS = (0, 1), ("A", "C-milp", "D", "F"), 4096
-CONSERVATIVE_SHOT_S, JOB_OVERHEAD_S, BUDGET_S = 1.0e-3, 10.0, 8 * 60
-CAL_PER_LAYOUT = 2
-
-
-def circuits(backend):
-    """[(level, arm, scenario, duration_s, layout)] for the plan, transpiled with h1's best settings."""
-    import csv
-
-    from qiskit.transpiler import generate_preset_pass_manager
-
-    from qguc.hardware.build import to_qiskit
-
-    with (H.OUT / "transpile.csv").open() as f:
-        best = {(int(r["level"][1:]), r["arm"]): r for r in csv.DictReader(f)}
-    angles, out = H.load_angles(), []
-    for level in PLAN_LEVELS:
-        for scen in H.scenarios(level):
-            pb = H.problem(level, scen)
-            for arm in PLAN_ARMS:
-                st, rec = best[(level, arm)], angles[(level, arm, scen)]
-                tq = generate_preset_pass_manager(optimization_level=int(st["best_opt_level"]), backend=backend,
-                                                  seed_transpiler=int(st["best_seed"])).run(
-                    to_qiskit(pb, arm, rec["gammas"], rec["betas"], c=rec["c"]))
-                layout = tuple(tq.layout.final_index_layout())
-                out.append((level, arm, scen, tq.estimate_duration(backend.target, unit="s"), layout))
-    return out
-
-
-def total(circs, n_scen, shots, per_shot, rep_delay, measure_s):
-    """Seconds for the plan restricted to the first n_scen scenarios per level."""
-    keep = [c for c in circs if H.scenarios(c[0]).index(c[2]) < n_scen]
-    layouts = {(c[0], c[4]) for c in keep}
-    n_cal = CAL_PER_LAYOUT * len(layouts)
-    if per_shot is None:  # nominal: per-circuit duration
-        shot_s = sum(shots * (rep_delay + d + measure_s) for *_, d, _ in keep)
-        shot_s += n_cal * shots * (rep_delay + measure_s)
-    else:
-        shot_s = (len(keep) + n_cal) * shots * per_shot
-    jobs = len({c[0] for c in keep})
-    return dict(circuits=len(keep), cal_circuits=n_cal, distinct_layouts=len(layouts), jobs=jobs,
-                shots=shots, shot_s=shot_s, overhead_s=jobs * JOB_OVERHEAD_S, total_s=shot_s + jobs * JOB_OVERHEAD_S)
+BUDGET_S, H5_LIMIT_S = 8 * 60, 300
 
 
 def main():
-    backend = H.fake_backend()
-    rep_delay = float(backend.configuration().default_rep_delay)
-    measure_s = max(p.duration for p in backend.target["measure"].values() if p is not None and p.duration)
-    circs = circuits(backend)
-    print(f"backend {backend.name}: default rep_delay {rep_delay * 1e6:.0f} us, measure {measure_s * 1e6:.2f} us; "
-          f"circuit durations {min(c[3] for c in circs) * 1e6:.1f}-{max(c[3] for c in circs) * 1e6:.1f} us")
-    rows = []
-    for label, per_shot in (("nominal", None), ("conservative", CONSERVATIVE_SHOT_S)):
-        r = total(circs, 3, SHOTS, per_shot, rep_delay, measure_s)
-        rows.append(dict(model=label, scenarios=3, **r))
-        print(f"  {label:>12}: {r['circuits']} circuits + {r['cal_circuits']} readout-cal ({r['distinct_layouts']} "
-              f"layouts) x {SHOTS} shots in {r['jobs']} jobs: shots {r['shot_s']:.0f} s + overhead "
-              f"{r['overhead_s']:.0f} s = {r['total_s']:.0f} s ({r['total_s'] / 60:.2f} min)")
-    # sensitivity: every circuit its own job, fixed-layout calibration not possible
-    worst = total(circs, 3, SHOTS, CONSERVATIVE_SHOT_S, rep_delay, measure_s)
-    n_jobs = worst["circuits"] + worst["cal_circuits"]
-    worst.update(jobs=n_jobs, overhead_s=n_jobs * JOB_OVERHEAD_S, total_s=worst["shot_s"] + n_jobs * JOB_OVERHEAD_S)
-    rows.append(dict(model="conservative, one job per circuit", scenarios=3, **worst))
-    print(f"  sensitivity, one job per circuit: {worst['total_s']:.0f} s ({worst['total_s'] / 60:.2f} min)")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--backend", default="ibm_kingston")
+    args = ap.parse_args()
+    size = P.plan_size()
+    rows = [dict(model="conservative (budget)", **size, total_s=size["conservative_qpu_s"])]
+    print(f"plan: {size['main_circuits']} circuits ({len(P.PLAN_LEVELS)} levels x {len(P.PLAN_ARMS)} arms x "
+          f"{len(P.plan_scenario_ids())} scenarios) + {size['cal_circuits']} readout-calibration circuits, "
+          f"{size['shots']} shots each, {size['jobs']} jobs")
+    print(f"  conservative (1 ms/shot + 10 s/job): {size['conservative_qpu_s']:.0f} s "
+          f"({size['conservative_qpu_s'] / 60:.2f} min)")
 
-    cons = rows[1]
-    if cons["total_s"] <= BUDGET_S:
-        print(f"\nconservative total {cons['total_s']:.0f} s <= {BUDGET_S} s budget: FITS "
-              f"({BUDGET_S - cons['total_s']:.0f} s headroom); no cut needed.")
+    fl = H.OUT / f"frozen_layout_{args.backend}.json"
+    if fl.exists():
+        from qiskit_ibm_runtime import QiskitRuntimeService
+
+        backend = QiskitRuntimeService().backend(args.backend)
+        rep = json.loads(fl.read_text())
+        rep_delay = float(backend.configuration().default_rep_delay)
+        meas = max(p.duration for p in backend.target["measure"].values() if p is not None and p.duration)
+        shot_s = 0.0
+        for level in P.PLAN_LEVELS:
+            fr = rep["levels"][str(level)]
+            for scen in P.plan_scenario_ids():
+                for arm in P.PLAN_ARMS:
+                    tq = P.transpile_frozen(P.logical_circuit(level, arm, scen), backend, fr)
+                    shot_s += P.SHOTS * (rep_delay + tq.estimate_duration(backend.target, unit="s") + meas)
+            shot_s += 2 * P.SHOTS * (rep_delay + meas)
+        nominal = shot_s + size["jobs"] * P.JOB_OVERHEAD_S
+        rows.append(dict(model=f"nominal ({backend.name} frozen layout)", **size, total_s=nominal))
+        print(f"  nominal on {backend.name} (rep_delay {rep_delay * 1e6:.0f} us + circuit + measure, 10 s/job): "
+              f"{nominal:.0f} s")
     else:
-        print(f"\nconservative total {cons['total_s']:.0f} s exceeds {BUDGET_S} s; cutting scenarios first, then shots:")
-        for n_scen, shots in ((2, SHOTS), (1, SHOTS), (1, 2048), (1, 1024)):
-            r = total(circs, n_scen, shots, CONSERVATIVE_SHOT_S, rep_delay, measure_s)
-            rows.append(dict(model=f"cut: {n_scen} scenarios, {shots} shots", scenarios=n_scen, **r))
-            print(f"  {n_scen} scenario(s), {shots} shots: {r['total_s']:.0f} s")
-            if r["total_s"] <= BUDGET_S:
-                print("  -> fits")
+        print(f"  (nominal skipped: {fl.name} missing; run scripts/h3b_frozen_layout.py)")
+
+    cons = size["conservative_qpu_s"]
+    if cons <= BUDGET_S:
+        print(f"conservative {cons:.0f} s <= {BUDGET_S} s budget: FITS ({BUDGET_S - cons:.0f} s headroom); "
+              f"{'also' if cons <= H5_LIMIT_S else 'but NOT'} under h5's {H5_LIMIT_S} s submission limit")
+    else:
+        print("conservative total exceeds the budget; cuts (scenarios first, then shots):")
+        n_s = len(P.plan_scenario_ids())
+        n_per = len(P.PLAN_LEVELS) * len(P.PLAN_ARMS)
+        for k, shots in [(k, P.SHOTS) for k in range(n_s - 1, 0, -1)] + [(1, 2048), (1, 1024)]:
+            t = P.conservative_qpu_seconds(n_per * k + size["cal_circuits"], shots, size["jobs"])
+            rows.append(dict(model=f"cut: {k} scenarios, {shots} shots", main_circuits=n_per * k,
+                             cal_circuits=size["cal_circuits"], jobs=size["jobs"], shots=shots,
+                             conservative_qpu_s=t, total_s=t))
+            print(f"  {k} scenario(s), {shots} shots: {t:.0f} s")
+            if t <= BUDGET_S:
                 break
     H.write_csv(H.OUT / "qpu_budget.csv", rows)
 

@@ -38,29 +38,29 @@ backend fake_kingston: median ['cz'] error e2 = 1.828e-03, median readout error 
   L1: s_model 0.683 | s_eff from Aer P_opt (median over arms except F) 0.772 | s_eff from Aer ratio 0.933
   L2: s_model 0.477 | s_eff from Aer P_opt (median over arms except F) 0.522 | s_eff from Aer ratio 0.912
 
-(d) break-even s*: arm X's noisy best-of-1024 = arm E's IDEAL best-of-1024 (scenario-mean P1).
-    Same-s comparison (X and E both noisy at one s): s*_same = 0, the model never reverses the order.
-  L0        A: s*   --    (device s_model 0.749) never helps: below arm E even noiseless
-  L0        B: s* 0.2796  (device s_model 0.749) helps on device
-  L0   C-milp: s* 0.2230  (device s_model 0.749) helps on device
-  L0 C-oracle: s* 0.4410  (device s_model 0.749) helps on device
-  L0        D: s*   --    (device s_model 0.749) never helps: below arm E even noiseless
-  L0    D-dem: s*   --    (device s_model 0.749) never helps: below arm E even noiseless
-  L0        F: s*   --    (device s_model 0.749) never helps: below arm E even noiseless
-  L1        A: s*   --    (device s_model 0.685) never helps: below arm E even noiseless
-  L1        B: s* 0.1514  (device s_model 0.683) helps on device
-  L1   C-milp: s* 0.1100  (device s_model 0.683) helps on device
-  L1 C-oracle: s* 0.1874  (device s_model 0.683) helps on device
-  L1        D: s* 0.9349  (device s_model 0.683) does NOT help on device
-  L1    D-dem: s* 0.6147  (device s_model 0.683) helps on device
-  L1        F: s*   --    (device s_model 0.683) never helps: below arm E even noiseless
-  L2        A: s*   --    (device s_model 0.477) never helps: below arm E even noiseless
-  L2        B: s* 0.1165  (device s_model 0.477) helps on device
-  L2   C-milp: s* 0.0808  (device s_model 0.477) helps on device
-  L2 C-oracle: s* 0.2220  (device s_model 0.477) helps on device
-  L2        D: s* 0.4834  (device s_model 0.477) does NOT help on device
-  L2    D-dem: s* 0.2787  (device s_model 0.477) helps on device
-  L2        F: s*   --    (device s_model 0.477) never helps: below arm E even noiseless
+(d) detectability threshold s*_X: smallest s with s |P_X - P_E| >= 3 sqrt(var_X + var_E), per-shot P_opt, N = 4096 shots per circuit, binomial variances at the noisy P(s) = s P + (1 - s) u.
+    Per scenario (3 representative scenarios); 'never' = not detectable even at s = 1; sign = X vs E.
+  L0        A: median 0.205 | 0.062 (X<E), never (X>E), 0.205 (X<E) | device s_model 0.749: detectable on device
+  L0        B: median 0.055 | 0.262 (X>E), 0.055 (X>E), 0.017 (X>E) | device s_model 0.749: detectable on device
+  L0   C-milp: median 0.042 | 0.104 (X>E), 0.042 (X>E), 0.013 (X>E) | device s_model 0.749: detectable on device
+  L0 C-oracle: median 0.098 | 0.098 (X<E), 0.530 (X>E), 0.017 (X>E) | device s_model 0.749: detectable on device
+  L0        D: median 0.171 | 0.046 (X<E), 0.171 (X>E), never (X<E) | device s_model 0.749: detectable on device
+  L0    D-dem: median 0.112 | 0.049 (X<E), 0.112 (X>E), 0.271 (X>E) | device s_model 0.749: detectable on device
+  L0        F: median 0.162 | 0.036 (X<E), never (X<E), 0.162 (X<E) | device s_model 0.749: detectable on device
+  L1        A: median never | 0.139 (X<E), never (X>E), never (X>E) | device s_model 0.685: NOT detectable on device (median)
+  L1        B: median 0.028 | 0.027 (X>E), 0.071 (X>E), 0.028 (X>E) | device s_model 0.683: detectable on device
+  L1   C-milp: median 0.021 | 0.015 (X>E), 0.051 (X>E), 0.021 (X>E) | device s_model 0.683: detectable on device
+  L1 C-oracle: median 0.201 | 0.201 (X>E), 0.318 (X>E), 0.016 (X>E) | device s_model 0.683: detectable on device
+  L1        D: median 0.135 | 0.135 (X<E), 0.125 (X>E), 0.169 (X>E) | device s_model 0.683: detectable on device
+  L1    D-dem: median 0.089 | 0.158 (X<E), 0.089 (X>E), 0.081 (X>E) | device s_model 0.683: detectable on device
+  L1        F: median never | 0.070 (X<E), never (X>E), never (X>E) | device s_model 0.683: NOT detectable on device (median)
+  L2        A: median never | never (X<E), never (X>E), never (X>E) | device s_model 0.477: NOT detectable on device (median)
+  L2        B: median 0.040 | 0.078 (X>E), 0.040 (X>E), 0.025 (X>E) | device s_model 0.477: detectable on device
+  L2   C-milp: median 0.026 | 0.034 (X>E), 0.026 (X>E), 0.019 (X>E) | device s_model 0.477: detectable on device
+  L2 C-oracle: median 0.122 | 0.122 (X>E), 0.157 (X>E), 0.058 (X>E) | device s_model 0.477: detectable on device
+  L2        D: median 0.141 | never (X<E), 0.099 (X>E), 0.141 (X>E) | device s_model 0.477: detectable on device
+  L2    D-dem: median 0.064 | never (X<E), 0.061 (X>E), 0.064 (X>E) | device s_model 0.477: detectable on device
+  L2        F: median never | 0.169 (X<E), never (X>E), never (X>E) | device s_model 0.477: NOT detectable on device (median)
 
 (e) band share: logistic LS fit of P_opt on log10(overlap0 / m_e05), all arms x levels x scenarios
   K=1024: 72 points; R^2 ideal 0.886 | Aer-noisy 0.891 | depolarising model 0.911

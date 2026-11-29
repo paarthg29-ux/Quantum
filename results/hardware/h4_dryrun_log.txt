@@ -1,0 +1,8 @@
+ibm_kingston: calibration 2026-11-29T10:20:20+00:00; L0: layout CZ err 1.39e-03 (device 1.81e-03), readout 5.68e-03 (device 1.03e-02), CZ [106], s 0.815; L1: layout CZ err 1.53e-03 (device 1.81e-03), readout 7.69e-03 (device 1.03e-02), CZ [141, 143], s 0.732; geomean s 0.772
+ibm_fez: calibration 2026-11-29T10:10:45+00:00; L0: layout CZ err 1.99e-03 (device 2.54e-03), readout 8.42e-03 (device 1.13e-02), CZ [111], s 0.736; L1: layout CZ err 2.00e-03 (device 2.54e-03), readout 8.42e-03 (device 1.13e-02), CZ [141, 143], s 0.678; geomean s 0.707
+ibm_marrakesh: calibration 2026-11-29T10:07:48+00:00; L0: layout CZ err 1.70e-03 (device 2.55e-03), readout 9.83e-03 (device 1.92e-02), CZ [103], s 0.760; L1: layout CZ err 1.66e-03 (device 2.55e-03), readout 1.57e-02 (device 1.92e-02), CZ [143], s 0.652; geomean s 0.704
+chosen: ibm_kingston (highest predicted s)
+wrote results\hardware\preregistration.json
+  predicted ranking L0: C-oracle (0.1379) > C-milp (0.1207) > D (0.1104) > B (0.0982) > A (0.0051) > F (0.0040) > E (0.0008)
+  predicted ranking L1: C-milp (0.1070) > C-oracle (0.0966) > D (0.0808) > B (0.0787) > F (0.0030) > E (0.0022) > A (0.0017)
+  band-share R^2: K=1 ideal 0.985 predicted 0.983; K=1024 ideal 0.968 predicted 0.949

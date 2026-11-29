@@ -1,0 +1,46 @@
+tied {"scenario": 7, "candidates": 9, "preferred": true, "wrong_pins": {"L0": {"D": 0, "F": 2, "C-milp": 0}, "L1": {"D": 0, "F": 2, "C-milp": 0}}, "n_ground": {"L0": 1, "L1": 1}}
+mid {"scenario": 9, "candidates": 29, "preferred": true, "wrong_pins": {"L0": {"D": 1, "F": 2, "C-milp": 0}, "L1": {"D": 1, "F": 2, "C-milp": 0}}, "n_ground": {"L0": 1, "L1": 1}}
+high {"scenario": 24, "candidates": 9, "preferred": true, "wrong_pins": {"L0": {"D": 3, "F": 3, "C-milp": 0}, "L1": {"D": 3, "F": 3, "C-milp": 0}}, "n_ground": {"L0": 1, "L1": 1}}
+  plan angles L0 s07        A: P1 0.0028
+  plan angles L0 s07        B: P1 0.3330
+  plan angles L0 s07   C-milp: P1 0.4172
+  plan angles L0 s07 C-oracle: P1 0.4405
+  plan angles L0 s07        D: P1 0.3866
+  plan angles L0 s07        E: P1 0.0001
+  plan angles L0 s07        F: P1 0.0069
+  plan angles L0 s09        A: P1 0.0085
+  plan angles L0 s09        B: P1 0.0135
+  plan angles L0 s09   C-milp: P1 0.0126
+  plan angles L0 s09 C-oracle: P1 0.0595
+  plan angles L0 s09        D: P1 0.0186
+  plan angles L0 s09        E: P1 0.0004
+  plan angles L0 s09        F: P1 0.0062
+  plan angles L0 s24        A: P1 0.0069
+  plan angles L0 s24        B: P1 0.0140
+  plan angles L0 s24   C-milp: P1 0.0135
+  plan angles L0 s24 C-oracle: P1 0.0067
+  plan angles L0 s24        D: P1 0.0002
+  plan angles L0 s24        E: P1 0.0019
+  plan angles L0 s24        F: P1 0.0008
+  plan angles L1 s07        A: P1 0.0007
+  plan angles L1 s07        B: P1 0.2921
+  plan angles L1 s07   C-milp: P1 0.4046
+  plan angles L1 s07 C-oracle: P1 0.3222
+  plan angles L1 s07        D: P1 0.3154
+  plan angles L1 s07        E: P1 0.0002
+  plan angles L1 s07        F: P1 0.0063
+  plan angles L1 s09        A: P1 0.0033
+  plan angles L1 s09        B: P1 0.0118
+  plan angles L1 s09   C-milp: P1 0.0120
+  plan angles L1 s09 C-oracle: P1 0.0675
+  plan angles L1 s09        D: P1 0.0154
+  plan angles L1 s09        E: P1 0.0025
+  plan angles L1 s09        F: P1 0.0053
+  plan angles L1 s24        A: P1 0.0025
+  plan angles L1 s24        B: P1 0.0186
+  plan angles L1 s24   C-milp: P1 0.0217
+  plan angles L1 s24 C-oracle: P1 0.0061
+  plan angles L1 s24        D: P1 0.0001
+  plan angles L1 s24        E: P1 0.0062
+  plan angles L1 s24        F: P1 0.0006
+42 plan angle records
