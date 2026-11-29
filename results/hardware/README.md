@@ -188,6 +188,11 @@ is already close to the uniform floor that noise mixes toward.
   | L0 | 109, 110, 118, 108, 128, 106, 105, 107, 97, 129 | A, B, C-milp, C-oracle, D, E, F: **106** each |
   | L1 | 87, 97, 108, 107, 109, 110, 88, 91, 89, 90, 98, 111 | A **141**; all others **143** |
 
+  **The table above is from the 10:20 UTC calibration (step 3).** Kingston recalibrated at 17:28 UTC, and
+  the pre-registration froze a new layout from that calibration. **The layout that will run is the one in
+  `preregistration.json`:** L0 = 71, 58, 70, 72, 68, 79, 93, 73, 74, 69 (109 CZ for every arm);
+  L1 = 48, 49, 51, 50, 58, 71, 47, 68, 57, 67, 69, 70 (A 141 CZ, all others 143).
+
   The measured physical qubits are identical for all 21 circuits of a level, so readout calibration is one
   tensored all-|0⟩ / all-|1⟩ pair per level. Note that pinning the layout costs 1 CZ at L0 against the free
   transpile (106 vs 105), because a fixed layout changes the pass sequence.
