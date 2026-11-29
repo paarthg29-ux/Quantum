@@ -111,7 +111,7 @@ def main():
         return
 
     head = git("rev-parse", "HEAD").stdout.strip()
-    dirty = bool(git("status", "--porcelain", "--", "scripts", "qguc").stdout.strip())
+    dirty = git("diff", "--name-only", "HEAD", "--", "scripts", "qguc").stdout.split()  # tracked files only
     sampler = SamplerV2(mode=backend)  # job mode: no session
     sampler.options.twirling.enable_gates = False
     sampler.options.twirling.enable_measure = False
@@ -122,7 +122,7 @@ def main():
         job = sampler.run(pubs, shots=pre["plan"]["shots"])
         rec = dict(job_id=job.job_id(), backend=backend.name, level=level,
                    submitted_utc=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                   git_hash=head, git_dirty=dirty, prereg_commit=prereg_commit, shots=pre["plan"]["shots"],
+                   git_hash=head, git_dirty_files=dirty, prereg_commit=prereg_commit, shots=pre["plan"]["shots"],
                    dd=bool(args.dd), twirling=False, pubs=manifest)
         with JOBS.open("a") as f:
             f.write(json.dumps(rec) + "\n")

@@ -45,6 +45,15 @@ def git(*args) -> str:
     return subprocess.run(["git", *args], cwd=H.ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
 
+def code_state() -> dict:
+    """Tracked files under scripts/ and qguc/ that differ from HEAD (untracked files ignored), and
+    whether those differences are whitespace-only (git diff -w)."""
+    files = git("diff", "--name-only", "HEAD", "--", "scripts", "qguc").split()
+    ws_only = subprocess.run(["git", "diff", "-w", "--quiet", "HEAD", "--", "scripts", "qguc"],
+                             cwd=H.ROOT).returncode == 0
+    return dict(code_dirty_files=files, code_dirty_whitespace_only=bool(files) and ws_only)
+
+
 def cz_key(target, edge):
     """The target's key for a CZ on ``edge`` (CZ is symmetric; a target may list one direction)."""
     if edge in target["cz"]:
@@ -166,7 +175,7 @@ def main():
                       for s in P.plan_scenario_ids() for a in P.PLAN_ARMS])
     doc = dict(
         created_utc=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        code_commit=git("rev-parse", "HEAD"), code_dirty=bool(git("status", "--porcelain", "--", "scripts", "qguc")),
+        code_commit=git("rev-parse", "HEAD"), **code_state(),
         backend=chosen["backend"], calibration_timestamp=chosen["calibration_timestamp"],
         plan=dict(levels=[f"L{lv}" for lv in P.PLAN_LEVELS], arms=list(P.PLAN_ARMS), scenarios=P.plan_scenarios(),
                   scenario_pool=dict(seed=H.SCEN_SEED, size=P.PLAN_POOL, n_hours=H.N_HOURS), eps=H.EPS, p=H.P,
