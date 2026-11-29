@@ -1,0 +1,71 @@
+backend: fake_kingston (FakeKingston)
+
+backend fake_kingston: median ['cz'] error e2 = 1.828e-03, median readout error e_ro = 9.521e-03
+
+(a)+(b) per level x arm, means over 3 scenarios  [ideal | depolarising model | Aer]
+           arm   cz  s_mod   s_P1  s_rat |      ratio i/d/aer      |     P_opt K=1 i/d/aer      |  P_opt K=1024 i/d/aer  
+  L0         A  106  0.749  0.866  0.932 | 0.9440 0.8975 0.9320 | 0.01323 0.01015 0.01080 | 0.9862 0.9740 0.9849
+  L0         B  106  0.749  0.754  0.926 | 0.9743 0.9202 0.9591 | 0.15730 0.11800 0.11812 | 1.0000 1.0000 1.0000
+  L0    C-milp  106  0.749  0.757  0.926 | 0.9788 0.9236 0.9634 | 0.19703 0.14774 0.14741 | 1.0000 1.0000 1.0000
+  L0  C-oracle  106  0.749  0.830  0.930 | 0.9790 0.9237 0.9643 | 0.10009 0.07517 0.07648 | 1.0000 1.0000 1.0000
+  L0         D  106  0.749  0.938  0.932 | 0.9811 0.9253 0.9668 | 0.02144 0.01630 0.02036 | 1.0000 1.0000 1.0000
+  L0     D-dem  106  0.749  0.880  0.923 | 0.9784 0.9233 0.9622 | 0.03509 0.02651 0.03109 | 1.0000 1.0000 1.0000
+  L0         E  106  0.749  0.802  0.935 | 0.9519 0.9035 0.9396 | 0.04469 0.03370 0.03434 | 0.9945 0.9879 0.9915
+  L0         F  106  0.749 -1.298  0.947 | 0.9743 0.9202 0.9632 | 0.00275 0.00231 0.00324 | 0.7103 0.7209 0.8319
+  L1         A  144  0.685  0.785  0.931 | 0.9518 0.8960 0.9398 | 0.00639 0.00446 0.00498 | 0.8251 0.7614 0.7871
+  L1         B  146  0.683  0.723  0.929 | 0.9772 0.9129 0.9636 | 0.10842 0.07408 0.07598 | 1.0000 1.0000 1.0000
+  L1    C-milp  146  0.683  0.705  0.932 | 0.9810 0.9155 0.9679 | 0.14911 0.10185 0.10337 | 1.0000 1.0000 1.0000
+  L1  C-oracle  146  0.683  0.765  0.937 | 0.9808 0.9154 0.9686 | 0.08761 0.05988 0.06268 | 1.0000 0.9996 0.9999
+  L1         D  146  0.683  0.887  0.933 | 0.9847 0.9180 0.9714 | 0.01776 0.01220 0.01573 | 1.0000 1.0000 1.0000
+  L1     D-dem  146  0.683  0.836  0.920 | 0.9799 0.9147 0.9643 | 0.02688 0.01843 0.02220 | 1.0000 1.0000 1.0000
+  L1         E  146  0.683  0.817  0.935 | 0.9524 0.8959 0.9412 | 0.01662 0.01142 0.01195 | 0.5311 0.5198 0.5275
+  L1         F  146  0.683  1.244  0.945 | 0.9801 0.9148 0.9694 | 0.00233 0.00167 0.00251 | 0.6831 0.6238 0.7324
+  L2         A  321  0.477  0.474  0.910 | 0.9740 0.8865 0.9599 | 0.00705 0.00337 0.00382 | 0.5491 0.4572 0.5092
+  L2         B  321  0.477  0.434  0.906 | 0.9868 0.8926 0.9710 | 0.07645 0.03647 0.03296 | 1.0000 1.0000 1.0000
+  L2    C-milp  321  0.477  0.450  0.913 | 0.9886 0.8935 0.9739 | 0.11014 0.05254 0.04968 | 1.0000 1.0000 1.0000
+  L2  C-oracle  321  0.477  0.490  0.916 | 0.9883 0.8933 0.9742 | 0.04012 0.01914 0.01868 | 1.0000 0.9997 0.9998
+  L2         D  321  0.477  0.577  0.913 | 0.9902 0.8942 0.9754 | 0.01843 0.00880 0.01074 | 1.0000 0.9998 0.9999
+  L2     D-dem  321  0.477  0.577  0.902 | 0.9866 0.8925 0.9701 | 0.03196 0.01525 0.01855 | 1.0000 1.0000 1.0000
+  L2         E  321  0.477  0.525  0.905 | 0.9742 0.8866 0.9591 | 0.00892 0.00426 0.00468 | 0.3518 0.3476 0.3333
+  L2         F  321  0.477  0.856  0.930 | 0.9883 0.8933 0.9763 | 0.00261 0.00125 0.00187 | 0.7284 0.5532 0.7140
+
+(c) depolarising model minus Aer, over all 72 (level, arm, scenario) points:
+          ratio: mean -0.0560, mean |.| 0.0560, max |.| 0.1133
+      P_opt K=1: mean -0.0011, mean |.| 0.0021, max |.| 0.0066
+   P_opt K=1024: mean -0.0194, mean |.| 0.0232, max |.| 0.2423
+  P_opt K=1 relative error (model - Aer) / Aer: median -9.9%, range [-52.2%, +21.0%]
+  L0: s_model 0.749 | s_eff from Aer P_opt (median over arms except F) 0.793 | s_eff from Aer ratio 0.931
+  L1: s_model 0.683 | s_eff from Aer P_opt (median over arms except F) 0.772 | s_eff from Aer ratio 0.933
+  L2: s_model 0.477 | s_eff from Aer P_opt (median over arms except F) 0.522 | s_eff from Aer ratio 0.912
+
+(d) break-even s*: arm X's noisy best-of-1024 = arm E's IDEAL best-of-1024 (scenario-mean P1).
+    Same-s comparison (X and E both noisy at one s): s*_same = 0, the model never reverses the order.
+  L0        A: s*   --    (device s_model 0.749) never helps: below arm E even noiseless
+  L0        B: s* 0.2796  (device s_model 0.749) helps on device
+  L0   C-milp: s* 0.2230  (device s_model 0.749) helps on device
+  L0 C-oracle: s* 0.4410  (device s_model 0.749) helps on device
+  L0        D: s*   --    (device s_model 0.749) never helps: below arm E even noiseless
+  L0    D-dem: s*   --    (device s_model 0.749) never helps: below arm E even noiseless
+  L0        F: s*   --    (device s_model 0.749) never helps: below arm E even noiseless
+  L1        A: s*   --    (device s_model 0.685) never helps: below arm E even noiseless
+  L1        B: s* 0.1514  (device s_model 0.683) helps on device
+  L1   C-milp: s* 0.1100  (device s_model 0.683) helps on device
+  L1 C-oracle: s* 0.1874  (device s_model 0.683) helps on device
+  L1        D: s* 0.9349  (device s_model 0.683) does NOT help on device
+  L1    D-dem: s* 0.6147  (device s_model 0.683) helps on device
+  L1        F: s*   --    (device s_model 0.683) never helps: below arm E even noiseless
+  L2        A: s*   --    (device s_model 0.477) never helps: below arm E even noiseless
+  L2        B: s* 0.1165  (device s_model 0.477) helps on device
+  L2   C-milp: s* 0.0808  (device s_model 0.477) helps on device
+  L2 C-oracle: s* 0.2220  (device s_model 0.477) helps on device
+  L2        D: s* 0.4834  (device s_model 0.477) does NOT help on device
+  L2    D-dem: s* 0.2787  (device s_model 0.477) helps on device
+  L2        F: s*   --    (device s_model 0.477) never helps: below arm E even noiseless
+
+(e) band share: logistic LS fit of P_opt on log10(overlap0 / m_e05), all arms x levels x scenarios
+  K=1024: 72 points; R^2 ideal 0.886 | Aer-noisy 0.891 | depolarising model 0.911
+  K=   1: 72 points; R^2 ideal 0.948 | Aer-noisy 0.963 | depolarising model 0.965
+  K=1, L0 only: 24 points; R^2 ideal 0.976 | Aer-noisy 0.977
+  K=1, L1 only: 24 points; R^2 ideal 0.948 | Aer-noisy 0.951
+  K=1, L2 only: 24 points; R^2 ideal 0.911 | Aer-noisy 0.884
+  note: 72% of points have ideal best-of-1024 > 0.999 (saturated)

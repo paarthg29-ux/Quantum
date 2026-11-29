@@ -13,7 +13,7 @@ dependencies = ["numpy>=1.24", "scipy>=1.10"]
 dev = ["pytest>=7"]
 
 [tool.setuptools]
-packages = ["qguc", "qguc.pure"]
+packages = ["qguc", "qguc.pure", "qguc.hardware"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

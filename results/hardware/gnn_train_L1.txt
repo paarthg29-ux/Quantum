@@ -1,0 +1,34 @@
+L1: 6 blocks x 2 h; train 300, val 50, held-out 100 scenarios; frozen point OperatingPoint(model='L2', lambda_demand=100.0, demand_bias_mw=250.0, lambda_switch=0.0, calibrated_n_hours=2)
+
+===== C-milp: labels in 3.2 s =====
+trained in 15.6 s: best epoch 5990 of 6000, val BCE 0.2267
+held-out accuracy (threshold 0.5 vs label > 0.5), mean |c - label| and the majority-class baseline accuracy, per block and hour:
+         block | h0 acc   mae  base | h1 acc   mae  base | all acc  base
+       Panipat |  0.880 0.317  0.77 |  0.800 0.278  0.62 |  0.840  0.69
+     Faridabad |  0.990 0.105  0.89 |  0.650 0.389  0.63 |  0.820  0.76
+       RGTPP-1 |  1.000 0.015  1.00 |  0.960 0.037  0.96 |  0.980  0.98
+       RGTPP-2 |  1.000 0.015  1.00 |  0.960 0.037  0.96 |  0.980  0.98
+   Yamunanagar |  0.710 0.328  0.48 |  0.780 0.332  0.44 |  0.745  0.46
+       Jhajjar |  1.000 0.001  1.00 |  1.000 0.002  1.00 |  1.000  1.00
+           ALL |  0.930 0.130  0.86 |  0.858 0.179  0.77 |  0.894  0.81
+load conditioning (2500 vs 4200 MW peak): mean |dc| = 0.417; expected committed MW rises by [1114, 1708] for load +[1166, 1694] -> PASS
+timing (1 thread): features + forward 87 us, forward only 43 us
+saved models\gnn_milp_L1.pt
+
+===== C-oracle: labels in 0.3 s =====
+trained in 12.8 s: best epoch 5993 of 6000, val BCE 0.2933
+held-out accuracy (threshold 0.5 vs label > 0.5), mean |c - label| and the majority-class baseline accuracy, per block and hour:
+         block | h0 acc   mae  base | h1 acc   mae  base | all acc  base
+       Panipat |  0.630 0.358  0.67 |  0.650 0.310  0.60 |  0.640  0.64
+     Faridabad |  0.860 0.318  0.68 |  0.550 0.463  0.45 |  0.705  0.56
+       RGTPP-1 |  0.960 0.055  0.96 |  0.930 0.049  0.93 |  0.945  0.94
+       RGTPP-2 |  0.960 0.055  0.96 |  0.930 0.049  0.93 |  0.945  0.94
+   Yamunanagar |  0.750 0.316  0.73 |  0.860 0.234  0.49 |  0.805  0.61
+       Jhajjar |  1.000 0.004  1.00 |  1.000 0.002  1.00 |  1.000  1.00
+           ALL |  0.860 0.184  0.83 |  0.820 0.184  0.73 |  0.840  0.78
+load conditioning (2500 vs 4200 MW peak): mean |dc| = 0.430; expected committed MW rises by [1366, 1667] for load +[1166, 1694] -> PASS
+timing (1 thread): features + forward 123 us, forward only 49 us
+saved models\gnn_oracle_L1.pt
+
+reference: LP relaxation (arm D) solve 2.00 ms median, build + solve 2.13 ms
+labels: mean |MILP - oracle| on held-out = 0.158; fraction of (block, hour) where they round differently = 0.169

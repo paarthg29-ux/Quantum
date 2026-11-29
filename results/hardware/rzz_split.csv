@@ -1,0 +1,4 @@
+level,n,blocks,hours,rzz_total,rzz_demand_within_hour,rzz_startup_across_hours,rzz_other
+L0,10,5,2,25,20,5,0
+L1,12,6,2,36,30,6,0
+L2,16,8,2,64,56,8,0

@@ -1,0 +1,31 @@
+backend: fake_kingston (FakeKingston), 156 qubits, 2q basis: ['cz']
+L0        A: rzz  25 | cz  106 (a2a  50, +56 routing) | cz depth  53 | depth  155 | 7.7 us | best opt 3 seed 0 | worst trial cz 125 | 0 s
+L0        B: rzz  25 | cz  106 (a2a  50, +56 routing) | cz depth  53 | depth  168 | 8.0 us | best opt 2 seed 4 | worst trial cz 125 | 0 s
+L0   C-milp: rzz  25 | cz  106 (a2a  50, +56 routing) | cz depth  53 | depth  168 | 8.0 us | best opt 2 seed 4 | worst trial cz 125 | 0 s
+L0 C-oracle: rzz  25 | cz  106 (a2a  50, +56 routing) | cz depth  53 | depth  168 | 8.0 us | best opt 2 seed 4 | worst trial cz 125 | 0 s
+L0        D: rzz  25 | cz  106 (a2a  50, +56 routing) | cz depth  53 | depth  168 | 8.1 us | best opt 2 seed 4 | worst trial cz 125 | 0 s
+L0    D-dem: rzz  25 | cz  106 (a2a  50, +56 routing) | cz depth  53 | depth  169 | 8.0 us | best opt 2 seed 4 | worst trial cz 125 | 0 s
+L0        E: rzz  25 | cz  106 (a2a  50, +56 routing) | cz depth  53 | depth  170 | 8.0 us | best opt 2 seed 4 | worst trial cz 125 | 0 s
+L0        F: rzz  25 | cz  106 (a2a  50, +56 routing) | cz depth  53 | depth  167 | 8.0 us | best opt 2 seed 4 | worst trial cz 125 | 0 s
+L1        A: rzz  36 | cz  144 (a2a  72, +72 routing) | cz depth  46 | depth  138 | 7.1 us | best opt 3 seed 0 | worst trial cz 198 | 0 s
+L1        B: rzz  36 | cz  146 (a2a  72, +74 routing) | cz depth  46 | depth  137 | 7.2 us | best opt 3 seed 1 | worst trial cz 198 | 0 s
+L1   C-milp: rzz  36 | cz  146 (a2a  72, +74 routing) | cz depth  46 | depth  136 | 7.2 us | best opt 3 seed 1 | worst trial cz 198 | 0 s
+L1 C-oracle: rzz  36 | cz  146 (a2a  72, +74 routing) | cz depth  46 | depth  136 | 7.2 us | best opt 3 seed 1 | worst trial cz 198 | 0 s
+L1        D: rzz  36 | cz  146 (a2a  72, +74 routing) | cz depth  46 | depth  136 | 7.2 us | best opt 3 seed 1 | worst trial cz 198 | 1 s
+L1    D-dem: rzz  36 | cz  146 (a2a  72, +74 routing) | cz depth  46 | depth  137 | 7.1 us | best opt 3 seed 0 | worst trial cz 198 | 0 s
+L1        E: rzz  36 | cz  146 (a2a  72, +74 routing) | cz depth  46 | depth  136 | 7.2 us | best opt 3 seed 1 | worst trial cz 198 | 1 s
+L1        F: rzz  36 | cz  146 (a2a  72, +74 routing) | cz depth  46 | depth  135 | 7.1 us | best opt 3 seed 0 | worst trial cz 198 | 0 s
+L2        A: rzz  64 | cz  321 (a2a 128, +193 routing) | cz depth  96 | depth  263 | 12.2 us | best opt 2 seed 2 | worst trial cz 383 | 1 s
+L2        B: rzz  64 | cz  321 (a2a 128, +193 routing) | cz depth  96 | depth  271 | 12.3 us | best opt 2 seed 2 | worst trial cz 383 | 1 s
+L2   C-milp: rzz  64 | cz  321 (a2a 128, +193 routing) | cz depth  96 | depth  272 | 12.4 us | best opt 2 seed 2 | worst trial cz 383 | 1 s
+L2 C-oracle: rzz  64 | cz  321 (a2a 128, +193 routing) | cz depth  96 | depth  272 | 12.4 us | best opt 2 seed 2 | worst trial cz 383 | 1 s
+L2        D: rzz  64 | cz  321 (a2a 128, +193 routing) | cz depth  96 | depth  273 | 12.4 us | best opt 2 seed 2 | worst trial cz 383 | 1 s
+L2    D-dem: rzz  64 | cz  321 (a2a 128, +193 routing) | cz depth  96 | depth  274 | 12.4 us | best opt 2 seed 2 | worst trial cz 383 | 1 s
+L2        E: rzz  64 | cz  321 (a2a 128, +193 routing) | cz depth  96 | depth  275 | 12.4 us | best opt 2 seed 2 | worst trial cz 383 | 1 s
+L2        F: rzz  64 | cz  321 (a2a 128, +193 routing) | cz depth  96 | depth  273 | 12.4 us | best opt 2 seed 2 | worst trial cz 383 | 1 s
+
+RZZ split:
+  L0 (5 blocks x 2 h): 25 = 20 demand (within hour) + 5 start-up (across hours)
+  L1 (6 blocks x 2 h): 36 = 30 demand (within hour) + 6 start-up (across hours)
+  L2 (8 blocks x 2 h): 64 = 56 demand (within hour) + 8 start-up (across hours)
+backend used: fake_kingston

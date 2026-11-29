@@ -1,0 +1,6 @@
+backend fake_kingston: default rep_delay 250 us, measure 2.28 us; circuit durations 7.1-8.1 us
+       nominal: 24 circuits + 8 readout-cal (4 layouts) x 4096 shots in 2 jobs: shots 34 s + overhead 20 s = 54 s (0.90 min)
+  conservative: 24 circuits + 8 readout-cal (4 layouts) x 4096 shots in 2 jobs: shots 131 s + overhead 20 s = 151 s (2.52 min)
+  sensitivity, one job per circuit: 451 s (7.52 min)
+
+conservative total 151 s <= 480 s budget: FITS (329 s headroom); no cut needed.

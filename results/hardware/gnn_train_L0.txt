@@ -1,0 +1,32 @@
+L0: 5 blocks x 2 h; train 300, val 50, held-out 100 scenarios; frozen point OperatingPoint(model='L2', lambda_demand=100.0, demand_bias_mw=250.0, lambda_switch=0.0, calibrated_n_hours=2)
+
+===== C-milp: labels in 2.6 s =====
+trained in 8.2 s: best epoch 5989 of 6000, val BCE 0.2235
+held-out accuracy (threshold 0.5 vs label > 0.5), mean |c - label| and the majority-class baseline accuracy, per block and hour:
+         block | h0 acc   mae  base | h1 acc   mae  base | all acc  base
+       Panipat |  0.710 0.319  0.77 |  0.840 0.214  0.66 |  0.775  0.71
+     Faridabad |  0.980 0.121  0.89 |  0.710 0.411  0.67 |  0.845  0.78
+         Hisar |  1.000 0.001  1.00 |  1.000 0.004  1.00 |  1.000  1.00
+   Yamunanagar |  0.780 0.320  0.48 |  0.810 0.305  0.44 |  0.795  0.46
+       Jhajjar |  1.000 0.000  1.00 |  1.000 0.000  1.00 |  1.000  1.00
+           ALL |  0.894 0.152  0.83 |  0.872 0.187  0.75 |  0.883  0.79
+load conditioning (2500 vs 4200 MW peak): mean |dc| = 0.481; expected committed MW rises by [1233, 1598] for load +[1166, 1694] -> PASS
+timing (1 thread): features + forward 78 us, forward only 39 us
+saved models\gnn_milp_L0.pt
+
+===== C-oracle: labels in 0.1 s =====
+trained in 9.5 s: best epoch 5974 of 6000, val BCE 0.2477
+held-out accuracy (threshold 0.5 vs label > 0.5), mean |c - label| and the majority-class baseline accuracy, per block and hour:
+         block | h0 acc   mae  base | h1 acc   mae  base | all acc  base
+       Panipat |  0.680 0.273  0.71 |  0.740 0.229  0.47 |  0.710  0.59
+     Faridabad |  0.760 0.379  0.68 |  0.550 0.460  0.46 |  0.655  0.57
+         Hisar |  1.000 0.001  1.00 |  1.000 0.001  1.00 |  1.000  1.00
+   Yamunanagar |  0.750 0.313  0.73 |  0.770 0.270  0.53 |  0.760  0.63
+       Jhajjar |  1.000 0.000  1.00 |  1.000 0.000  1.00 |  1.000  1.00
+           ALL |  0.838 0.193  0.82 |  0.812 0.192  0.69 |  0.825  0.76
+load conditioning (2500 vs 4200 MW peak): mean |dc| = 0.485; expected committed MW rises by [1306, 1606] for load +[1166, 1694] -> PASS
+timing (1 thread): features + forward 79 us, forward only 41 us
+saved models\gnn_oracle_L0.pt
+
+reference: LP relaxation (arm D) solve 1.19 ms median, build + solve 1.25 ms
+labels: mean |MILP - oracle| on held-out = 0.165; fraction of (block, hour) where they round differently = 0.165
