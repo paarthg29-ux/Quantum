@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # Build the LONG-FORM paper (paper_long/, restored from 0898f16) and its supplement with pdflatex + bibtex (MiKTeX or TeX Live on PATH; Git Bash on Windows).
 # Output and all intermediate files go to paper_long/build/ (git-ignored).
 #

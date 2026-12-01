@@ -1,0 +1,32 @@
+% Appendix: hardware run record. Identifiers and times are macros from paper_long/numbers_hw.tex
+% (results/hardware/jobs.jsonl, preregistration.json, git log), except the Bell smoke-test job id,
+% which is recorded in no repository file and was supplied by the author.
+\section{Hardware run record}
+\label{app:hw}
+
+\paragraph{Jobs} Backend \HWBackend\ (IBM Heron), SamplerV2 in job mode, \HWShots\ shots, dynamical decoupling \HWJobDD, twirling \HWJobTwirl.
+\begin{itemize}
+\item L0: \texttt{\HWJobLzero}, submitted \HWJobTimeLzero\ UTC, ran \HWRunStartLzero--\HWRunEndLzero\ UTC, \HWQpuUsedLzero\,s of QPU time.
+\item L1: \texttt{\HWJobLone}, submitted \HWJobTimeLone\ UTC, ran \HWRunStartLone--\HWRunEndLone\ UTC, \HWQpuUsedLone\,s of QPU time.
+\item Before these, a two-qubit Bell-state smoke test of account and toolchain (\texttt{bell\_test.py}): job \texttt{dc5uqseq4uuc73aarjs0}. It is not part of the analysis.
+\end{itemize}
+
+\paragraph{Calibration and commits} Calibration snapshot used for the layouts and predictions: \HWCalibUTC\ UTC. Commits:
+\begin{itemize}
+\item pre-registered predictions \texttt{\HWCommitPrereg} (\HWCommitTimePrereg), made from code commit \texttt{\HWCodeCommit};
+\item jobs submitted from \texttt{\HWJobCommit};
+\item analysis plan \texttt{\HWCommitPlan} (\HWCommitTimePlan), status line corrected in \texttt{\HWCommitPlanFix} (\HWCommitTimePlanFix);
+\item analysis script reading the plan \texttt{\HWCommitHsix} (\HWCommitTimeHsix);
+\item job record \texttt{\HWCommitJobRec} (\HWCommitTimeJobRec).
+\end{itemize}
+
+\paragraph{Reproduction} From the repository root (Python environment as in the reproducibility guide):
+\begin{itemize}\raggedright
+\item \texttt{python -m pytest tests/test\_hardware\_build.py -q}: equivalence of the Qiskit circuits and the simulator;
+\item \texttt{python scripts/h1b\_equivalence.py}, \texttt{h1\_transpile\_dryrun.py}, \texttt{h2\_noise\_prediction.py}, \texttt{h2b\_noise\_ablation.py}: Section~\ref{sec:noise} (simulation only, no QPU);
+\item \texttt{python scripts/h5\_submit.py}: dry run, which rebuilds the pre-registered circuits and checks them against the pre-registration; \texttt{--confirm} submits;
+\item \texttt{python scripts/h6\_retrieve.py}: fetches the jobs once, stores raw counts in \texttt{results/hardware/raw/}, mitigates, and prints one verdict per pre-registered test;
+\item \texttt{python scripts/h8\_exploratory.py}: the exploratory analysis of Section~\ref{sec:hw-exploratory} (read-only IBM access for job metadata and historical calibration; \texttt{--offline} reuses the cached calibration);
+\item \texttt{python scripts/h7\_aer\_pipeline\_test.py --analyse-only}: the end-to-end Aer test of Section~\ref{sec:noise-metric};
+\item \texttt{python scripts/paper\_long\_numbers.py} then \texttt{bash scripts/build\_paper\_long.sh}: every number, table and figure of Sections~\ref{sec:noise}--\ref{sec:hw}, and this paper.
+\end{itemize}

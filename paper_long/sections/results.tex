@@ -147,7 +147,18 @@ The fitted combination is the band-share index $\log_{10}(\mathrm{overlap}/m_5^{
 \item \textbf{System size.} At L4 the refit gives \BSLfourBand\ (overlap alone: \BSLfourOverlap). The L2 curve applied \emph{unchanged} to L4 gives $R^2=\BSTransferBand$, against \BSTransferOverlap\ for the transferred overlap-only curve. It predicts the warm arms within \BSTransferWarmMax; the cold start lies \BSTransferColdResid\ above it.
 \end{itemize}
 
+\paragraph{No transfer to MaxCut} The same curve applied unchanged to 3-regular MaxCut (Section~\ref{sec:maxcut}) fails: $R^2=\MCTransferTwelve$, \MCTransferSixteen\ and \MCTransferTwenty\ at $n=\MCSizeTwelve$, \MCSizeSixteen\ and \MCSizeTwenty\ (Table~\ref{tab:maxcut}). Refitted there, overlap alone already gives $R^2=\MCOvTwelve$, \MCOvSixteen\ and \MCOvTwenty, and band mass raises this to \MCBandTwelve, \MCBandSixteen\ and \MCBandTwenty, with source-specific residuals remaining. At $n=\MCSizeTwelve$ the band holds only the maximum cuts, so band share is not defined separately from overlap there and the two coincide. Band density does not explain the difference: across the \BDInstances\ instances of both classes it correlates with the improvement from the band (rank correlation \BDPooled), but within classes it does not (\BDWithin). We therefore claim band share for unit commitment only.
+
 Band share is a diagnostic, not a predictor: computing it needs the full spectrum.
+
+\begin{table}[t]
+\centering
+\caption{3-regular MaxCut, $p=1$, \MCGraphs\ graphs per size. Cold: $P_{\KMax}$ of the cold start. Columns 3--5: $P_{\KMax}$ of the badly pinned starts by wrong pins ($\varepsilon=\MCDoseEps$). Columns 6--8: $R^2$ of the logistic fit of $P_{\KMax}$ on overlap, on overlap and band mass, and of the UC curve applied unchanged. Last two: graphs on which the rule picks the best source ($\varepsilon=\EpsMain$; graphs where all sources tie are left out).}
+\label{tab:maxcut}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\input{tables/maxcut}
+\end{table}
 
 \begin{figure*}[t]
 \centering
@@ -174,7 +185,11 @@ A wrong $\varepsilon$ is expensive for the LP and nearly free for the learned st
 \item \textbf{The learned starts:} regret is at most \RegretMaxCmilp\ (C-milp) and \RegretMaxCoracle\ (C-oracle) anywhere in $0\leq\varepsilon\leq\RegretRange$.
 \end{itemize}
 
-The LP's chosen $\varepsilon$ is not unstable. Over \NBoot\ bootstrap resamples of the groups, the LP picks $\varepsilon=\BestEpsD$ in \BootPickD\% of them, as consistently as C-oracle picks its own optimum (\BootPickCoracle\%). What distinguishes the two is sensitivity: the LP's curve is steep, the learned arms' curves are flat.
+The cost of a wrong $\varepsilon$ is largest at $\varepsilon=0$: there a wrongly pinned bit can never flip (Section~\ref{sec:warm}), so the LP's regret of \RegretEpsZeroD\ is the price of its wrong pins at full strength, while the learned starts, with few wrong pins, lose almost nothing.
+
+\paragraph{Ranking sources} Earlier work ranks warm starts by depth-zero quantities: initial overlap and initial approximation ratio~\cite{bhattacharyya2025qubo}. As a rule for picking the source with the highest $P_{\KMax}$ at $\varepsilon=\EpsMain$, overlap is right in \RKUCSixteenOv\ of \RKUCSixteenN\ UC instances at \NLtwo\ qubits and \RKUCTwentyTwoOv\ of \RKUCTwentyTwoN\ at \NLfour, and on every MaxCut graph where sources differ (\RKMCTwentyOv\ of \RKMCTwentyN\ at $n=\MCSizeTwenty$; Table~\ref{tab:maxcut}). Band share matches it on UC (\RKUCSixteenBand\ and \RKUCTwentyTwoBand) and is worse on MaxCut. The initial approximation ratio is right in only \RKUCSixteenRatio\ and \RKUCTwentyTwoRatio. Band share's advantage over overlap is therefore not in ranking.
+
+\paragraph{Choosing $\varepsilon$ by a rule} Choosing $\varepsilon$ per instance by maximum overlap does not remove the LP's cost, because overlap favours small $\varepsilon$. Against each instance's own best $\varepsilon$, the LP loses \ERDOvSixteen\ on average (worst instance \ERDOvWorstSixteen) and merit order \ERFOvSixteen\ (\ERFOvWorstSixteen) at \NLtwo\ qubits, and \ERDOvTwentyTwo\ (\ERDOvWorstTwentyTwo) and \ERFOvTwentyTwo\ (\ERFOvWorstTwentyTwo) at \NLfour, where the choice is between two values only. Choosing by band share loses at most \ERBandMeanMax\ on average and \ERBandWorstMax\ on one instance. For the learned starts every rule is within \ERLearnedMax\ of the best. This, with the magnitude fit above, is where band share improves on overlap.
 
 \begin{figure}[t]
 \centering
@@ -273,6 +288,8 @@ The LP has no training distribution to fall out of, which is a genuine advantage
 Only when SA is limited to the number of objective evaluations QAOA's optimiser makes (counting each expectation estimate as one evaluation, a counting generous to QAOA) does QAOA win: SA then reaches \SAPgndEvalLtwo\ and \SAPgndEvalLfour.
 
 Both classical baselines were lightly tuned on L2 scenarios, in their own favour: SA's final temperature among three options, and tabu's tenure and restart rule among six. We make no claim of quantum advantage. The contribution is what determines warm-start quality within QAOA.
+
+\paragraph{On MaxCut the cold start is at ceiling} The cold start alone returns a maximum cut with probability \MCColdTwelve\ and \MCColdSixteen\ at $n=\MCSizeTwelve$ and \MCSizeSixteen, and at $n=\MCSizeTwenty$ it does better than the Goemans--Williamson start at $\varepsilon=\EpsMain$ (\MCColdTwenty\ against \MCGWTwenty): warm-starting is no advantage on that benchmark at these sizes, and only $n=\MCSizeTwenty$ discriminates between sources.
 
 \begin{table}[t]
 \centering

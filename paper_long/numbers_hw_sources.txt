@@ -1,0 +1,374 @@
+BDInstances	140	results/s12_band_density.json [via make_tables.generalisation_section]
+BDPooled	\ensuremath{+0.59}	results/s12_band_density.json [via make_tables.generalisation_section]
+BDWithin	\ensuremath{-0.08}	results/s12_band_density.json [via make_tables.generalisation_section]
+ERBandMeanMax	0.006	results/s11_eps_regret.json [via make_tables.generalisation_section]
+ERBandWorstMax	0.105	results/s11_eps_regret.json [via make_tables.generalisation_section]
+ERDOvSixteen	0.022	results/s11_eps_regret.json [via make_tables.generalisation_section]
+ERDOvTwentyTwo	0.033	results/s11_eps_regret.json [via make_tables.generalisation_section]
+ERDOvWorstSixteen	0.149	results/s11_eps_regret.json [via make_tables.generalisation_section]
+ERDOvWorstTwentyTwo	0.492	results/s11_eps_regret.json [via make_tables.generalisation_section]
+ERFOvSixteen	0.057	results/s11_eps_regret.json [via make_tables.generalisation_section]
+ERFOvTwentyTwo	0.038	results/s11_eps_regret.json [via make_tables.generalisation_section]
+ERFOvWorstSixteen	0.289	results/s11_eps_regret.json [via make_tables.generalisation_section]
+ERFOvWorstTwentyTwo	0.467	results/s11_eps_regret.json [via make_tables.generalisation_section]
+ERLearnedMax	0.006	results/s11_eps_regret.json [via make_tables.generalisation_section]
+EROvWorst	0.49	results/s11_eps_regret.json [via make_tables.generalisation_section]
+HWAblCmilpLossMax	31	results/hardware/ablation.csv
+HWAblCmilpLossMin	19	results/hardware/ablation.csv
+HWAblFDepolLone	1.09	results/hardware/ablation.csv
+HWAblFDepolLzero	1.13	results/hardware/ablation.csv
+HWAbsPLone	0.001	results/hardware/hw_comparison.json
+HWAbsPLzero	0.068	results/hardware/hw_comparison.json
+HWAbsTauLone	0.90	results/hardware/hw_comparison.json
+HWAbsTauLzero	0.52	results/hardware/hw_comparison.json
+HWBSKAer	0.891	results/hardware/bandshare_noise.csv
+HWBSKIdeal	0.886	results/hardware/bandshare_noise.csv
+HWBSOneAer	0.963	results/hardware/bandshare_noise.csv
+HWBSOneIdeal	0.948	results/hardware/bandshare_noise.csv
+HWBSPct	78	results/hardware/hw_comparison.json
+HWBSPoints	72	results/hardware/bandshare_noise.csv
+HWBSPredK	0.947	results/hardware/preregistration.json
+HWBSPredOne	0.984	results/hardware/preregistration.json
+HWBSThr	0.8	results/hardware/analysis_plan.json
+HWBSThrPct	80	results/hardware/analysis_plan.json
+HWBackend	ibm\_kingston	results/hardware/preregistration.json
+HWBlocksLone	6	results/hardware/rzz_split.csv
+HWBlocksLtwo	8	results/hardware/rzz_split.csv
+HWBlocksLzero	5	results/hardware/rzz_split.csv
+HWCalibUTC	2026-11-29 17:28:42	results/hardware/preregistration.json
+HWCodeCommit	adbe19e	results/hardware/preregistration.json
+HWCommitHsix	ca78b1d	git log (commit 'hardware: h6 evaluates the pre-registered analysis plan')
+HWCommitJobRec	b97f213	git log (commit 'hardware: job record for L0/L1 kingston submission')
+HWCommitPlan	9b70d02	git log (commit 'hardware: pre-registered analysis plan')
+HWCommitPlanFix	f7940b2	git log (commit 'hardware: analysis plan status: committed after submission, before retrieval')
+HWCommitPrereg	81e513a	git log (commit 'hardware: pre-registered predictions')
+HWCommitTimeHsix	2026-11-29 18:57:41	git log (commit 'hardware: h6 evaluates the pre-registered analysis plan', committer date, UTC)
+HWCommitTimeJobRec	2026-11-29 20:26:12	git log (commit 'hardware: job record for L0/L1 kingston submission', committer date, UTC)
+HWCommitTimePlan	2026-11-29 18:55:11	git log (commit 'hardware: pre-registered analysis plan', committer date, UTC)
+HWCommitTimePlanFix	2026-11-29 18:57:34	git log (commit 'hardware: analysis plan status: committed after submission, before retrieval', committer date, UTC)
+HWCommitTimePrereg	2026-11-29 17:42:58	git log (commit 'hardware: pre-registered predictions', committer date, UTC)
+HWCzAtaLone	72	results/hardware/transpile.csv
+HWCzAtaLtwo	128	results/hardware/transpile.csv
+HWCzAtaLzero	50	results/hardware/transpile.csv
+HWCzErrLone	\ensuremath{1.64\times 10^{-3}}	results/hardware/preregistration.json
+HWCzErrLzero	\ensuremath{1.34\times 10^{-3}}	results/hardware/preregistration.json
+HWCzFrozenExcLone	A 141	results/hardware/preregistration.json
+HWCzFrozenExcLzero	none	results/hardware/preregistration.json
+HWCzFrozenMaxLone	143	results/hardware/preregistration.json
+HWCzFrozenMaxLzero	109	results/hardware/preregistration.json
+HWCzLone	144--146	results/hardware/transpile.csv
+HWCzLtwo	321	results/hardware/transpile.csv
+HWCzLzero	106	results/hardware/transpile.csv
+HWDetPredN	36	results/hardware/preregistration.json
+HWDetPredNo	10	results/hardware/preregistration.json
+HWDetPredYes	26	results/hardware/preregistration.json
+HWDetectLearnedMax	0.20	results/hardware/noise_summary.csv
+HWDetectLearnedMin	0.02	results/hardware/noise_summary.csv
+HWDeviceQubits	156	results/hardware/exploratory/a1_calibration.json
+HWEps	0.1	results/hardware/preregistration.json
+HWEquivCases	48	results/hardware/equivalence.csv
+HWEquivTol	\ensuremath{1\times 10^{-10}}	results/hardware/equivalence.csv
+HWEquivWorst	\ensuremath{1.4\times 10^{-15}}	results/hardware/equivalence.csv
+HWFSweepFifteen	0.0051	results/hardware/ablation_eps_sweep.csv
+HWFSweepTen	0.0028	results/hardware/ablation_eps_sweep.csv
+HWFSweepTwenty	0.0075	results/hardware/ablation_eps_sweep.csv
+HWFakeEro	\ensuremath{9.5\times 10^{-3}}	results/hardware/h2_analysis.txt
+HWFakeEtwo	\ensuremath{1.8\times 10^{-3}}	results/hardware/h2_analysis.txt
+HWGnnAccMax	0.89	results/hardware/gnn_train_L0.txt, gnn_train_L1.txt (ALL row: held-out accuracy, majority baseline; 4 models)
+HWGnnAccMin	0.82	results/hardware/gnn_train_L0.txt, gnn_train_L1.txt (ALL row: held-out accuracy, majority baseline; 4 models)
+HWGnnBaseMax	0.81	results/hardware/gnn_train_L0.txt, gnn_train_L1.txt (ALL row: held-out accuracy, majority baseline; 4 models)
+HWGnnBaseMin	0.76	results/hardware/gnn_train_L0.txt, gnn_train_L1.txt (ALL row: held-out accuracy, majority baseline; 4 models)
+HWHours	2	results/hardware/rzz_split.csv
+HWJobCommit	8c6af74	results/hardware/jobs.jsonl
+HWJobDD	off	results/hardware/jobs.jsonl
+HWJobLone	dc679tlhdvas73bs1m20	results/hardware/jobs.jsonl
+HWJobLzero	dc679sqnj2vs73dmd1hg	results/hardware/jobs.jsonl
+HWJobTimeLone	2026-11-29 18:54:46	results/hardware/jobs.jsonl
+HWJobTimeLzero	2026-11-29 18:54:44	results/hardware/jobs.jsonl
+HWJobTwirl	off	results/hardware/jobs.jsonl
+HWLayoutLone	48, 49, 51, 50, 58, 71, 47, 68, 57, 67, 69, 70	results/hardware/preregistration.json
+HWLayoutLzero	71, 58, 70, 72, 68, 79, 93, 73, 74, 69	results/hardware/preregistration.json
+HWMagHi	1.5	results/hardware/analysis_plan.json
+HWMagLo	0.67	results/hardware/analysis_plan.json
+HWMagMin	0.01	results/hardware/analysis_plan.json
+HWMeasuredLone	47, 48, 49, 50, 51, 57, 58, 67, 68, 69, 70, 71	results/hardware/preregistration.json
+HWMeasuredLzero	58, 68, 69, 70, 71, 72, 73, 74, 78, 79	results/hardware/preregistration.json
+HWModelAerAbs	0.0021	results/hardware/noise_runs.csv
+HWModelAerRatio	0.056	results/hardware/noise_runs.csv
+HWModelAerRelMedian	\ensuremath{-9.9}	results/hardware/noise_runs.csv
+HWModelAerRelMedianAbs	10	results/hardware/noise_runs.csv
+HWNArms	7	results/hardware/preregistration.json
+HWNCal	4	results/hardware/preregistration.json
+HWNJobs	2	results/hardware/preregistration.json
+HWNLone	12	results/hardware/rzz_split.csv
+HWNLtwo	16	results/hardware/rzz_split.csv
+HWNLzero	10	results/hardware/rzz_split.csv
+HWNMain	42	results/hardware/preregistration.json
+HWNScen	3	results/hardware/preregistration.json
+HWNoisePoints	72	results/hardware/noise_runs.csv
+HWOptLone	3/5	results/hardware/preregistration.json
+HWOptLzero	3/7	results/hardware/preregistration.json
+HWOverFactor	2.5	results/hardware/hw_comparison.json (1 / median mitigated observed-over-predicted ratio of test 3)
+HWOverSMax	3.8	results/hardware/hw_comparison.json + preregistration.json (pre-registered s / raw P_opt-implied s)
+HWOverSMin	2.2	results/hardware/hw_comparison.json + preregistration.json (pre-registered s / raw P_opt-implied s)
+HWPermN	5040	results/hardware/analysis_plan.json (7! orderings)
+HWPipeKAer	0.706	results/hardware/aer_pipeline_test/hw_comparison.json
+HWPipeKPred	0.947	results/hardware/aer_pipeline_test/hw_comparison.json
+HWPipeOneAer	0.983	results/hardware/aer_pipeline_test/hw_comparison.json
+HWPipeOnePred	0.984	results/hardware/aer_pipeline_test/hw_comparison.json
+HWPipePoints	42	results/hardware/aer_pipeline_test/hw_comparison.json
+HWPoolSeed	9001	results/hardware/preregistration.json
+HWPoolSize	100	results/hardware/preregistration.json
+HWPreregUTC	2026-11-29 17:42:58	results/hardware/preregistration.json
+HWQpuCons	208	results/hardware/preregistration.json
+HWQpuUsedLone	27	results/hardware/exploratory/a1_calibration.json
+HWQpuUsedLzero	27	results/hardware/exploratory/a1_calibration.json
+HWRankPredLone	C-milp $>$ C-oracle $>$ D $>$ B $>$ F $>$ E $>$ A	results/hardware/preregistration.json
+HWRankPredLzero	C-oracle $>$ C-milp $>$ D $>$ B $>$ A $>$ F $>$ E	results/hardware/preregistration.json
+HWReadoutLone	0.0044/0.0077	results/hardware/raw/dc679tlhdvas73bs1m20.json
+HWReadoutLzero	0.0043/0.0114	results/hardware/raw/dc679sqnj2vs73dmd1hg.json
+HWResultsComplete	1	results/hardware/hw_comparison.json
+HWRoErrLone	\ensuremath{6.04\times 10^{-3}}	results/hardware/preregistration.json
+HWRoErrLzero	\ensuremath{7.87\times 10^{-3}}	results/hardware/preregistration.json
+HWRouteRatioLone	2.0	results/hardware/transpile.csv
+HWRouteRatioLtwo	2.5	results/hardware/transpile.csv
+HWRouteRatioLzero	2.1	results/hardware/transpile.csv
+HWRunEndLone	2026-11-29 18:56:02	results/hardware/exploratory/a1_calibration.json
+HWRunEndLzero	2026-11-29 18:55:20	results/hardware/exploratory/a1_calibration.json
+HWRunStartLone	2026-11-29 18:54:48	results/hardware/exploratory/a1_calibration.json
+HWRunStartLzero	2026-11-29 18:54:46	results/hardware/exploratory/a1_calibration.json
+HWRzzDemandLone	30	results/hardware/rzz_split.csv
+HWRzzDemandLtwo	56	results/hardware/rzz_split.csv
+HWRzzDemandLzero	20	results/hardware/rzz_split.csv
+HWRzzLone	36	results/hardware/rzz_split.csv
+HWRzzLtwo	64	results/hardware/rzz_split.csv
+HWRzzLzero	25	results/hardware/rzz_split.csv
+HWRzzStartupLone	6	results/hardware/rzz_split.csv
+HWRzzStartupLtwo	8	results/hardware/rzz_split.csv
+HWRzzStartupLzero	5	results/hardware/rzz_split.csv
+HWSatThr	0.999	definition (results/hardware/README.md, band share under noise)
+HWSaturatedPct	72	results/hardware/noise_runs.csv
+HWScenHigh	24	results/hardware/preregistration.json
+HWScenHighPins	3/3/0	results/hardware/preregistration.json
+HWScenMid	9	results/hardware/preregistration.json
+HWScenMidPins	1/2/0	results/hardware/preregistration.json
+HWScenTied	7	results/hardware/preregistration.json
+HWScenTiedPins	0/2/0	results/hardware/preregistration.json
+HWSeffPoneLone	0.77	results/hardware/noise_runs.csv
+HWSeffPoneLtwo	0.52	results/hardware/noise_runs.csv
+HWSeffPoneLzero	0.79	results/hardware/noise_runs.csv
+HWSeffRatioLone	0.93	results/hardware/noise_runs.csv
+HWSeffRatioLtwo	0.91	results/hardware/noise_runs.csv
+HWSeffRatioLzero	0.93	results/hardware/noise_runs.csv
+HWSeffRatioMax	0.93	results/hardware/noise_runs.csv
+HWSeffRatioMin	0.91	results/hardware/noise_runs.csv
+HWSgateLone	0.791	results/hardware/preregistration.json (s / (1 - e_ro)^n, as analysis_plan.json defines s_gate)
+HWSgateLzero	0.864	results/hardware/preregistration.json (s / (1 - e_ro)^n, as analysis_plan.json defines s_gate)
+HWSgeoFez	0.708	results/hardware/preregistration.json
+HWSgeoKingston	0.766	results/hardware/preregistration.json
+HWSgeoMarrakesh	0.713	results/hardware/preregistration.json
+HWShots	4096	results/hardware/preregistration.json
+HWSmodelLone	0.68	results/hardware/noise_summary.csv
+HWSmodelLtwo	0.48	results/hardware/noise_summary.csv
+HWSmodelLzero	0.75	results/hardware/noise_summary.csv
+HWSobsMax	0.35	results/hardware/hw_comparison.json
+HWSobsMin	0.21	results/hardware/hw_comparison.json
+HWSpreLone	0.735	results/hardware/preregistration.json
+HWSpreLzero	0.798	results/hardware/preregistration.json
+HWSpreMax	0.80	results/hardware/preregistration.json
+HWSpreMin	0.74	results/hardware/preregistration.json
+HWSratioMax	0.83	results/hardware/hw_comparison.json
+HWSratioMin	0.73	results/hardware/hw_comparison.json
+HWSweepEpsFifteen	0.15	results/hardware/ablation_eps_sweep.csv
+HWSweepEpsTen	0.10	results/hardware/ablation_eps_sweep.csv
+HWSweepEpsTwenty	0.20	results/hardware/ablation_eps_sweep.csv
+HWTFiveRtwo	0.785	results/hardware/hw_comparison.json
+HWTFiveRtwoRaw	0.784	results/hardware/hw_comparison.json
+HWTFiveVerdict	NOT CONFIRMED	results/hardware/hw_comparison.json
+HWTFourAcc	0.83	results/hardware/hw_comparison.json
+HWTFourAccRaw	0.83	results/hardware/hw_comparison.json
+HWTFourNN	9	results/hardware/hw_comparison.json
+HWTFourNY	1	results/hardware/hw_comparison.json
+HWTFourVerdict	REPORTED	results/hardware/hw_comparison.json
+HWTFourYN	5	results/hardware/hw_comparison.json
+HWTFourYY	21	results/hardware/hw_comparison.json
+HWTOnePLone	0.001	results/hardware/hw_comparison.json
+HWTOnePLzero	0.068	results/hardware/hw_comparison.json
+HWTOneTauLone	\ensuremath{+0.90}	results/hardware/hw_comparison.json
+HWTOneTauLzero	\ensuremath{+0.52}	results/hardware/hw_comparison.json
+HWTOneTauRawLone	\ensuremath{+0.90}	results/hardware/hw_comparison.json
+HWTOneTauRawLzero	\ensuremath{+0.52}	results/hardware/hw_comparison.json
+HWTOneVerdict	PARTIAL	results/hardware/hw_comparison.json
+HWTSixPoneMitLone	0.349	results/hardware/hw_comparison.json
+HWTSixPoneMitLzero	0.235	results/hardware/hw_comparison.json
+HWTSixPoneRawLone	0.332	results/hardware/hw_comparison.json
+HWTSixPoneRawLzero	0.212	results/hardware/hw_comparison.json
+HWTSixRatioMitLone	0.832	results/hardware/hw_comparison.json
+HWTSixRatioMitLzero	0.759	results/hardware/hw_comparison.json
+HWTSixRatioRawLone	0.831	results/hardware/hw_comparison.json
+HWTSixRatioRawLzero	0.729	results/hardware/hw_comparison.json
+HWTSixVerdict	REPORTED	results/hardware/hw_comparison.json
+HWTThreeMedian	0.39	results/hardware/hw_comparison.json
+HWTThreeMedianRaw	0.41	results/hardware/hw_comparison.json
+HWTThreeN	18	results/hardware/hw_comparison.json
+HWTThreeRange	0.16--1.01	results/hardware/hw_comparison.json
+HWTThreeVerdict	NOT CONFIRMED	results/hardware/hw_comparison.json
+HWTTwoMinZ	L0 \#7 \ensuremath{+2.4}; L0 \#9 \ensuremath{-1.2}; L0 \#24 \ensuremath{+2.7}; L1 \#7 \ensuremath{+23.6}; L1 \#9 \ensuremath{+2.3}; L1 \#24 \ensuremath{+1.5}	results/hardware/hw_comparison.json
+HWTTwoNUnexpected	2	results/hardware/hw_comparison.json + preregistration.json
+HWTTwoPass	1	results/hardware/hw_comparison.json
+HWTTwoPassRaw	1	results/hardware/hw_comparison.json
+HWTTwoUnexpected	L0 \#7, L1 \#24	results/hardware/hw_comparison.json + preregistration.json
+HWTTwoVerdict	NOT CONFIRMED	results/hardware/hw_comparison.json
+HWTauThr	0.6	results/hardware/analysis_plan.json
+HWTwoCells	6	results/hardware/analysis_plan.json
+HWTwoPredCells	L0 \#9 vs F (2.6), L0 \#9 vs A (1.6), L0 \#24 vs A (2.7), L1 \#9 vs F (2.8)	results/hardware/preregistration.json
+HWTwoPredNCells	3	results/hardware/preregistration.json
+HWTwoPredNComp	4	results/hardware/preregistration.json
+HWTwoPredZMax	2.8	results/hardware/preregistration.json (dep_P1, binomial sigma at 4096 shots)
+HWTwoPredZMin	1.6	results/hardware/preregistration.json (dep_P1, binomial sigma at 4096 shots)
+HWXBSFE	0.850	results/hardware/exploratory/a4_bandshare.json
+HWXBSFEGroups	6	results/hardware/exploratory/a4_bandshare.json
+HWXBSLone	0.982	results/hardware/exploratory/a4_bandshare.json
+HWXBSLzero	0.647	results/hardware/exploratory/a4_bandshare.json
+HWXBSLzeroNoOut	0.938	results/hardware/exploratory/a4_bandshare.json
+HWXBSLzeroNoOutN	19	results/hardware/exploratory/a4_bandshare.json
+HWXBSNLevel	21	results/hardware/exploratory/a4_bandshare.json
+HWXCzEdgesLone	20	results/hardware/exploratory/a1_summary.json
+HWXCzEdgesLzero	23	results/hardware/exploratory/a1_summary.json
+HWXCzPreLone	\ensuremath{1.64\times 10^{-3}}	results/hardware/exploratory/a1_summary.json
+HWXCzPreLzero	\ensuremath{1.34\times 10^{-3}}	results/hardware/exploratory/a1_summary.json
+HWXCzRunLone	\ensuremath{1.64\times 10^{-3}}	results/hardware/exploratory/a1_summary.json
+HWXCzRunLzero	\ensuremath{1.34\times 10^{-3}}	results/hardware/exploratory/a1_summary.json
+HWXGainRet	0.787	results/hardware/exploratory/a2_summary.json
+HWXGainRetPct	79	results/hardware/exploratory/a2_summary.json
+HWXGapLone	62	results/hardware/exploratory/a1_summary.json
+HWXGapLzero	66	results/hardware/exploratory/a1_summary.json
+HWXGapRtLone	62	results/hardware/exploratory/a1_summary.json
+HWXGapRtLzero	68	results/hardware/exploratory/a1_summary.json
+HWXIdealD	0.387	results/hardware/hw_results.csv
+HWXIdealF	0.007	results/hardware/hw_results.csv
+HWXIdleLone	2.1	results/hardware/exploratory/a1_summary.json
+HWXIdleLzero	4.0	results/hardware/exploratory/a1_summary.json
+HWXLenLone	4.5	results/hardware/exploratory/a1_summary.json
+HWXLenLzero	5.5	results/hardware/exploratory/a1_summary.json
+HWXObsD	0.164	results/hardware/hw_results.csv
+HWXObsF	0.068	results/hardware/hw_results.csv
+HWXOutD	0.49	results/hardware/exploratory/a3_summary.json
+HWXOutDPins	0	results/hardware/exploratory/a3_summary.json
+HWXOutF	11.2	results/hardware/exploratory/a3_summary.json
+HWXOutFPins	2	results/hardware/exploratory/a3_summary.json
+HWXOutOthers	0.23	results/hardware/exploratory/a3_summary.json
+HWXPoneRet	0.440	results/hardware/exploratory/a2_summary.json
+HWXPoneRetPct	44	results/hardware/exploratory/a2_summary.json
+HWXPredD	0.334	results/hardware/hw_results.csv
+HWXPredF	0.006	results/hardware/hw_results.csv
+HWXRatioN	42	results/hardware/exploratory/a2_summary.json
+HWXRatioRet	0.962	results/hardware/exploratory/a2_summary.json
+HWXRetLone	0.47	results/hardware/exploratory/a3_summary.json
+HWXRetLzero	0.52	results/hardware/exploratory/a3_summary.json
+HWXRhoNAll	42	results/hardware/exploratory/a3_summary.json
+HWXRhoNBig	18	results/hardware/exploratory/a3_summary.json
+HWXRhoNNoOut	40	results/hardware/exploratory/a3_summary.json
+HWXRhoPPinsAll	0.15	results/hardware/exploratory/a3_summary.json
+HWXRhoPPinsBig	0.79	results/hardware/exploratory/a3_summary.json
+HWXRhoPPinsNoOut	0.30	results/hardware/exploratory/a3_summary.json
+HWXRhoPScenAll	0.33	results/hardware/exploratory/a3_summary.json
+HWXRhoPScenBig	0.38	results/hardware/exploratory/a3_summary.json
+HWXRhoPScenNoOut	0.17	results/hardware/exploratory/a3_summary.json
+HWXRhoPStrAll	0.49	results/hardware/exploratory/a3_summary.json
+HWXRhoPStrBig	0.52	results/hardware/exploratory/a3_summary.json
+HWXRhoPStrNoOut	0.32	results/hardware/exploratory/a3_summary.json
+HWXRhoPinsAll	\ensuremath{+0.22}	results/hardware/exploratory/a3_summary.json
+HWXRhoPinsBig	\ensuremath{+0.07}	results/hardware/exploratory/a3_summary.json
+HWXRhoPinsNoOut	\ensuremath{+0.17}	results/hardware/exploratory/a3_summary.json
+HWXRhoScenAll	\ensuremath{+0.15}	results/hardware/exploratory/a3_summary.json
+HWXRhoScenBig	\ensuremath{+0.22}	results/hardware/exploratory/a3_summary.json
+HWXRhoScenNoOut	\ensuremath{+0.22}	results/hardware/exploratory/a3_summary.json
+HWXRhoStrAll	\ensuremath{-0.11}	results/hardware/exploratory/a3_summary.json
+HWXRhoStrBig	\ensuremath{-0.16}	results/hardware/exploratory/a3_summary.json
+HWXRhoStrNoOut	\ensuremath{-0.16}	results/hardware/exploratory/a3_summary.json
+HWXRoPreLone	\ensuremath{6.04\times 10^{-3}}	results/hardware/exploratory/a1_summary.json
+HWXRoPreLzero	\ensuremath{7.87\times 10^{-3}}	results/hardware/exploratory/a1_summary.json
+HWXRoRunLone	\ensuremath{5.74\times 10^{-3}}	results/hardware/exploratory/a1_summary.json
+HWXRoRunLzero	\ensuremath{8.36\times 10^{-3}}	results/hardware/exploratory/a1_summary.json
+HWXSToneLone	0.912	results/hardware/exploratory/a1_summary.json
+HWXSToneLzero	0.780	results/hardware/exploratory/a1_summary.json
+HWXSTtwoLone	0.746	results/hardware/exploratory/a1_summary.json
+HWXSTtwoLzero	0.583	results/hardware/exploratory/a1_summary.json
+HWXSextLone	0.450	results/hardware/exploratory/a1_summary.json
+HWXSextLzero	0.332	results/hardware/exploratory/a1_summary.json
+HWXSextRtLone	0.449	results/hardware/exploratory/a1_summary.json
+HWXSextRtLzero	0.325	results/hardware/exploratory/a1_summary.json
+HWXSgroLone	0.661	results/hardware/exploratory/a1_summary.json
+HWXSgroLzero	0.729	results/hardware/exploratory/a1_summary.json
+HWXTonePreLone	290	results/hardware/exploratory/a1_summary.json
+HWXTonePreLzero	280	results/hardware/exploratory/a1_summary.json
+HWXToneRunLone	290	results/hardware/exploratory/a1_summary.json
+HWXToneRunLzero	280	results/hardware/exploratory/a1_summary.json
+HWXTwoPreLone	177	results/hardware/exploratory/a1_summary.json
+HWXTwoPreLzero	135	results/hardware/exploratory/a1_summary.json
+HWXTwoRunLone	177	results/hardware/exploratory/a1_summary.json
+HWXTwoRunLzero	135	results/hardware/exploratory/a1_summary.json
+HWZDGateLone	\ensuremath{-7.6}	results/hardware/ablation_runs.jsonl + angles.jsonl (paired noisy - ideal, 3 scenarios x 3 seeds)
+HWZFDepolLone	\ensuremath{+1.5}	results/hardware/ablation_runs.jsonl + angles.jsonl (paired noisy - ideal, 3 scenarios x 3 seeds)
+HWZFDepolLzero	\ensuremath{+2.2}	results/hardware/ablation_runs.jsonl + angles.jsonl (paired noisy - ideal, 3 scenarios x 3 seeds)
+HWZFDepolPooled	\ensuremath{+2.6}	results/hardware/ablation_runs.jsonl + angles.jsonl (paired noisy - ideal, 3 scenarios x 3 seeds); Stouffer combination of L0 and L1
+HWZFReadoutLone	\ensuremath{-1.1}	results/hardware/ablation_runs.jsonl + angles.jsonl (paired noisy - ideal, 3 scenarios x 3 seeds)
+HWZFReadoutLzero	\ensuremath{+0.3}	results/hardware/ablation_runs.jsonl + angles.jsonl (paired noisy - ideal, 3 scenarios x 3 seeds)
+HWZFThermalLone	\ensuremath{-0.4}	results/hardware/ablation_runs.jsonl + angles.jsonl (paired noisy - ideal, 3 scenarios x 3 seeds)
+HWZFThermalLzero	\ensuremath{-1.2}	results/hardware/ablation_runs.jsonl + angles.jsonl (paired noisy - ideal, 3 scenarios x 3 seeds)
+HWZThr	3	results/hardware/analysis_plan.json
+MCBandSixteen	0.90	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCBandTwelve	0.86	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCBandTwenty	0.86	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCColdSixteen	0.998	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCColdTwelve	1.000	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCColdTwenty	0.881	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCDoseEps	0.05	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCDoseFourMax	0.35	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCDoseFourMin	0.23	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCDoseThreeMax	0.83	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCDoseThreeMin	0.78	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCDoseTwoMax	1.00	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCDoseTwoMin	1.00	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCGWPinsFive	0.06	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCGWPinsFour	0.41	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCGWPinsLow	1.00	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCGWTwenty	0.815	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCGraphs	30	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCOvSixteen	0.84	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCOvTwelve	0.86	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCOvTwenty	0.72	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCRuns	15{,}390	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCSizeSixteen	16	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCSizeTwelve	12	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCSizeTwenty	20	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCTransferSixteen	\ensuremath{+0.26}	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCTransferTwelve	\ensuremath{-0.07}	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+MCTransferTwenty	\ensuremath{-0.02}	results/s11_maxcut.json + s11_maxcut run store (scripts/s11_maxcut.py) [via make_tables.generalisation_section]
+RKMCTwelveBand	0	results/s11_ranking.json [via make_tables.generalisation_section]
+RKMCTwelveN	24	results/s11_ranking.json [via make_tables.generalisation_section]
+RKMCTwelveOv	24	results/s11_ranking.json [via make_tables.generalisation_section]
+RKMCTwelveRatio	18.3	results/s11_ranking.json [via make_tables.generalisation_section]
+RKMCTwentyBand	10	results/s11_ranking.json [via make_tables.generalisation_section]
+RKMCTwentyN	30	results/s11_ranking.json [via make_tables.generalisation_section]
+RKMCTwentyOv	30	results/s11_ranking.json [via make_tables.generalisation_section]
+RKMCTwentyRatio	21.7	results/s11_ranking.json [via make_tables.generalisation_section]
+RKUCJointBand	19	results/s11_ranking.json [via make_tables.generalisation_section]
+RKUCJointN	20	results/s11_ranking.json [via make_tables.generalisation_section]
+RKUCJointOv	16	results/s11_ranking.json [via make_tables.generalisation_section]
+RKUCJointRatio	1	results/s11_ranking.json [via make_tables.generalisation_section]
+RKUCSixteenBand	30	results/s11_ranking.json [via make_tables.generalisation_section]
+RKUCSixteenN	30	results/s11_ranking.json [via make_tables.generalisation_section]
+RKUCSixteenOv	30	results/s11_ranking.json [via make_tables.generalisation_section]
+RKUCSixteenRatio	12	results/s11_ranking.json [via make_tables.generalisation_section]
+RKUCTwentyTwoBand	19	results/s11_ranking.json [via make_tables.generalisation_section]
+RKUCTwentyTwoN	20	results/s11_ranking.json [via make_tables.generalisation_section]
+RKUCTwentyTwoOv	19	results/s11_ranking.json [via make_tables.generalisation_section]
+RKUCTwentyTwoRatio	1	results/s11_ranking.json [via make_tables.generalisation_section]
+[table] paper_long/tables/hwablation.tex		results/hardware/ablation.csv
+[table] paper_long/tables/hwmagnitude.tex		results/hardware/hw_comparison.json
+[table] paper_long/tables/hwratio.tex		results/hardware/exploratory/a2_ratio.csv
+[table] paper_long/tables/hwsdetect.tex		results/hardware/noise_summary.csv
+[table] paper_long/tables/hwtranspile.tex		results/hardware/transpile.csv, results/hardware/rzz_split.csv
+[table] tables/maxcut.tex		results/s11_maxcut.json, results/s11_ranking.json, s11 run store

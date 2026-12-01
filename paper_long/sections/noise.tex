@@ -1,0 +1,88 @@
+% Noise model and hardware feasibility. Every number is a macro from paper_long/numbers_hw.tex
+% (scripts/paper_long_numbers.py, reading results/hardware/*); see paper_long/numbers_hw_sources.txt.
+\section{Noise Model and Hardware Feasibility}
+\label{sec:noise}
+
+The results above are noise-free. Before running on hardware we asked three questions in simulation: whether the circuits fit a current device, how noise changes what QAOA returns, and which differences between arms a device run could resolve. Everything here is at $p=1$, $\varepsilon=\HWEps$ and the frozen operating point, at L0, L1 and L2 ($n=\HWNLzero$, \HWNLone\ and \HWNLtwo), on a low-, a median- and a high-load held-out scenario per level, with each arm's angles from the production optimiser.
+
+\subsection{Circuit construction and equivalence}
+\label{sec:noise-build}
+
+We build each circuit in Qiskit~\cite{javadi2024qiskit} from the normalised Ising form (Section~\ref{sec:ising}): $R_Y(\theta_j)$ prepares the warm state, the cost layer is $R_Z(2\gamma h_j)$ on every qubit and $R_{ZZ}(2\gamma J_{jk})$ on every coupling, the $X$ mixer is $R_X(2\beta)$, and the warm mixer on qubit $j$ is $R_Y(\theta_j)R_Z(-2\beta)R_Y(-\theta_j)$. Qiskit's little-endian statevector index equals our basis numbering, $x_j=(k\gg j)\,\&\,1$. Against the simulator of Section~\ref{sec:sim}, the worst $\max_k|\Delta P_k|$ over \HWEquivCases\ circuits (L0 and L1, every arm, the stored optimised angles) is \HWEquivWorst, against a tolerance of \HWEquivTol.
+
+\subsection{Transpilation to IBM Heron}
+\label{sec:noise-transpile}
+
+We transpiled every circuit for the IBM Heron processor~\cite{ibm2026processors}, whose native two-qubit gate is CZ on a heavy-hex coupling map, taking the best of several optimisation levels and transpiler seeds (Table~\ref{tab:hwtranspile}). Arms differ only in single-qubit gates, so the CZ count is the same for every arm at a level, up to a few gates of routing noise.
+
+The two-qubit cost comes from the encoding. The demand penalty of Eq.~\eqref{eq:qubo} couples every pair of blocks within an hour, so its couplings form a complete graph on the \HWBlocksLzero--\HWBlocksLtwo\ blocks in each of the \HWHours\ hours (\HWRzzDemandLzero, \HWRzzDemandLone\ and \HWRzzDemandLtwo\ $R_{ZZ}$ gates). The start-up penalty couples each block only to itself in the next hour (\HWRzzStartupLzero, \HWRzzStartupLone\ and \HWRzzStartupLtwo). Each $R_{ZZ}$ costs two CZ before routing. A complete graph does not embed in heavy-hex, so routing must add SWAPs, and it multiplies the CZ count by \HWRouteRatioLzero, \HWRouteRatioLone\ and \HWRouteRatioLtwo\ at L0, L1 and L2.
+
+\begin{table}[t]
+\centering
+\caption{Transpilation to IBM Heron (FakeKingston target), $p=1$, best of transpiler trials per (level, arm); ranges are over arms. RZZ: logical couplings, demand (within hour) $+$ start-up (across hours). CZ a2a: $2\times$RZZ, the count with all-to-all connectivity. Routing: CZ added by routing on heavy-hex. $\mu$s: scheduled duration.}
+\label{tab:hwtranspile}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\resizebox{\columnwidth}{!}{\input{tables/hwtranspile}}
+\end{table}
+
+\subsection{A global depolarising model, and where it fails}
+\label{sec:noise-model}
+
+We model the device as global depolarising noise:
+\begin{equation}
+P_{\mathrm{noisy}}=s\,P+(1-s)\,\frac{g}{2^n},\qquad s=(1-e_2)^{N_{\mathrm{CZ}}}\,(1-e_{\mathrm{ro}})^{n},
+\label{eq:depol}
+\end{equation}
+with $g$ the ground-state degeneracy, $N_{\mathrm{CZ}}$ the transpiled CZ count, and $e_2$, $e_{\mathrm{ro}}$ the median CZ and readout errors. With FakeKingston's medians ($e_2=\HWFakeEtwo$, $e_{\mathrm{ro}}=\HWFakeEro$), $s=\HWSmodelLzero$, \HWSmodelLone\ and \HWSmodelLtwo\ at L0, L1 and L2. We compared the model with Aer simulations of the same circuits under the device-derived noise model (gate depolarising, thermal relaxation and readout error), over \HWNoisePoints\ (level, arm, scenario) points.
+
+The result is two-sided.
+\begin{itemize}
+\item \textbf{Per-shot $P_{\mathrm{opt}}$: the model matches simulation.} (On the device it did not; Section~\ref{sec:hw}.) The mean absolute difference from Aer is \HWModelAerAbs, and the median relative error \HWModelAerRelMedian\%. The $s$ implied by Aer's $P_{\mathrm{opt}}$ is \HWSeffPoneLzero, \HWSeffPoneLone\ and \HWSeffPoneLtwo, against the model's \HWSmodelLzero, \HWSmodelLone\ and \HWSmodelLtwo.
+\item \textbf{Approximation ratio: the model is too pessimistic.} It under-predicts Aer's ratio by \HWModelAerRatio\ on average; Aer's ratios imply $s=\HWSeffRatioMin$--\HWSeffRatioMax. Local noise moves weight to nearby low-energy states rather than to the uniform distribution, so the ratio barely degrades even where $P_{\mathrm{opt}}$ does.
+\end{itemize}
+The model is therefore a model of ground-state sampling, the quantity this paper is about, and not of energy.
+
+\subsection{Which differences a device can resolve}
+\label{sec:noise-detect}
+
+Under Eq.~\eqref{eq:depol}, two arms run in the same scenario share $n$ and $g$, so
+\begin{equation}
+P_{X,\mathrm{noisy}}-P_{E,\mathrm{noisy}}=s\,(P_X-P_E):
+\end{equation}
+global depolarising noise scales the gap between arms by $s$ and never flips their order. The question is whether the gap can be resolved. We define the detectability threshold $s^\star_X$ as the smallest $s$ with
+\begin{equation}
+s\,|P_X-P_E|\;\geq\;\HWZThr\sqrt{\mathrm{var}_X+\mathrm{var}_E},\qquad \mathrm{var}=\frac{P(s)\,(1-P(s))}{N},
+\end{equation}
+for per-shot $P_{\mathrm{opt}}$ with $N=\HWShots$ shots per circuit and the binomial variance evaluated at the noisy $P(s)$, against the random control E. Table~\ref{tab:hwsdetect} gives the median over the representative scenarios. Every learned arm is resolvable from E at $s=\HWDetectLearnedMin$--\HWDetectLearnedMax, far below the device's $s$, at every level. A and F cannot be separated from E at L1 or L2. D is resolvable, but its sign against E changes between scenarios.
+
+\begin{table}[t]
+\centering
+\caption{Detectability threshold $s^\star_X$: the smallest global fidelity $s$ at which arm X's per-shot $P_{\mathrm{opt}}$ is resolved from the random control E at \HWZThr$\sigma$ with \HWShots\ shots per circuit; median over the representative scenarios. ``never'': not resolvable even at $s=1$. Last row: the model's device $s$ (FakeKingston medians).}
+\label{tab:hwsdetect}
+\scriptsize
+\input{tables/hwsdetect}
+\end{table}
+
+\subsection{Which noise channel does what}
+\label{sec:noise-ablation}
+
+We repeated the Aer runs at L0 and L1 for F, D, C-milp and A with one noise channel at a time (Table~\ref{tab:hwablation}). One finding is supported: \emph{arms with wrong pins lose less to noise than arms without}. C-milp, with no wrong pins, loses \HWAblCmilpLossMin--\HWAblCmilpLossMax\% of its $P_{\mathrm{opt}}$ under gate noise, while F, which pins variables wrongly in every scenario, does not lose at all. Its noiseless $P_{\mathrm{opt}}$ is already close to the uniform floor towards which noise mixes.
+
+A stronger reading, that noise acts on F like a small extra $\varepsilon$, is only weakly supported, and we state it as a hypothesis. F's $P_{\mathrm{opt}}$ rises under depolarising gate error alone (ratio \HWAblFDepolLzero\ at L0 and \HWAblFDepolLone\ at L1; paired $z=\HWZFDepolLzero$ and \HWZFDepolLone, \HWZFDepolPooled\ pooled). It does not rise under readout error ($z=\HWZFReadoutLzero$, \HWZFReadoutLone) or thermal relaxation ($z=\HWZFThermalLzero$, \HWZFThermalLone). Raising $\varepsilon$ noiselessly moves F the same way, much more strongly: at L0, $\varepsilon=\HWSweepEpsTen$, \HWSweepEpsFifteen\ and \HWSweepEpsTwenty\ give \HWFSweepTen, \HWFSweepFifteen\ and \HWFSweepTwenty. But the effect is small and does not extend to D, which loses under gate noise at L1 ($z=\HWZDGateLone$).
+
+\begin{table}[t]
+\centering
+\caption{Noise-type ablation (Aer, FakeKingston noise channels, the representative scenarios $\times$ seeds): per-shot $P_{\mathrm{opt}}$ under each channel as a ratio to the noiseless value (Ideal). Gate: depolarising and thermal relaxation on gates; Depol., Thermal: each alone.}
+\label{tab:hwablation}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\input{tables/hwablation}
+\end{table}
+
+\subsection{The metric on hardware is per-shot $P_{\mathrm{opt}}$}
+\label{sec:noise-metric}
+
+The headline metric of the simulation study, $P_{\KMax}$, is the wrong one for a device. At $n\leq\HWNLtwo$ it saturates: \HWSaturatedPct\% of the \HWNoisePoints\ points have noiseless $P_{\KMax}>\HWSatThr$, so it barely separates arms. It also degrades under realistic noise. On the \HWPipePoints\ pre-registered hardware circuits (Section~\ref{sec:hw}), simulated end to end in Aer with device noise, the band-share $R^2$ of $P_{\KMax}$ falls from \HWPipeKPred\ predicted to \HWPipeKAer, while that of per-shot $P_{\mathrm{opt}}$ stays at \HWPipeOneAer\ (predicted \HWPipeOnePred). On the representative scenarios above, where most points are saturated, the $P_{\KMax}$ fit holds (\HWBSKIdeal\ noiseless, \HWBSKAer\ in Aer) only because it is driven by the few unsaturated arms. We therefore use per-shot $P_{\mathrm{opt}}$, the probability that a single sample is an exact ground state, as the hardware metric. It is linear in the noise model, and its variance is binomial.
+
+L2 stays in simulation: at $s=\HWSmodelLtwo$ about half the signal survives, but routing costs \HWCzLtwo\ CZ per circuit, and the hardware run uses L0 and L1 only.

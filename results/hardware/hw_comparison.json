@@ -1,0 +1,741 @@
+{
+ "prereg_created_utc": "2026-11-29T17:42:58+00:00",
+ "backend": "ibm_kingston",
+ "levels": [
+  {
+   "level": "L0",
+   "predicted_ranking": [
+    "C-oracle",
+    "C-milp",
+    "D",
+    "B",
+    "A",
+    "F",
+    "E"
+   ],
+   "raw_ranking": [
+    "D",
+    "C-milp",
+    "C-oracle",
+    "F",
+    "B",
+    "A",
+    "E"
+   ],
+   "raw_mean_P1": {
+    "C-oracle": 0.02783203125,
+    "C-milp": 0.029134114583333332,
+    "D": 0.051025390625,
+    "B": 0.020914713541666668,
+    "A": 0.003173828125,
+    "F": 0.024251302083333332,
+    "E": 0.0015462239583333333
+   },
+   "raw_kendall_tau": 0.5238095238095238,
+   "raw_spearman_rho": 0.7500000000000002,
+   "mit_ranking": [
+    "D",
+    "C-milp",
+    "C-oracle",
+    "F",
+    "B",
+    "A",
+    "E"
+   ],
+   "mit_mean_P1": {
+    "C-oracle": 0.030685534859740377,
+    "C-milp": 0.03197579773390088,
+    "D": 0.057004092430197634,
+    "B": 0.022819244564139834,
+    "A": 0.003476871113072913,
+    "F": 0.026161767094643098,
+    "E": 0.0016748885627075423
+   },
+   "mit_kendall_tau": 0.5238095238095238,
+   "mit_spearman_rho": 0.7500000000000002,
+   "mean_raw_over_predicted_P1": 2.029672787603044
+  },
+  {
+   "level": "L1",
+   "predicted_ranking": [
+    "C-milp",
+    "C-oracle",
+    "D",
+    "B",
+    "F",
+    "E",
+    "A"
+   ],
+   "raw_ranking": [
+    "C-oracle",
+    "C-milp",
+    "D",
+    "B",
+    "F",
+    "E",
+    "A"
+   ],
+   "raw_mean_P1": {
+    "C-milp": 0.045735677083333336,
+    "C-oracle": 0.046468098958333336,
+    "D": 0.038492838541666664,
+    "B": 0.036458333333333336,
+    "F": 0.00244140625,
+    "E": 0.0018717447916666667,
+    "A": 0.0010579427083333333
+   },
+   "raw_kendall_tau": 0.9047619047619049,
+   "raw_spearman_rho": 0.9642857142857145,
+   "mit_ranking": [
+    "C-oracle",
+    "C-milp",
+    "D",
+    "B",
+    "F",
+    "E",
+    "A"
+   ],
+   "mit_mean_P1": {
+    "C-milp": 0.04804110530129882,
+    "C-oracle": 0.0487988383421491,
+    "D": 0.04039925280381899,
+    "B": 0.0381271976972991,
+    "F": 0.0022708566204931247,
+    "E": 0.001891975124538154,
+    "A": 0.001025494117791764
+   },
+   "mit_kendall_tau": 0.9047619047619049,
+   "mit_spearman_rho": 0.9642857142857145,
+   "mean_raw_over_predicted_P1": 0.6448930646761379
+  }
+ ],
+ "band_share": {
+  "K1_raw": 0.7840099675661172,
+  "K1024_raw": 0.4303181711507277,
+  "K1_mit": 0.7848929786627197,
+  "K1024_mit": 0.40451407298049213,
+  "K1_predicted": 0.984139183448748,
+  "K1024_predicted": 0.9467902820267924,
+  "points": 42
+ },
+ "analysis_plan": {
+  "plan_commit": "f7940b2",
+  "plan_modified": false,
+  "levels_with_data": [
+   "L0",
+   "L1"
+  ],
+  "tests": {
+   "1_ranking": {
+    "verdict": "PARTIAL",
+    "mit": {
+     "L0": {
+      "tau": 0.5238095238095238,
+      "p_one_sided": 0.06805555555555555
+     },
+     "L1": {
+      "tau": 0.9047619047619048,
+      "p_one_sided": 0.001388888888888889
+     }
+    },
+    "raw": {
+     "L0": {
+      "tau": 0.5238095238095238,
+      "p_one_sided": 0.06805555555555555
+     },
+     "L1": {
+      "tau": 0.9047619047619048,
+      "p_one_sided": 0.001388888888888889
+     }
+    }
+   },
+   "2_learned_vs_baseline": {
+    "verdict": "NOT CONFIRMED",
+    "cells_passed": 1,
+    "cells": [
+     {
+      "level": "L0",
+      "scenario": 7,
+      "z": {
+       "E": {
+        "mit": 18.208755834125757,
+        "raw": 17.322405903863938
+       },
+       "F": {
+        "mit": 2.353559880437517,
+        "raw": 2.0464086110700745
+       },
+       "A": {
+        "mit": 17.957540404567357,
+        "raw": 17.061082929242485
+       }
+      },
+      "passed": false,
+      "passed_raw": false
+     },
+     {
+      "level": "L0",
+      "scenario": 9,
+      "z": {
+       "E": {
+        "mit": 3.494224329951611,
+        "raw": 3.3210872561610745
+       },
+       "F": {
+        "mit": -1.2341600183903043,
+        "raw": -1.1359256564929998
+       },
+       "A": {
+        "mit": -0.6979669172707909,
+        "raw": -0.6009308727752407
+       }
+      },
+      "passed": false,
+      "passed_raw": false
+     },
+     {
+      "level": "L0",
+      "scenario": 24,
+      "z": {
+       "E": {
+        "mit": 4.731225747163752,
+        "raw": 4.447234535883937
+       },
+       "F": {
+        "mit": 2.7285526056234386,
+        "raw": 2.442698016799282
+       },
+       "A": {
+        "mit": 4.157472572329922,
+        "raw": 3.898896462162276
+       }
+      },
+      "passed": false,
+      "passed_raw": false
+     },
+     {
+      "level": "L1",
+      "scenario": 7,
+      "z": {
+       "E": {
+        "mit": 25.047845552566436,
+        "raw": 24.304580372269204
+       },
+       "F": {
+        "mit": 23.628331150434846,
+        "raw": 22.801047042986205
+       },
+       "A": {
+        "mit": 24.9797076391651,
+        "raw": 24.23102233248918
+       }
+      },
+      "passed": true,
+      "passed_raw": true
+     },
+     {
+      "level": "L1",
+      "scenario": 9,
+      "z": {
+       "E": {
+        "mit": 2.3467465657909186,
+        "raw": 2.2723882643925624
+       },
+       "F": {
+        "mit": 3.345431037410975,
+        "raw": 3.0062450321671657
+       },
+       "A": {
+        "mit": 4.015392940222574,
+        "raw": 3.8462445324773253
+       }
+      },
+      "passed": false,
+      "passed_raw": false
+     },
+     {
+      "level": "L1",
+      "scenario": 24,
+      "z": {
+       "E": {
+        "mit": 1.465434495396143,
+        "raw": 1.483142694790754
+       },
+       "F": {
+        "mit": 4.00246661066821,
+        "raw": 3.9322678591195657
+       },
+       "A": {
+        "mit": 2.510201807006792,
+        "raw": 2.480652859109994
+       }
+      },
+      "passed": false,
+      "passed_raw": false
+     }
+    ],
+    "cells_passed_raw": 1
+   },
+   "3_magnitude": {
+    "verdict": "NOT CONFIRMED",
+    "median_ratio": 0.3946484405589629,
+    "median_ratio_raw": 0.4081514654600041,
+    "ratios": [
+     {
+      "level": "L0",
+      "arm": "B",
+      "scenario": 7,
+      "mit": 0.17970219304552154,
+      "raw": 0.17993884291140275
+     },
+     {
+      "level": "L0",
+      "arm": "C-milp",
+      "scenario": 7,
+      "mit": 0.22786605142459934,
+      "raw": 0.2249685879766677
+     },
+     {
+      "level": "L0",
+      "arm": "C-oracle",
+      "scenario": 7,
+      "mit": 0.19895720958084176,
+      "raw": 0.1964048591924219
+     },
+     {
+      "level": "L0",
+      "arm": "D",
+      "scenario": 7,
+      "mit": 0.4916057581280245,
+      "raw": 0.476028175922917
+     },
+     {
+      "level": "L0",
+      "arm": "B",
+      "scenario": 9,
+      "mit": 0.37192621320488245,
+      "raw": 0.3556405916936142
+     },
+     {
+      "level": "L0",
+      "arm": "C-milp",
+      "scenario": 9,
+      "mit": 0.27073102344135075,
+      "raw": 0.2628361771182869
+     },
+     {
+      "level": "L0",
+      "arm": "C-oracle",
+      "scenario": 9,
+      "mit": 0.15769933536630287,
+      "raw": 0.1484382523377299
+     },
+     {
+      "level": "L0",
+      "arm": "D",
+      "scenario": 9,
+      "mit": 0.2694842452386896,
+      "raw": 0.25900583133732413
+     },
+     {
+      "level": "L0",
+      "arm": "B",
+      "scenario": 24,
+      "mit": 1.009140586535777,
+      "raw": 0.9643337979891603
+     },
+     {
+      "level": "L0",
+      "arm": "C-milp",
+      "scenario": 24,
+      "mit": 0.9141978523289852,
+      "raw": 0.88755887379376
+     },
+     {
+      "level": "L1",
+      "arm": "B",
+      "scenario": 7,
+      "mit": 0.4535070949459688,
+      "raw": 0.46473287321125245
+     },
+     {
+      "level": "L1",
+      "arm": "C-milp",
+      "scenario": 7,
+      "mit": 0.41693235779763654,
+      "raw": 0.42572050664226924
+     },
+     {
+      "level": "L1",
+      "arm": "C-oracle",
+      "scenario": 7,
+      "mit": 0.4654936480726851,
+      "raw": 0.4758327109372594
+     },
+     {
+      "level": "L1",
+      "arm": "D",
+      "scenario": 7,
+      "mit": 0.447892071795048,
+      "raw": 0.4576646196487924
+     },
+     {
+      "level": "L1",
+      "arm": "C-oracle",
+      "scenario": 9,
+      "mit": 0.4630728024357511,
+      "raw": 0.47646946078122576
+     },
+     {
+      "level": "L1",
+      "arm": "D",
+      "scenario": 9,
+      "mit": 0.7691471765593059,
+      "raw": 0.812402377193693
+     },
+     {
+      "level": "L1",
+      "arm": "B",
+      "scenario": 24,
+      "mit": 0.3723645233202893,
+      "raw": 0.3905824242777389
+     },
+     {
+      "level": "L1",
+      "arm": "C-milp",
+      "scenario": 24,
+      "mit": 0.3339990372504397,
+      "raw": 0.35090895089183294
+     }
+    ]
+   },
+   "4_resolvability": {
+    "verdict": "REPORTED",
+    "confusion": {
+     "pred_yes_obs_yes": 21,
+     "pred_yes_obs_no": 5,
+     "pred_no_obs_yes": 1,
+     "pred_no_obs_no": 9
+    },
+    "accuracy": 0.8333333333333334,
+    "accuracy_raw": 0.8333333333333334,
+    "comparisons": [
+     {
+      "level": "L0",
+      "arm": "A",
+      "scenario": 7,
+      "predicted": false,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L0",
+      "arm": "B",
+      "scenario": 7,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "C-milp",
+      "scenario": 7,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "C-oracle",
+      "scenario": 7,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "D",
+      "scenario": 7,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "F",
+      "scenario": 7,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "A",
+      "scenario": 9,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "B",
+      "scenario": 9,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "C-milp",
+      "scenario": 9,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "C-oracle",
+      "scenario": 9,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "D",
+      "scenario": 9,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "F",
+      "scenario": 9,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "A",
+      "scenario": 24,
+      "predicted": false,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L0",
+      "arm": "B",
+      "scenario": 24,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "C-milp",
+      "scenario": 24,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "C-oracle",
+      "scenario": 24,
+      "predicted": false,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L0",
+      "arm": "D",
+      "scenario": 24,
+      "predicted": false,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L0",
+      "arm": "F",
+      "scenario": 24,
+      "predicted": false,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L1",
+      "arm": "A",
+      "scenario": 7,
+      "predicted": false,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L1",
+      "arm": "B",
+      "scenario": 7,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L1",
+      "arm": "C-milp",
+      "scenario": 7,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L1",
+      "arm": "C-oracle",
+      "scenario": 7,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L1",
+      "arm": "D",
+      "scenario": 7,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L1",
+      "arm": "F",
+      "scenario": 7,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L1",
+      "arm": "A",
+      "scenario": 9,
+      "predicted": false,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L1",
+      "arm": "B",
+      "scenario": 9,
+      "predicted": true,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L1",
+      "arm": "C-milp",
+      "scenario": 9,
+      "predicted": true,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L1",
+      "arm": "C-oracle",
+      "scenario": 9,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L1",
+      "arm": "D",
+      "scenario": 9,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L1",
+      "arm": "F",
+      "scenario": 9,
+      "predicted": false,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L1",
+      "arm": "A",
+      "scenario": 24,
+      "predicted": false,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L1",
+      "arm": "B",
+      "scenario": 24,
+      "predicted": true,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L1",
+      "arm": "C-milp",
+      "scenario": 24,
+      "predicted": true,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L1",
+      "arm": "C-oracle",
+      "scenario": 24,
+      "predicted": false,
+      "observed": false,
+      "observed_raw": false
+     },
+     {
+      "level": "L1",
+      "arm": "D",
+      "scenario": 24,
+      "predicted": true,
+      "observed": true,
+      "observed_raw": true
+     },
+     {
+      "level": "L1",
+      "arm": "F",
+      "scenario": 24,
+      "predicted": true,
+      "observed": false,
+      "observed_raw": false
+     }
+    ]
+   },
+   "5_band_share": {
+    "verdict": "NOT CONFIRMED",
+    "R2": 0.7848929786627197,
+    "R2_raw": 0.7840099675661172,
+    "predicted": 0.984,
+    "points": 42
+   },
+   "6_noise_model_form": {
+    "verdict": "REPORTED",
+    "L0": {
+     "s_P1_raw": 0.21233935515958666,
+     "s_P1_mit": 0.23455969480807312,
+     "s_ratio_raw": 0.7289006638189636,
+     "s_ratio_mit": 0.758981072399309,
+     "s_pre_registered": 0.798,
+     "s_gate_pre_registered": 0.8637627234409787
+    },
+    "L1": {
+     "s_P1_raw": 0.33200986543981986,
+     "s_P1_mit": 0.34923424960057936,
+     "s_ratio_raw": 0.8305103808041463,
+     "s_ratio_mit": 0.8324468926629562,
+     "s_pre_registered": 0.735,
+     "s_gate_pre_registered": 0.7909525172601344
+    }
+   }
+  }
+ }
+}

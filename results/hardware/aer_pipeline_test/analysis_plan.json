@@ -1,0 +1,81 @@
+{
+ "title": "Pre-registered analysis plan for the QGUC hardware run",
+ "written_utc": "2026-11-30",
+ "preregistration": {
+  "file": "results/hardware/preregistration.json",
+  "commit": "81e513a4a7a75a3248574740a5676e96f79bb0fa",
+  "backend": "ibm_kingston"
+ },
+ "status": "Committed AFTER the two QPU jobs were submitted (jobs.jsonl: dc679sqnj2vs73dmd1hg L0, dc679tlhdvas73bs1m20 L1, submitted 2026-11-29T18:54Z) but BEFORE any result was retrieved: no results/hardware/raw/ directory, no hw_results.csv, h6_retrieve.py never run on these jobs. This status line was corrected in a separate commit; the metrics, tests and thresholds are unchanged from commit 9b70d02.",
+ "rules": [
+  "Every test below is reported regardless of outcome.",
+  "No test is added, dropped, or re-thresholded after data are seen.",
+  "Any analysis not listed here is labelled EXPLORATORY wherever it is reported."
+ ],
+ "metrics": {
+  "primary": {
+   "name": "per-shot P_opt, readout-mitigated",
+   "definition": "probability mass on the exact ground state(s) after tensored readout mitigation from the same job's all-|0> / all-|1> calibration circuits (scripts/h6_retrieve.py: confusion, mitigate); negatives clipped, renormalised"
+  },
+  "reported_alongside": "per-shot P_opt, raw (no mitigation); every test is also computed on raw and printed, but pass/fail is decided on the primary metric",
+  "secondary": {
+   "name": "best-of-1024 = 1 - (1 - P_opt)^1024",
+   "note": "secondary only: known to saturate and to degrade under realistic noise (simulated pipeline test: band-share R^2 0.95 -> 0.70). Not used in any pass rule."
+  },
+  "shots": 4096,
+  "sigma": "binomial: sigma(P) = sqrt(P (1 - P) / 4096), evaluated at the observed P; the difference of two independent circuits has sigma = sqrt(sigma_1^2 + sigma_2^2). For mitigated P this is an approximation (mitigation inflates variance slightly); it is used as is.",
+  "predicted_for_mitigated": "The pre-registered dep_P1 includes readout loss (s = (1 - e2)^N_CZ (1 - e_ro)^n). Mitigated observations are compared with the same prediction with the readout factor removed: s_gate = s / (1 - e_ro_layout)^n, P_pred_mit = s_gate P_ideal + (1 - s_gate) g / 2^n, with e_ro_layout = s_per_level[L].median_readout_error_layout from the pre-registration. Raw observations are compared with dep_P1 unchanged."
+ },
+ "tests": [
+  {
+   "id": 1,
+   "name": "ranking",
+   "statistic": "Kendall tau between predicted and observed per-shot P_opt across the 7 arms, per level; each arm's value is its mean over the 3 scenarios (predicted: predictions.ranking[L].mean_predicted_P1; observed: mean primary metric).",
+   "threshold": 0.6,
+   "pass_rule": "CONFIRMED if tau >= 0.6 at both levels; PARTIAL if >= 0.6 at exactly one; NOT CONFIRMED otherwise.",
+   "also_report": "one-sided permutation p-value per level: fraction of all 7! = 5040 orderings of the observed values whose tau with the predicted values is >= the observed tau."
+  },
+  {
+   "id": 2,
+   "name": "learned_vs_baseline",
+   "statistic": "In each of the 6 (level, scenario) cells: z_X = (P_C-milp - P_X) / sqrt(sigma_C-milp^2 + sigma_X^2) for X in {E, F, A}, primary metric.",
+   "pass_rule": "A cell passes if z_X >= 3 for all three of E, F and A. CONFIRMED if all 6 cells pass. Report how many of 6 cells pass, and every z.",
+   "cells": 6,
+   "z": 3.0
+  },
+  {
+   "id": 3,
+   "name": "magnitude",
+   "statistic": "ratio = observed / predicted per-shot P_opt, per circuit (level, arm, scenario), for every circuit whose pre-registered predicted P_opt (dep_P1) is >= 0.01. Primary: mitigated observed / P_pred_mit; raw observed / dep_P1 reported alongside.",
+   "min_predicted": 0.01,
+   "interval": [0.67, 1.5],
+   "pass_rule": "CONFIRMED if the median ratio over the included circuits lies in [0.67, 1.5]; NOT CONFIRMED otherwise. Report every ratio."
+  },
+  {
+   "id": 4,
+   "name": "resolvability",
+   "statistic": "For the 36 arm-vs-E comparisons (6 arms x 3 scenarios x 2 levels) listed in predictions.detectability_vs_E (26 predicted resolvable, 10 not): observed resolvable iff |P_X - P_E| >= 3 sqrt(sigma_X^2 + sigma_E^2), primary metric, sign-agnostic.",
+   "pass_rule": "Report the 2x2 confusion matrix (predicted vs observed) and accuracy = (agreements) / 36. No pass threshold; reported as a number.",
+   "predicted_resolvable": 26,
+   "predicted_not_resolvable": 10,
+   "z": 3.0
+  },
+  {
+   "id": 5,
+   "name": "band_share",
+   "statistic": "R^2 of the logistic least-squares fit of observed per-shot P_opt (primary metric) on band share x = log10(overlap0 / m_e05), over all 42 circuits (7 arms x 3 scenarios x 2 levels); same fit as scripts/h2_noise_prediction.logistic_r2.",
+   "predicted": 0.984,
+   "threshold": 0.8,
+   "pass_rule": "CONFIRMED if R^2 >= 0.8; NOT CONFIRMED otherwise. Compare with the pre-registered 0.984."
+  },
+  {
+   "id": 6,
+   "name": "noise_model_form",
+   "statistic": "Per level, implied s by least squares over the 21 circuits (7 arms x 3 scenarios): P_obs - u = s (P_ideal - u), u = g / 2^n, s = sum(a b) / sum(a^2) with a = P_ideal - u, b = P_obs - u. Separately, approximation-ratio-implied s from r_obs - r_u = s (r_ideal - r_u), r_u = approximation ratio of the uniform distribution, r_ideal = pre-registered ideal_ratio.",
+   "pre_registered_s": {"L0": 0.798, "L1": 0.735},
+   "comparison": "raw-implied s vs the pre-registered s (which includes readout); mitigated-implied s vs s_gate (readout factor removed).",
+   "expectation": "approximation-ratio-implied s is expected to be higher than the P_opt-implied s (per the Aer pipeline finding).",
+   "pass_rule": "No pass threshold: report-only."
+  }
+ ]
+}

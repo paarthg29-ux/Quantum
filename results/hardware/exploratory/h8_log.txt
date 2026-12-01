@@ -1,0 +1,12 @@
+EXPLORATORY (not pre-registered)
+A1 L0: s pre-registered 0.798; extended (prereg cal) 0.332 [gates+ro 0.729, T1 0.780, T2 0.583, length 5.5 us, mean idle 4.0 us]; extended (run-time cal) 0.325; observed 0.212; gap explained (log) 0.66 / 0.68
+   drift (2026-11-29T18:54:46.235984+00:00): CZ 1.34e-03 -> 1.34e-03 on 23 edges; readout 7.87e-03 -> 8.36e-03 on 10 qubits; T1 280 -> 280 us; T2 135 -> 135 us
+A1 L1: s pre-registered 0.735; extended (prereg cal) 0.450 [gates+ro 0.661, T1 0.912, T2 0.746, length 4.5 us, mean idle 2.1 us]; extended (run-time cal) 0.449; observed 0.332; gap explained (log) 0.62 / 0.62
+   drift (2026-11-29T18:54:48.092308+00:00): CZ 1.64e-03 -> 1.64e-03 on 20 edges; readout 6.04e-03 -> 5.74e-03 on 12 qubits; T1 290 -> 290 us; T2 177 -> 177 us
+A2: median retention (mitigated / ideal), n = 42: approximation ratio 0.962 (gain 0.787); per-shot P_opt 0.440
+A3 all: wrong_pins rho +0.22 (p 0.155, n 42); pin_strength rho -0.11 (p 0.493, n 42); scenario rho +0.15 (p 0.334, n 42)
+A3 predicted>=0.01: wrong_pins rho +0.07 (p 0.788, n 18); pin_strength rho -0.16 (p 0.517, n 18); scenario rho +0.22 (p 0.377, n 18)
+A3 all_without_L0s7_D_F: wrong_pins rho +0.17 (p 0.300, n 40); pin_strength rho -0.16 (p 0.322, n 40); scenario rho +0.22 (p 0.174, n 40)
+   outlier L0 s7 D: retention 0.49 (wrong pins 0); other arms at L0 s7: median 0.23
+   outlier L0 s7 F: retention 11.23 (wrong pins 2); other arms at L0 s7: median 0.23
+A4: band-share R^2 (K=1, mitigated): pooled 0.785 (n 42); L0 0.647 (n 21); L1 0.982 (n 21); scenario fixed effects 0.850 (6 groups)

@@ -126,3 +126,16 @@ When an arm's $\varepsilon$ is chosen on the data, we cross-validate by splittin
 \paragraph{\NLfour\ qubits} From \LfourPool\ draws (\LfourPoolSignatures\ distinct ground-state/pin signatures) we selected \LfourNStruct\ structurally distinct instances by farthest-point sampling, each carrying its signature's population weight. They cover \LfourCoverage\% of the demand distribution, and over-represent instances where the LP pins two or more bits wrongly (\LfourSelFracTwo\% vs.\ \LfourPoolFracTwo\%). We report per-structure and reweighted means; the population frequency of hard instances comes from the census, which counted wrong pins on \NCensus\ paired draws per cell, without running QAOA.
 
 \paragraph{Robustness and baselines} These reuse the main scenarios: finite-shot optimisation (metrics still exact at the chosen parameters), Nelder--Mead, out-of-distribution tests of the unchanged L2 GCN, and simulated annealing on the identical QUBO, compiled with numba~\cite{lam2015numba}.
+
+\subsection{MaxCut}
+\label{sec:maxcut}
+
+To test what carries over to a second problem class, we repeated the protocol on 3-regular MaxCut, $H_C=\sum_{(i,j)}Z_iZ_j$, with \MCGraphs\ random connected graphs at each of $n=\MCSizeTwelve$, \MCSizeSixteen\ and \MCSizeTwenty. The warm state, mixer, optimiser, stopping rule, $\varepsilon$ sweep, metric and initial-state features are those of the UC study, unchanged; the sources and the analysis were fixed before any run. The sources are:
+\begin{itemize}
+\item the cold start;
+\item Goemans--Williamson (GW): the SDP relaxation, with optimality certified by its dual, rounded with one random hyperplane, the cut taken as $\mathbf c$;
+\item GW followed by single-flip local search;
+\item the random control E;
+\item \emph{badly pinned} starts: one optimal cut with $k$ vertices flipped, $k$ from zero to four, nested along a fixed random order. With $k=0$ this is the optimum itself, used only as the zero-dose reference.
+\end{itemize}
+Maximum cuts are at least two-fold degenerate; overlap and $P_K$ sum over all of them, and wrong pins are counted against the nearest one.
