@@ -20,6 +20,13 @@
 \item job record \texttt{\HWCommitJobRec} (\HWCommitTimeJobRec).
 \end{itemize}
 
+\paragraph{Second run} SamplerV2 in job mode, \HWShots\ shots, the sampler's dynamical decoupling and twirling off (DD explicit in the DD-on circuits). Jobs, in this order (QPU time \HWRQpuUsedKingLzero, \HWRQpuUsedKingLone, \HWRQpuUsedFezLzero\ and \HWRQpuUsedFezLone\,s; \HWRQpuUsed\,s in total):
+\begin{itemize}
+\item \HWBackend\ L0 \texttt{\HWRJobKingLzero} (submitted \HWRJobTimeKingLzero\ UTC), L1 \texttt{\HWRJobKingLone} (\HWRJobTimeKingLone);
+\item \texttt{ibm\_fez} L0 \texttt{\HWRJobFezLzero} (\HWRJobTimeFezLzero), L1 \texttt{\HWRJobFezLone} (\HWRJobTimeFezLone).
+\end{itemize}
+Commits: pre-registered predictions and analysis plan \texttt{\HWRCommitPrereg} (\HWRCommitTimePrereg), pushed to the remote before submission; submission and analysis scripts \texttt{\HWRCommitScripts} (\HWRCommitTimeScripts); job record \texttt{\HWRCommitJobRec} (\HWRCommitTimeJobRec). Calibration pinned for transpilation: \HWBackend\ \HWRCalibPinKing\ UTC (the first run's), \texttt{ibm\_fez} \HWRCalibFez\ UTC. Reproduction: \texttt{python scripts/h11\_submit\_dd.py} (dry run; \texttt{--confirm} submits), \texttt{h12\_retrieve\_dd.py} (verdicts T1--T6), \texttt{h14\_run2\_exploratory.py} (Section~\ref{sec:hw-run2}, exploratory; \texttt{--offline} reuses the cached calibration).
+
 \paragraph{Reproduction} From the repository root (Python environment as in the reproducibility guide):
 \begin{itemize}\raggedright
 \item \texttt{python -m pytest tests/test\_hardware\_build.py -q}: equivalence of the Qiskit circuits and the simulator;

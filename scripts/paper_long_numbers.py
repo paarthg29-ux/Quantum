@@ -687,6 +687,234 @@ def exploratory_section():
     mac("HWXBSLzeroNoOutN", str(s4["L0_without_s7_D_F"]["n"]), so)
 
 
+DEV = {"ibm_kingston": "King", "ibm_fez": "Fez"}
+CND = {"off": "Off", "on": "On"}
+
+
+def run2_section():
+    """Hardware run 2 (DD test, replication, ibm_fez): protocol, the six pre-registered verdicts (h12), the
+    robustness table and the exploratory results (h14). Sources: results/hardware/run2/*."""
+    R2 = HW / "run2"
+    X2 = R2 / "exploratory"
+    comp_p, pre_p, plan_p = R2 / "hw_comparison_dd.json", R2 / "preregistration_dd.json", R2 / "analysis_plan_dd.json"
+    if not comp_p.exists():
+        return
+    comp, pre, plan = (json.loads(p.read_text()) for p in (comp_p, pre_p, plan_p))
+    sc, sp, spl = rel(comp_p), rel(pre_p), rel(plan_p)
+    T = comp["analysis_plan"]["tests"]
+    TP = {t["id"]: t for t in plan["tests"]}
+
+    # ---- protocol
+    c = git_find("hardware run2: pre-registered DD predictions and analysis plan")
+    mac("HWRCommitPrereg", c[:7], "git log")
+    mac("HWRCommitTimePrereg", git_time(c), "git log")
+    for name, subject in (("HWRCommitScripts", "hardware run2: DD plan, budget, submit/retrieve scripts and Aer dry run"),
+                          ("HWRCommitJobRec", "hardware run2: job record (4 jobs, kingston + fez)")):
+        h = git_find(subject)
+        mac(name, h[:7], "git log")
+        mac(name.replace("Commit", "CommitTime"), git_time(h), "git log")
+    on_origin = subprocess.run(["git", "branch", "-r", "--contains", c], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    if not on_origin:
+        raise SystemExit(f"run-2 pre-registration {c} is not on origin")
+    mac("HWRCreatedUTC", pre["created_utc"].replace("T", " ")[:19], sp)
+    D_ = pre["devices"]
+    mac("HWRCalibPinKing", D_["ibm_kingston"]["pinned_calibration_utc"].replace("T", " ")[:19], sp)
+    mac("HWRCalibLiveKing", D_["ibm_kingston"]["live_calibration_utc"].replace("T", " ")[:19], sp)
+    mac("HWRCalibFez", D_["ibm_fez"]["pinned_calibration_utc"].replace("T", " ")[:19], sp)
+    for L, lv in LV.items():
+        if L not in D_["ibm_fez"]["levels"]:
+            continue
+        f = D_["ibm_fez"]["levels"][L]
+        mac(f"HWRLayoutFez{lv}", ", ".join(map(str, f["initial_layout"])), sp)
+        mac(f"HWROptFez{lv}", f"{f['opt_level']}/{f['seed']}", sp)
+    cz = {(j["device"], j["level"]): sorted({cc["fingerprint"]["cz"] for cc in j["circuits"]}) for j in pre["jobs"]}
+    for (d, lvl), v in cz.items():
+        mac(f"HWRCz{DEV[d]}{LV[f'L{lvl}']}", str(v[0]) if len(v) == 1 else f"{v[0]}--{v[-1]}", sp)
+    xs = [cc["dd_placement"]["dd_x_added"] for j in pre["jobs"] for cc in j["circuits"] if cc["condition"] == "on"]
+    mac("HWRDDXMin", str(min(xs)), sp)
+    mac("HWRDDXMax", str(max(xs)), sp)
+    for d in DEV:
+        mac(f"HWRXns{DEV[d]}", f"{D_[d]['dd_config']['x_duration_s_median'] * 1e9:.0f}", sp)
+    mac("HWRIdentityMax", sci(max(v["identity"]["max_abs_diff"] for d in D_.values() for v in d["levels"].values()) or 1e-16, 0)
+        if max(v["identity"]["max_abs_diff"] for d in D_.values() for v in d["levels"].values()) > 0 else "0", sp)
+    mac("HWRIdentityTol", sci(pre["design"]["identity_tol"], 0), sp)
+    mac("HWROrderSeed", str(pre["design"]["order_seed"]), sp)
+    mac("HWRNJobs", str(len(pre["jobs"])), sp)
+    mac("HWRNCircJob", str(pre["jobs"][0]["n_circuits"]), sp)
+    mac("HWRNCircTotal", str(sum(j["n_circuits"] for j in pre["jobs"])), sp)
+    mac("HWRQpuEst", f"{pre['budget']['chosen']['scaled_s']:.0f}", sp)
+    jobs = [json.loads(line) for line in (R2 / "jobs.jsonl").read_text().splitlines() if line.strip()]
+    sj = rel(R2 / "jobs.jsonl")
+    cal = json.loads((X2 / "e1_calibration.json").read_text()) if (X2 / "e1_calibration.json").exists() else None
+    used = 0
+    for j in jobs:
+        k = DEV[j["device"]] + LV["L%d" % j["level"]]
+        mac(f"HWRJob{k}", j["job_id"], sj)
+        mac(f"HWRJobTime{k}", j["submitted_utc"].replace("T", " ")[:19], sj)
+        if j["prereg_commit"][:7] != c[:7]:
+            raise SystemExit(f"job {j['job_id']} was not submitted against the run-2 pre-registration")
+        if cal:
+            q = cal["times"]["run2_usage"][j["job"]]["qpu_charge_time_seconds"]
+            used += q
+            mac(f"HWRQpuUsed{k}", str(q), rel(X2 / "e1_calibration.json") + " (IBM job metrics)")
+    if cal:
+        mac("HWRQpuUsed", str(used), rel(X2 / "e1_calibration.json") + " (IBM job metrics)")
+
+    # ---- T1
+    t = T["T1_dd_effect"]
+    mac("HWRTOneVerdict", t["verdict"], sc)
+    mac("HWRTOneMinP", str(TP["T1"]["min_P_off"]), spl)
+    mac("HWRTOneAlpha", str(TP["T1"]["alpha"]), spl)
+    for d in DEV:
+        v = t[d]
+        mac(f"HWRTOneD{DEV[d]}", sz(v["mit"]["median_log_ratio"], 3), sc)
+        mac(f"HWRTOneRatio{DEV[d]}", f2(v["mit"]["median_ratio"]), sc)
+        mac(f"HWRTOneP{DEV[d]}", f2(v["mit"]["p_one_sided"]), sc)
+        mac(f"HWRTOneN{DEV[d]}", str(v["mit"]["n"]), sc)
+        mac(f"HWRTOneDRaw{DEV[d]}", sz(v["raw"]["median_log_ratio"], 3), sc)
+        mac(f"HWRTOnePRaw{DEV[d]}", f2(v["raw"]["p_one_sided"]), sc)
+        mac(f"HWRTOneVerdict{DEV[d]}", v["verdict"], sc)
+    # ---- T2
+    t = T["T2_dd_closes_gap"]
+    mac("HWRTTwoVerdict", t["verdict"], sc)
+    for d in DEV:
+        for L, lv in (("L0", "Lzero"), ("L1", "Lone")):
+            for cond in ("off", "on"):
+                e = t[d][f"{L}_{cond}"]
+                k = f"{DEV[d]}{lv}{CND[cond]}"
+                mac(f"HWRTTwoObs{k}", f3(e["mit"]["s_obs"]), sc)
+                mac(f"HWRTTwoPred{k}", f3(e["mit"]["s_pred"]), sc)
+                mac(f"HWRTTwoLog{k}", f2(e["mit"]["abs_log_obs_over_pred"]), sc)
+                mac(f"HWRTTwoObsRaw{k}", f3(e["raw"]["s_obs"]), sc)
+                mac(f"HWRTTwoPredRaw{k}", f3(e["raw"]["s_pred"]), sc)
+    # ---- T3
+    t = T["T3_replication"]
+    mac("HWRTThreeVerdict", t["verdict"], sc)
+    mac("HWRTThreeMedian", f2(t["mit"]["median_ratio"]), sc)
+    mac("HWRTThreeMedianRaw", f2(t["raw"]["median_ratio"]), sc)
+    mac("HWRTThreeNRatio", str(t["mit"]["n_ratio"]), sc)
+    mac("HWRTThreeN", str(t["mit"]["n"]), sc)
+    mac("HWRTThreeRho", f2(t["mit"]["spearman"]), sc)
+    mac("HWRTThreeRhoRaw", f2(t["raw"]["spearman"]), sc)
+    mac("HWRTThreeLo", str(TP["T3"]["interval"][0]), spl)
+    mac("HWRTThreeHi", str(TP["T3"]["interval"][1]), spl)
+    mac("HWRTThreeRhoThr", str(TP["T3"]["spearman_threshold"]), spl)
+    mac("HWRTThreeMinP", str(TP["T3"]["min_P_run1"]), spl)
+    mac("HWRSessionFactor", f"{t['mit']['median_ratio']:.1f}", sc + " (T3 median ratio, one decimal)")
+    # ---- T4 / T5
+    t4, t5 = T["T4_ranking"], T["T5_band_share"]
+    mac("HWRTFourVerdict", t4["verdict"], sc)
+    mac("HWRTFourThr", str(TP["T4"]["threshold"]), spl)
+    mac("HWRTFiveVerdict", t5["verdict"], sc)
+    mac("HWRTFiveThr", str(TP["T5"]["threshold"]), spl)
+    taus, r2s = [], []
+    for d in DEV:
+        for cond in ("off", "on"):
+            key = f"{d}_{cond}"
+            mac(f"HWRTFiveRtwo{DEV[d]}{CND[cond]}", f3(t5[key]["pooled"]["R2"]), sc)
+            mac(f"HWRTFiveRtwoRaw{DEV[d]}{CND[cond]}", f3(t5[key]["pooled"]["R2_raw"]), sc)
+            mac(f"HWRTFivePred{DEV[d]}{CND[cond]}", f3(t5[key]["pooled"]["predicted"]), sc)
+            for L, lv in (("L0", "Lzero"), ("L1", "Lone")):
+                k = f"{DEV[d]}{CND[cond]}{lv}"
+                mac(f"HWRTFourTau{k}", f2(t4[key][L]["mit"]["tau"]), sc)
+                mac(f"HWRTFourP{k}", f3(t4[key][L]["mit"]["p_one_sided"]), sc)
+                taus.append(t4[key][L]["mit"]["tau"])
+                r2s.append(t5[key][L]["R2"])
+    mac("HWRTauMin", f2(min(taus)), sc)
+    mac("HWRTauMax", f2(max(taus)), sc)
+    mac("HWRNCells", str(len(taus)), sc)
+    pooled = [t5[f"{d}_{cond}"]["pooled"]["R2"] for d in DEV for cond in ("off", "on")]
+    mac("HWRBSPooledPctMin", f"{100 * min(pooled):.0f}", sc + " (pooled R^2, 4 device x condition fits)")
+    mac("HWRBSPooledPctMax", f"{100 * max(pooled):.0f}", sc + " (pooled R^2, 4 device x condition fits)")
+    mac("HWRBSPctMin", f"{100 * min(r2s):.0f}", sc + " (per-level R^2, 8 cells)")
+    mac("HWRBSPctMax", f"{100 * max(r2s):.0f}", sc + " (per-level R^2, 8 cells)")
+    # ---- T6
+    t = T["T6_cross_device"]
+    mac("HWRTSixVerdict", t["verdict"], sc)
+    mac("HWRTSixRho", f2(t["mit"]["spearman"]), sc)
+    mac("HWRTSixRhoRaw", f2(t["raw"]["spearman"]), sc)
+
+    # ---- exploratory (h14)
+    if not (X2 / "e1_session.json").exists():
+        return
+    e1 = json.loads((X2 / "e1_session.json").read_text())
+    s1 = rel(X2 / "e1_session.json")
+    o = e1["observed"]
+    mac("HWRXSessIQRLo", f2(o["q25"]), s1)
+    mac("HWRXSessIQRHi", f2(o["q75"]), s1)
+    mac("HWRXSessMin", f2(o["min"]), s1)
+    mac("HWRXSessMax", f2(o["max"]), s1)
+    mac("HWRXSessAbovePct", f"{100 * o['frac_above_1']:.0f}", s1)
+    mac("HWRXSessLzero", f2(o["per_level"]["L0"]), s1)
+    mac("HWRXSessLone", f2(o["per_level"]["L1"]), s1)
+    mac("HWRSessionFactorLzero", f"{o['per_level']['L0']:.1f}", s1 + " (L0 median ratio, one decimal)")
+    preds = [v for L in e1["models"].values() for v in L["predicted_P_ratio_run2_over_run1"].values()]
+    mac("HWRXCalPredMin", f2(min(preds)), s1)
+    mac("HWRXCalPredMax", f2(max(preds)), s1)
+    mac("HWRXCalExplains", "yes" if e1["calibration_explains"] else "no", s1)
+    for L, lv in (("L0", "Lzero"), ("L1", "Lone")):
+        m = e1["models"][L]
+        for k, name in (("s_gate_readout_mit", "Sgr"), ("s_extended_mit", "Sext")):
+            mac(f"HWRXCalPred{name}{lv}", f2(m["predicted_P_ratio_run2_over_run1"][k]), s1)
+        for q, name, fmt in (("cz_error", "Cz", lambda x: sci(x, 2)), ("readout_error", "Ro", lambda x: sci(x, 2)),
+                             ("T1_us", "Tone", lambda x: f"{x:.0f}"), ("T2_us", "Ttwo", lambda x: f"{x:.0f}")):
+            dd = m["drift"][q]
+            mac(f"HWRXDrift{name}One{lv}", fmt(dd["median_run1"]), s1)
+            mac(f"HWRXDrift{name}Two{lv}", fmt(dd["median_run2"]), s1)
+            mac(f"HWRXDrift{name}RMin{lv}", f2(dd["min_ratio"]), s1)
+            mac(f"HWRXDrift{name}RMax{lv}", f2(dd["max_ratio"]), s1)
+    mac("HWRXRunOneUTC", e1["models"]["L0"]["run1_utc"].replace("T", " ")[:16], s1)
+    mac("HWRXRunTwoUTC", e1["models"]["L0"]["run2_utc"].replace("T", " ")[:16], s1)
+    import datetime as _dt
+
+    gap = (_dt.datetime.fromisoformat(e1["models"]["L0"]["run2_utc"]) - _dt.datetime.fromisoformat(e1["models"]["L0"]["run1_utc"]))
+    mac("HWRDaysApart", f"{gap.total_seconds() / 86400:.0f}", s1 + " (kingston L0 execution start, run 2 - run 1, days)")
+    e2 = json.loads((X2 / "e2_simple_model.json").read_text())
+    s2 = rel(X2 / "e2_simple_model.json")
+    mac("HWRXSimpleSMin", f2(e2["mit_ratio_min"]), s2)
+    mac("HWRXSimpleSMax", f2(e2["mit_ratio_max"]), s2)
+    mac("HWRXSimpleSMed", f2(e2["mit_ratio_median"]), s2)
+    t3s = e2["run1_test3_statistic"]
+    mac("HWRXOverMin", f2(min(v["median_pred_over_obs"] for v in t3s.values())), s2)
+    mac("HWRXOverMax", f2(max(v["median_pred_over_obs"] for v in t3s.values())), s2)
+    mac("HWRXOverKingOff", f2(t3s["ibm_kingston|off"]["median_pred_over_obs"]), s2)
+    mac("HWRXOverN", str(t3s["ibm_kingston|off"]["n"]), s2)
+    for d in DEV:
+        for cond in ("off", "on"):
+            if (d, cond) != ("ibm_kingston", "off"):
+                mac(f"HWRXOver{DEV[d]}{CND[cond]}", f2(t3s[f"{d}|{cond}"]["median_pred_over_obs"]), s2)
+    e3 = json.loads((X2 / "e3_summary.json").read_text())
+    s3 = rel(X2 / "e3_summary.json")
+    for scope, name in (("ibm_kingston", "King"), ("ibm_fez", "Fez"), ("pooled", "Pool")):
+        mac(f"HWRXIdleRho{name}", sz(e3[scope]["idle_fraction"]["rho"], 2), s3)
+        mac(f"HWRXIdleP{name}", f2(e3[scope]["idle_fraction"]["p"]), s3)
+        mac(f"HWRXPulseRho{name}", sz(e3[scope]["dd_pulses"]["rho"], 2), s3)
+        mac(f"HWRXPulseP{name}", f2(e3[scope]["dd_pulses"]["p"]), s3)
+        mac(f"HWRXDDN{name}", str(e3[scope]["idle_fraction"]["n"]), s3)
+    mac("HWRXIdleFracMin", f2(e3["pooled"]["idle_fraction_range"][0]), s3)
+    mac("HWRXIdleFracMax", f2(e3["pooled"]["idle_fraction_range"][1]), s3)
+    e5 = json.loads((X2 / "e5_summary.json").read_text())
+    s5 = rel(X2 / "e5_summary.json")
+    mac("HWRXAboveF", str(e5["F"]["above"]), s5)
+    mac("HWRXAboveCells", str(e5["F"]["cells"]), s5)
+    mac("HWRXAboveFRunOne", str(e5["F"]["by_run"]["run1"]), s5)
+    mac("HWRXAboveFRunTwo", str(e5["F"]["by_run"]["run2"]), s5)
+    others = {a: v["above"] for a, v in e5.items() if a != "F"}
+    mac("HWRXAboveOthersMax", str(max(others.values())), s5)
+    mac("HWRXAboveOthersTotal", str(sum(others.values())), s5)
+    mac("HWRXAboveOthersList", ", ".join(f"{a} {v}" for a, v in others.items()), s5)
+
+    # robustness table (E4)
+    rob = rows(X2 / "e4_robustness.csv")
+    body = []
+    for r in rob:
+        body.append([r["run"], r["device"].replace("ibm_", ""), r["condition"], r["level"], f2(float(r["tau"])),
+                     f3(float(r["p"])), f3(float(r["R2"])), f3(float(r["R2_pooled"]))])
+    TABLE_SOURCES["hwrobust"] = [table("hwrobust", "cllcrrrr", ["Run", "Device", "DD", "Level", r"$\tau$", "$p$",
+                                                                  "$R^2$ (level)", "$R^2$ (pooled)"], body, midrules=(2,)),
+                                 rel(X2 / "e4_robustness.csv"), rel(HW / "hw_comparison.json"), sc]
+
+
 def main(comp_path=HW / "hw_comparison.json", results_csv=HW / "hw_results.csv", out_tex=PL / "numbers_hw.tex",
          figdir=FIGS):
     TABLES.mkdir(parents=True, exist_ok=True)
@@ -703,6 +931,8 @@ def main(comp_path=HW / "hw_comparison.json", results_csv=HW / "hw_results.csv",
         if Path(comp_path).resolve() == (HW / "hw_comparison.json").resolve():
             exploratory_section()
         mac("HWResultsComplete", "1", rel(comp_path))
+        if Path(comp_path).resolve() == (HW / "hw_comparison.json").resolve():
+            run2_section()
     else:
         for k, what in RESULT_MACROS.items():
             todo(k, what)

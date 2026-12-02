@@ -1,10 +1,12 @@
 % Hardware validation. Every number is a macro from paper_long/numbers_hw.tex (scripts/paper_long_numbers.py).
 % Result macros are \todo{} placeholders until results/hardware/hw_comparison.json covers both levels;
 % re-run scripts/paper_long_numbers.py after scripts/h6_retrieve.py and they fill in.
-\section{Hardware Validation on IBM Heron (\HWBackend)}
+\section{Hardware Validation on IBM Heron}
 \label{sec:hw}
 
-\subsection{Protocol}
+We ran the hardware test twice, each time pre-registered before submission. The first run (Sections~\ref{sec:hw-protocol}--\ref{sec:hw-exploratory}) used \HWBackend. The second (Section~\ref{sec:hw-run2}) repeated the same circuits on the same qubits of \HWBackend, added \texttt{ibm\_fez}, and tested dynamical decoupling. Every verdict of the first run stands as printed; the second run changes only how the first run's absolute numbers are interpreted.
+
+\subsection{First run: protocol}
 \label{sec:hw-protocol}
 
 \paragraph{Circuits} L0 and L1 ($n=\HWNLzero$ and \HWNLone) $\times$ \HWNArms\ arms (A, B, C-milp, C-oracle, D, E, F) $\times$ \HWNScen\ scenarios, at $p=1$ and $\varepsilon=\HWEps$: \HWNMain\ circuits. The scenarios span the dose--response of Section~\ref{sec:res-pins}. From a pool of \HWPoolSize\ held-out scenarios (seed \HWPoolSeed) we counted the wrong pins of D and F in each and took, per category, the lowest-index scenario that falls in the same category at both levels, with C-milp at zero wrong pins and a unique ground state:
@@ -34,7 +36,7 @@ The predictions therefore precede the data and the submission. The analysis plan
 
 \paragraph{Disclosures} The main study ran at L2 and L4, so L0 and L1 had no stored angles or models. Their angles were regenerated with the production optimiser, and their GNN models were newly trained with the same recipe (Section~\ref{sec:gcn}): held-out accuracy \HWGnnAccMin--\HWGnnAccMax, against a majority-class baseline of \HWGnnBaseMin--\HWGnnBaseMax. L2 is simulated in Aer only, because its predicted $s$ is \HWSmodelLtwo\ (Section~\ref{sec:noise-metric}).
 
-\subsection{Pre-registered tests}
+\subsection{First run: pre-registered tests}
 \label{sec:hw-tests}
 
 The primary metric is per-shot $P_{\mathrm{opt}}$ after readout mitigation; raw values are reported alongside. Best-of-\KMax\ is secondary (Section~\ref{sec:noise-metric}) and enters no test. Uncertainties are binomial at \HWShots\ shots, which for mitigated values is an approximation. For mitigated data the predictions are compared with readout loss removed from $s$ ($s_{\mathrm{gate}}=\HWSgateLzero$ and \HWSgateLone); raw data are compared with the pre-registered $s$. Every test is reported regardless of outcome. No test was added, dropped or re-thresholded after the data were seen. The verdicts below are those printed by the analysis script.
@@ -94,12 +96,12 @@ The primary metric is per-shot $P_{\mathrm{opt}}$ after readout mitigation; raw 
 
 Readout calibration from the run itself gives median $p_{1|0}/p_{0|1}$ of \HWReadoutLzero\ at L0 and \HWReadoutLone\ at L1. Fig.~\ref{fig:hwpredobs} sets every circuit's observation against its prediction.
 
-\subsection{Exploratory analysis}
+\subsection{First run: exploratory analysis}
 \label{sec:hw-exploratory}
 
 \emph{Everything in this subsection is EXPLORATORY.} It goes beyond the six pre-registered tests, was specified after the data were seen, and changes none of their verdicts (script \texttt{h8\_exploratory.py}; outputs in \texttt{results/hardware/exploratory/}).
 
-\paragraph{Why the device was noisier than predicted (exploratory)} The pre-registered $s$ used median CZ and readout errors only. We recomputed survival per circuit from the transpiled circuit itself: the product of $(1-e)$ over every CZ and single-qubit gate with its own calibrated error, over every measured qubit's readout error, and, per active physical qubit, idle decoherence $e^{-t_{\mathrm{idle}}/T_1}$ and dephasing $e^{-t_{\mathrm{idle}}/T_2}$. Here $t_{\mathrm{idle}}$ is the circuit length before measurement minus that qubit's busy time in an as-soon-as-possible schedule. Multiplying both idle factors double-counts part of $T_1$, so this is an upper bound on idle decay. The circuits last \HWXLenLzero\,$\mu$s (L0) and \HWXLenLone\,$\mu$s (L1), with a mean idle time of \HWXIdleLzero\ and \HWXIdleLone\,$\mu$s per qubit. At the pre-registration calibration, the median survival per level is:
+\paragraph{Why the device was noisier than predicted in the first run (exploratory)} The pre-registered $s$ used median CZ and readout errors only. We recomputed survival per circuit from the transpiled circuit itself: the product of $(1-e)$ over every CZ and single-qubit gate with its own calibrated error, over every measured qubit's readout error, and, per active physical qubit, idle decoherence $e^{-t_{\mathrm{idle}}/T_1}$ and dephasing $e^{-t_{\mathrm{idle}}/T_2}$. Here $t_{\mathrm{idle}}$ is the circuit length before measurement minus that qubit's busy time in an as-soon-as-possible schedule. Multiplying both idle factors double-counts part of $T_1$, so this is an upper bound on idle decay. The circuits last \HWXLenLzero\,$\mu$s (L0) and \HWXLenLone\,$\mu$s (L1), with a mean idle time of \HWXIdleLzero\ and \HWXIdleLone\,$\mu$s per qubit. At the pre-registration calibration, the median survival per level is:
 
 \begin{center}
 \scriptsize
@@ -121,6 +123,8 @@ observed, $P_{\mathrm{opt}}$-implied (raw) & \HWTSixPoneRawLzero & \HWTSixPoneRa
 On a log scale, the extended estimate accounts for \HWXGapLzero\% (L0) and \HWXGapLone\% (L1) of the gap between the pre-registered and the observed $s$, most of it from idle dephasing. \emph{It does not close the gap}: even this upper bound on idle decay predicts more survival than was observed. Crosstalk, leakage and coherent errors were not modelled and remain untested candidates for the remainder.
 
 Calibration drift does not explain the gap either. The jobs ran from \HWRunStartLzero\ to \HWRunEndLone\ UTC. On the frozen qubits, the calibration in force then had the same median CZ error as the pre-registered one (L0 \HWXCzPreLzero\ $\to$ \HWXCzRunLzero, L1 \HWXCzPreLone\ $\to$ \HWXCzRunLone) and the same median $T_1$ and $T_2$ (L0 \HWXTonePreLzero\ and \HWXTwoPreLzero\,$\mu$s; L1 \HWXTonePreLone\ and \HWXTwoPreLone\,$\mu$s). Only the readout error moved (L0 \HWXRoPreLzero\ $\to$ \HWXRoRunLzero, L1 \HWXRoPreLone\ $\to$ \HWXRoRunLone). With the run-time calibration, the extended $s$ is \HWXSextRtLzero\ and \HWXSextRtLone.
+
+\emph{Reinterpretation after the second run.} The second run (Section~\ref{sec:hw-run2}) does not support the idle-dephasing account above. Dynamical decoupling, which suppresses idle dephasing, gave no detectable gain (test T1, \HWRTOneVerdict), and the DD-on circuits did not move toward the extended model (test T2, \HWRTTwoVerdict). Nor did the gap itself replicate: the same circuits on the same qubits, \HWRDaysApart\ days later, returned the optimum \HWRSessionFactor\ times as often, and the run-1 model's overestimate fell from about \HWOverFactor\ to \HWRXOverKingOff. The first run's shortfall is therefore better read as session-to-session variability that the reported calibration does not capture than as a stable property of these circuits. The verdicts of the first run are unchanged.
 
 \paragraph{The approximation ratio on hardware (exploratory)} Table~\ref{tab:hwratio} gives the ideal, pre-registered and observed approximation ratio of every circuit. Over the \HWXRatioN\ circuits, the median mitigated circuit keeps \HWXRatioRet\ of its ideal approximation ratio, and \HWXGainRet\ of its gain over the uniform distribution. It keeps \HWXPoneRet\ of its ideal per-shot $P_{\mathrm{opt}}$. The device degraded energy quality far less than ground-state sampling, as the Aer simulations of Section~\ref{sec:noise-model} anticipated.
 
@@ -149,3 +153,5 @@ Two circuits stand out, both at L0 in the tied scenario \#\HWScenTied. Most arms
 We report these as observations. F's direction matches the simulated finding that arms with wrong pins lose less to noise (Section~\ref{sec:noise-ablation}). But the size does not: in that ablation, depolarising noise raised F's $P_{\mathrm{opt}}$ only by factors of \HWAblFDepolLone--\HWAblFDepolLzero. D's case is not covered by that finding, because D has no wrong pins in this scenario. A single run per circuit cannot separate these values from run-to-run variation, and we do not claim a cause.
 
 \paragraph{Band share per level (exploratory)} The pre-registered fit pools both levels. Fitted per level ($n=\HWXBSNLevel$ each), band share gives $R^2=\HWXBSLzero$ at L0 and \HWXBSLone\ at L1. With one intercept per (level, scenario) cell (\HWXBSFEGroups\ cells) and a common slope, it gives \HWXBSFE. These fits were chosen after the data were seen and do not change the verdict of test~5.
+
+\input{sections/hardware_run2}

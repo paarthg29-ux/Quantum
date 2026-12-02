@@ -123,6 +123,244 @@ HWPreregUTC	2026-11-29 17:42:58	results/hardware/preregistration.json
 HWQpuCons	208	results/hardware/preregistration.json
 HWQpuUsedLone	27	results/hardware/exploratory/a1_calibration.json
 HWQpuUsedLzero	27	results/hardware/exploratory/a1_calibration.json
+HWRBSPctMax	99	results/hardware/run2/hw_comparison_dd.json (per-level R^2, 8 cells)
+HWRBSPctMin	95	results/hardware/run2/hw_comparison_dd.json (per-level R^2, 8 cells)
+HWRBSPooledPctMax	98	results/hardware/run2/hw_comparison_dd.json (pooled R^2, 4 device x condition fits)
+HWRBSPooledPctMin	96	results/hardware/run2/hw_comparison_dd.json (pooled R^2, 4 device x condition fits)
+HWRCalibFez	2026-12-02 13:22:04	results/hardware/run2/preregistration_dd.json
+HWRCalibLiveKing	2026-12-02 13:34:23	results/hardware/run2/preregistration_dd.json
+HWRCalibPinKing	2026-11-29 17:28:42	results/hardware/run2/preregistration_dd.json
+HWRCommitJobRec	c793cf6	git log
+HWRCommitPrereg	4c28a2e	git log
+HWRCommitScripts	c29e0ad	git log
+HWRCommitTimeJobRec	2026-12-02 15:43:11	git log
+HWRCommitTimePrereg	2026-12-02 14:30:27	git log
+HWRCommitTimeScripts	2026-12-02 15:36:17	git log
+HWRCreatedUTC	2026-12-02 13:49:48	results/hardware/run2/preregistration_dd.json
+HWRCzFezLone	141--143	results/hardware/run2/preregistration_dd.json
+HWRCzFezLzero	105	results/hardware/run2/preregistration_dd.json
+HWRCzKingLone	141--143	results/hardware/run2/preregistration_dd.json
+HWRCzKingLzero	109	results/hardware/run2/preregistration_dd.json
+HWRDDXMax	84	results/hardware/run2/preregistration_dd.json
+HWRDDXMin	70	results/hardware/run2/preregistration_dd.json
+HWRDaysApart	3	results/hardware/run2/exploratory/e1_session.json (kingston L0 execution start, run 2 - run 1, days)
+HWRIdentityMax	\ensuremath{2\times 10^{-16}}	results/hardware/run2/preregistration_dd.json
+HWRIdentityTol	\ensuremath{1\times 10^{-10}}	results/hardware/run2/preregistration_dd.json
+HWRJobFezLone	dc83ndnm9nnc73d8cdvg	results/hardware/run2/jobs.jsonl
+HWRJobFezLzero	dc83nd5pv6mc73btgavg	results/hardware/run2/jobs.jsonl
+HWRJobKingLone	dc83nckqtr3c73bdk5i0	results/hardware/run2/jobs.jsonl
+HWRJobKingLzero	dc83nc1h8vic73c8hfkg	results/hardware/run2/jobs.jsonl
+HWRJobTimeFezLone	2026-12-02 15:39:34	results/hardware/run2/jobs.jsonl
+HWRJobTimeFezLzero	2026-12-02 15:39:32	results/hardware/run2/jobs.jsonl
+HWRJobTimeKingLone	2026-12-02 15:39:30	results/hardware/run2/jobs.jsonl
+HWRJobTimeKingLzero	2026-12-02 15:39:28	results/hardware/run2/jobs.jsonl
+HWRLayoutFezLone	135, 134, 132, 133, 131, 138, 139, 153, 155, 154, 152, 151	results/hardware/run2/preregistration_dd.json
+HWRLayoutFezLzero	3, 2, 4, 16, 6, 22, 21, 23, 24, 5	results/hardware/run2/preregistration_dd.json
+HWRNCells	8	results/hardware/run2/hw_comparison_dd.json
+HWRNCircJob	44	results/hardware/run2/preregistration_dd.json
+HWRNCircTotal	176	results/hardware/run2/preregistration_dd.json
+HWRNJobs	4	results/hardware/run2/preregistration_dd.json
+HWROptFezLone	3/5	results/hardware/run2/preregistration_dd.json
+HWROptFezLzero	3/7	results/hardware/run2/preregistration_dd.json
+HWROrderSeed	20261202	results/hardware/run2/preregistration_dd.json
+HWRQpuEst	207	results/hardware/run2/preregistration_dd.json
+HWRQpuUsed	200	results/hardware/run2/exploratory/e1_calibration.json (IBM job metrics)
+HWRQpuUsedFezLone	50	results/hardware/run2/exploratory/e1_calibration.json (IBM job metrics)
+HWRQpuUsedFezLzero	50	results/hardware/run2/exploratory/e1_calibration.json (IBM job metrics)
+HWRQpuUsedKingLone	50	results/hardware/run2/exploratory/e1_calibration.json (IBM job metrics)
+HWRQpuUsedKingLzero	50	results/hardware/run2/exploratory/e1_calibration.json (IBM job metrics)
+HWRSessionFactor	1.7	results/hardware/run2/hw_comparison_dd.json (T3 median ratio, one decimal)
+HWRSessionFactorLzero	1.3	results/hardware/run2/exploratory/e1_session.json (L0 median ratio, one decimal)
+HWRTFivePredFezOff	0.964	results/hardware/run2/hw_comparison_dd.json
+HWRTFivePredFezOn	0.982	results/hardware/run2/hw_comparison_dd.json
+HWRTFivePredKingOff	0.950	results/hardware/run2/hw_comparison_dd.json
+HWRTFivePredKingOn	0.984	results/hardware/run2/hw_comparison_dd.json
+HWRTFiveRtwoFezOff	0.961	results/hardware/run2/hw_comparison_dd.json
+HWRTFiveRtwoFezOn	0.957	results/hardware/run2/hw_comparison_dd.json
+HWRTFiveRtwoKingOff	0.984	results/hardware/run2/hw_comparison_dd.json
+HWRTFiveRtwoKingOn	0.977	results/hardware/run2/hw_comparison_dd.json
+HWRTFiveRtwoRawFezOff	0.956	results/hardware/run2/hw_comparison_dd.json
+HWRTFiveRtwoRawFezOn	0.954	results/hardware/run2/hw_comparison_dd.json
+HWRTFiveRtwoRawKingOff	0.985	results/hardware/run2/hw_comparison_dd.json
+HWRTFiveRtwoRawKingOn	0.978	results/hardware/run2/hw_comparison_dd.json
+HWRTFiveThr	0.8	results/hardware/run2/analysis_plan_dd.json
+HWRTFiveVerdict	CONFIRMED	results/hardware/run2/hw_comparison_dd.json
+HWRTFourPFezOffLone	0.000	results/hardware/run2/hw_comparison_dd.json
+HWRTFourPFezOffLzero	0.001	results/hardware/run2/hw_comparison_dd.json
+HWRTFourPFezOnLone	0.001	results/hardware/run2/hw_comparison_dd.json
+HWRTFourPFezOnLzero	0.001	results/hardware/run2/hw_comparison_dd.json
+HWRTFourPKingOffLone	0.005	results/hardware/run2/hw_comparison_dd.json
+HWRTFourPKingOffLzero	0.005	results/hardware/run2/hw_comparison_dd.json
+HWRTFourPKingOnLone	0.001	results/hardware/run2/hw_comparison_dd.json
+HWRTFourPKingOnLzero	0.001	results/hardware/run2/hw_comparison_dd.json
+HWRTFourTauFezOffLone	1.00	results/hardware/run2/hw_comparison_dd.json
+HWRTFourTauFezOffLzero	0.90	results/hardware/run2/hw_comparison_dd.json
+HWRTFourTauFezOnLone	0.90	results/hardware/run2/hw_comparison_dd.json
+HWRTFourTauFezOnLzero	0.90	results/hardware/run2/hw_comparison_dd.json
+HWRTFourTauKingOffLone	0.81	results/hardware/run2/hw_comparison_dd.json
+HWRTFourTauKingOffLzero	0.81	results/hardware/run2/hw_comparison_dd.json
+HWRTFourTauKingOnLone	0.90	results/hardware/run2/hw_comparison_dd.json
+HWRTFourTauKingOnLzero	0.90	results/hardware/run2/hw_comparison_dd.json
+HWRTFourThr	0.6	results/hardware/run2/analysis_plan_dd.json
+HWRTFourVerdict	CONFIRMED	results/hardware/run2/hw_comparison_dd.json
+HWRTOneAlpha	0.01	results/hardware/run2/analysis_plan_dd.json
+HWRTOneDFez	\ensuremath{-0.045}	results/hardware/run2/hw_comparison_dd.json
+HWRTOneDKing	\ensuremath{+0.027}	results/hardware/run2/hw_comparison_dd.json
+HWRTOneDRawFez	\ensuremath{-0.049}	results/hardware/run2/hw_comparison_dd.json
+HWRTOneDRawKing	\ensuremath{+0.027}	results/hardware/run2/hw_comparison_dd.json
+HWRTOneMinP	0.005	results/hardware/run2/analysis_plan_dd.json
+HWRTOneNFez	26	results/hardware/run2/hw_comparison_dd.json
+HWRTOneNKing	25	results/hardware/run2/hw_comparison_dd.json
+HWRTOnePFez	0.50	results/hardware/run2/hw_comparison_dd.json
+HWRTOnePKing	0.15	results/hardware/run2/hw_comparison_dd.json
+HWRTOnePRawFez	0.53	results/hardware/run2/hw_comparison_dd.json
+HWRTOnePRawKing	0.15	results/hardware/run2/hw_comparison_dd.json
+HWRTOneRatioFez	0.96	results/hardware/run2/hw_comparison_dd.json
+HWRTOneRatioKing	1.03	results/hardware/run2/hw_comparison_dd.json
+HWRTOneVerdict	NOT CONFIRMED	results/hardware/run2/hw_comparison_dd.json
+HWRTOneVerdictFez	NOT CONFIRMED	results/hardware/run2/hw_comparison_dd.json
+HWRTOneVerdictKing	NOT CONFIRMED	results/hardware/run2/hw_comparison_dd.json
+HWRTSixRho	0.97	results/hardware/run2/hw_comparison_dd.json
+HWRTSixRhoRaw	0.98	results/hardware/run2/hw_comparison_dd.json
+HWRTSixVerdict	REPORTED	results/hardware/run2/hw_comparison_dd.json
+HWRTThreeHi	1.5	results/hardware/run2/analysis_plan_dd.json
+HWRTThreeLo	0.67	results/hardware/run2/analysis_plan_dd.json
+HWRTThreeMedian	1.66	results/hardware/run2/hw_comparison_dd.json
+HWRTThreeMedianRaw	1.61	results/hardware/run2/hw_comparison_dd.json
+HWRTThreeMinP	0.005	results/hardware/run2/analysis_plan_dd.json
+HWRTThreeN	42	results/hardware/run2/hw_comparison_dd.json
+HWRTThreeNRatio	19	results/hardware/run2/hw_comparison_dd.json
+HWRTThreeRho	0.86	results/hardware/run2/hw_comparison_dd.json
+HWRTThreeRhoRaw	0.87	results/hardware/run2/hw_comparison_dd.json
+HWRTThreeRhoThr	0.8	results/hardware/run2/analysis_plan_dd.json
+HWRTThreeVerdict	NOT CONFIRMED	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoLogFezLoneOff	0.38	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoLogFezLoneOn	0.24	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoLogFezLzeroOff	0.30	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoLogFezLzeroOn	0.02	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoLogKingLoneOff	0.22	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoLogKingLoneOn	0.19	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoLogKingLzeroOff	0.59	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoLogKingLzeroOn	0.08	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsFezLoneOff	0.525	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsFezLoneOn	0.429	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsFezLzeroOff	0.705	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsFezLzeroOn	0.645	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsKingLoneOff	0.593	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsKingLoneOn	0.528	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsKingLzeroOff	0.631	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsKingLzeroOn	0.661	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsRawFezLoneOff	0.458	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsRawFezLoneOn	0.376	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsRawFezLzeroOff	0.663	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsRawFezLzeroOn	0.607	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsRawKingLoneOff	0.546	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsRawKingLoneOn	0.487	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsRawKingLzeroOff	0.575	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoObsRawKingLzeroOn	0.602	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredFezLoneOff	0.359	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredFezLoneOn	0.543	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredFezLzeroOff	0.525	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredFezLzeroOn	0.635	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredKingLoneOff	0.475	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredKingLoneOn	0.637	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredKingLzeroOff	0.349	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredKingLzeroOn	0.610	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredRawFezLoneOff	0.295	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredRawFezLoneOn	0.446	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredRawFezLzeroOff	0.477	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredRawFezLzeroOn	0.578	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredRawKingLoneOff	0.426	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredRawKingLoneOn	0.571	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredRawKingLzeroOff	0.297	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoPredRawKingLzeroOn	0.519	results/hardware/run2/hw_comparison_dd.json
+HWRTTwoVerdict	NOT CONFIRMED	results/hardware/run2/hw_comparison_dd.json
+HWRTauMax	1.00	results/hardware/run2/hw_comparison_dd.json
+HWRTauMin	0.81	results/hardware/run2/hw_comparison_dd.json
+HWRXAboveCells	30	results/hardware/run2/exploratory/e5_summary.json
+HWRXAboveF	8	results/hardware/run2/exploratory/e5_summary.json
+HWRXAboveFRunOne	2	results/hardware/run2/exploratory/e5_summary.json
+HWRXAboveFRunTwo	6	results/hardware/run2/exploratory/e5_summary.json
+HWRXAboveOthersList	A 0, B 0, C-milp 1, C-oracle 0, D 1, E 2	results/hardware/run2/exploratory/e5_summary.json
+HWRXAboveOthersMax	2	results/hardware/run2/exploratory/e5_summary.json
+HWRXAboveOthersTotal	4	results/hardware/run2/exploratory/e5_summary.json
+HWRXCalExplains	no	results/hardware/run2/exploratory/e1_session.json
+HWRXCalPredMax	1.01	results/hardware/run2/exploratory/e1_session.json
+HWRXCalPredMin	0.94	results/hardware/run2/exploratory/e1_session.json
+HWRXCalPredSextLone	0.96	results/hardware/run2/exploratory/e1_session.json
+HWRXCalPredSextLzero	0.94	results/hardware/run2/exploratory/e1_session.json
+HWRXCalPredSgrLone	1.00	results/hardware/run2/exploratory/e1_session.json
+HWRXCalPredSgrLzero	1.01	results/hardware/run2/exploratory/e1_session.json
+HWRXDDNFez	26	results/hardware/run2/exploratory/e3_summary.json
+HWRXDDNKing	25	results/hardware/run2/exploratory/e3_summary.json
+HWRXDDNPool	51	results/hardware/run2/exploratory/e3_summary.json
+HWRXDriftCzOneLone	\ensuremath{1.64\times 10^{-3}}	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftCzOneLzero	\ensuremath{1.34\times 10^{-3}}	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftCzRMaxLone	1.25	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftCzRMaxLzero	2.28	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftCzRMinLone	0.85	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftCzRMinLzero	0.74	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftCzTwoLone	\ensuremath{1.65\times 10^{-3}}	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftCzTwoLzero	\ensuremath{1.44\times 10^{-3}}	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftRoOneLone	\ensuremath{5.74\times 10^{-3}}	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftRoOneLzero	\ensuremath{8.36\times 10^{-3}}	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftRoRMaxLone	2.61	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftRoRMaxLzero	1.25	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftRoRMinLone	0.64	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftRoRMinLzero	0.67	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftRoTwoLone	\ensuremath{5.86\times 10^{-3}}	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftRoTwoLzero	\ensuremath{6.47\times 10^{-3}}	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftToneOneLone	290	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftToneOneLzero	291	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftToneRMaxLone	1.89	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftToneRMaxLzero	1.90	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftToneRMinLone	0.57	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftToneRMinLzero	0.61	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftToneTwoLone	245	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftToneTwoLzero	235	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftTtwoOneLone	177	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftTtwoOneLzero	156	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftTtwoRMaxLone	1.83	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftTtwoRMaxLzero	1.78	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftTtwoRMinLone	0.40	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftTtwoRMinLzero	0.53	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftTtwoTwoLone	175	results/hardware/run2/exploratory/e1_session.json
+HWRXDriftTtwoTwoLzero	142	results/hardware/run2/exploratory/e1_session.json
+HWRXIdleFracMax	0.73	results/hardware/run2/exploratory/e3_summary.json
+HWRXIdleFracMin	0.46	results/hardware/run2/exploratory/e3_summary.json
+HWRXIdlePFez	0.72	results/hardware/run2/exploratory/e3_summary.json
+HWRXIdlePKing	0.39	results/hardware/run2/exploratory/e3_summary.json
+HWRXIdlePPool	1.00	results/hardware/run2/exploratory/e3_summary.json
+HWRXIdleRhoFez	\ensuremath{+0.07}	results/hardware/run2/exploratory/e3_summary.json
+HWRXIdleRhoKing	\ensuremath{-0.18}	results/hardware/run2/exploratory/e3_summary.json
+HWRXIdleRhoPool	\ensuremath{-0.00}	results/hardware/run2/exploratory/e3_summary.json
+HWRXOverFezOff	1.17	results/hardware/run2/exploratory/e2_simple_model.json
+HWRXOverFezOn	1.30	results/hardware/run2/exploratory/e2_simple_model.json
+HWRXOverKingOff	1.29	results/hardware/run2/exploratory/e2_simple_model.json
+HWRXOverKingOn	1.27	results/hardware/run2/exploratory/e2_simple_model.json
+HWRXOverMax	1.30	results/hardware/run2/exploratory/e2_simple_model.json
+HWRXOverMin	1.17	results/hardware/run2/exploratory/e2_simple_model.json
+HWRXOverN	17	results/hardware/run2/exploratory/e2_simple_model.json
+HWRXPulsePFez	0.52	results/hardware/run2/exploratory/e3_summary.json
+HWRXPulsePKing	0.67	results/hardware/run2/exploratory/e3_summary.json
+HWRXPulsePPool	0.96	results/hardware/run2/exploratory/e3_summary.json
+HWRXPulseRhoFez	\ensuremath{-0.13}	results/hardware/run2/exploratory/e3_summary.json
+HWRXPulseRhoKing	\ensuremath{+0.09}	results/hardware/run2/exploratory/e3_summary.json
+HWRXPulseRhoPool	\ensuremath{-0.01}	results/hardware/run2/exploratory/e3_summary.json
+HWRXRunOneUTC	2026-11-29 18:54	results/hardware/run2/exploratory/e1_session.json
+HWRXRunTwoUTC	2026-12-02 15:39	results/hardware/run2/exploratory/e1_session.json
+HWRXSessAbovePct	79	results/hardware/run2/exploratory/e1_session.json
+HWRXSessIQRHi	2.11	results/hardware/run2/exploratory/e1_session.json
+HWRXSessIQRLo	1.11	results/hardware/run2/exploratory/e1_session.json
+HWRXSessLone	1.68	results/hardware/run2/exploratory/e1_session.json
+HWRXSessLzero	1.29	results/hardware/run2/exploratory/e1_session.json
+HWRXSessMax	4.78	results/hardware/run2/exploratory/e1_session.json
+HWRXSessMin	0.22	results/hardware/run2/exploratory/e1_session.json
+HWRXSimpleSMax	1.77	results/hardware/run2/exploratory/e2_simple_model.json
+HWRXSimpleSMed	1.34	results/hardware/run2/exploratory/e2_simple_model.json
+HWRXSimpleSMin	1.15	results/hardware/run2/exploratory/e2_simple_model.json
+HWRXnsFez	24	results/hardware/run2/preregistration_dd.json
+HWRXnsKing	32	results/hardware/run2/preregistration_dd.json
 HWRankPredLone	C-milp $>$ C-oracle $>$ D $>$ B $>$ F $>$ E $>$ A	results/hardware/preregistration.json
 HWRankPredLzero	C-oracle $>$ C-milp $>$ D $>$ B $>$ A $>$ F $>$ E	results/hardware/preregistration.json
 HWReadoutLone	0.0044/0.0077	results/hardware/raw/dc679tlhdvas73bs1m20.json
@@ -366,6 +604,7 @@ RKUCTwentyTwoBand	19	results/s11_ranking.json [via make_tables.generalisation_se
 RKUCTwentyTwoN	20	results/s11_ranking.json [via make_tables.generalisation_section]
 RKUCTwentyTwoOv	19	results/s11_ranking.json [via make_tables.generalisation_section]
 RKUCTwentyTwoRatio	1	results/s11_ranking.json [via make_tables.generalisation_section]
+[table] hwrobust		paper_long/tables/hwrobust.tex, results/hardware/run2/exploratory/e4_robustness.csv, results/hardware/hw_comparison.json, results/hardware/run2/hw_comparison_dd.json
 [table] paper_long/tables/hwablation.tex		results/hardware/ablation.csv
 [table] paper_long/tables/hwmagnitude.tex		results/hardware/hw_comparison.json
 [table] paper_long/tables/hwratio.tex		results/hardware/exploratory/a2_ratio.csv

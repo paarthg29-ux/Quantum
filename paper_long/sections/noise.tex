@@ -38,7 +38,7 @@ with $g$ the ground-state degeneracy, $N_{\mathrm{CZ}}$ the transpiled CZ count,
 
 The result is two-sided.
 \begin{itemize}
-\item \textbf{Per-shot $P_{\mathrm{opt}}$: the model matches simulation.} (On the device it did not; Section~\ref{sec:hw}.) The mean absolute difference from Aer is \HWModelAerAbs, and the median relative error \HWModelAerRelMedian\%. The $s$ implied by Aer's $P_{\mathrm{opt}}$ is \HWSeffPoneLzero, \HWSeffPoneLone\ and \HWSeffPoneLtwo, against the model's \HWSmodelLzero, \HWSmodelLone\ and \HWSmodelLtwo.
+\item \textbf{Per-shot $P_{\mathrm{opt}}$: the model matches simulation.} (On the device it did not: it overestimated by about \HWOverFactor\ in the first run and \HWRXOverMin--\HWRXOverMax\ in the second; Section~\ref{sec:hw}.) The mean absolute difference from Aer is \HWModelAerAbs, and the median relative error \HWModelAerRelMedian\%. The $s$ implied by Aer's $P_{\mathrm{opt}}$ is \HWSeffPoneLzero, \HWSeffPoneLone\ and \HWSeffPoneLtwo, against the model's \HWSmodelLzero, \HWSmodelLone\ and \HWSmodelLtwo.
 \item \textbf{Approximation ratio: the model is too pessimistic.} It under-predicts Aer's ratio by \HWModelAerRatio\ on average; Aer's ratios imply $s=\HWSeffRatioMin$--\HWSeffRatioMax. Local noise moves weight to nearby low-energy states rather than to the uniform distribution, so the ratio barely degrades even where $P_{\mathrm{opt}}$ does.
 \end{itemize}
 The model is therefore a model of ground-state sampling, the quantity this paper is about, and not of energy.
