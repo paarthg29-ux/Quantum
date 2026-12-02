@@ -1,0 +1,84 @@
+{
+ "queried_utc": "2026-12-02T13:42:24+00:00",
+ "account": {
+  "usage_consumed_seconds": 56,
+  "usage_limit_seconds": 600,
+  "usage_remaining_seconds": 544,
+  "usage_period": {
+   "start_time": "2026-11-04T13:42:23.793Z",
+   "end_time": "2026-12-02T13:42:23.793Z"
+  },
+  "usage_limit_reached": false
+ },
+ "run1": {
+  "job_charges_s": [
+   27.0,
+   27.0
+  ],
+  "circuits_per_job": 23,
+  "total_s": 54.0,
+  "per_circuit_s": 1.173913043478261
+ },
+ "reserve_s": 60.0,
+ "available_s": 484.0,
+ "binding_estimate": "scaled_s",
+ "binding_reason": "run-1 measured charge per circuit; conservative rule reported, not binding (it over-predicted run 1: 208 s predicted vs 54 s charged)",
+ "full_plan": {
+  "jobs": [
+   "ibm_kingston:L0",
+   "ibm_kingston:L1",
+   "ibm_fez:L0",
+   "ibm_fez:L1"
+  ],
+  "circuits": 176,
+  "shots": 4096,
+  "scaled_s": 206.60869565217394,
+  "conservative_s": 760.896,
+  "per_job_scaled_s": {
+   "ibm_kingston:L0": 51.652173913043484,
+   "ibm_kingston:L1": 51.652173913043484,
+   "ibm_fez:L0": 51.652173913043484,
+   "ibm_fez:L1": 51.652173913043484
+  }
+ },
+ "dropped": [],
+ "chosen": {
+  "jobs": [
+   "ibm_kingston:L0",
+   "ibm_kingston:L1",
+   "ibm_fez:L0",
+   "ibm_fez:L1"
+  ],
+  "circuits": 176,
+  "shots": 4096,
+  "scaled_s": 206.60869565217394,
+  "conservative_s": 760.896,
+  "per_job_scaled_s": {
+   "ibm_kingston:L0": 51.652173913043484,
+   "ibm_kingston:L1": 51.652173913043484,
+   "ibm_fez:L0": 51.652173913043484,
+   "ibm_fez:L1": 51.652173913043484
+  }
+ },
+ "if_conservative_were_binding": {
+  "dropped": [
+   "ibm_fez:L0",
+   "ibm_fez:L1"
+  ],
+  "estimate": {
+   "jobs": [
+    "ibm_kingston:L0",
+    "ibm_kingston:L1"
+   ],
+   "circuits": 88,
+   "shots": 4096,
+   "scaled_s": 103.30434782608697,
+   "conservative_s": 380.448,
+   "per_job_scaled_s": {
+    "ibm_kingston:L0": 51.652173913043484,
+    "ibm_kingston:L1": 51.652173913043484
+   }
+  }
+ },
+ "live_guard": "h11 re-queries usage before each job and refuses a job if remaining - (scaled estimates of jobs already submitted in that invocation) - (this job's scaled estimate) < reserve"
+}

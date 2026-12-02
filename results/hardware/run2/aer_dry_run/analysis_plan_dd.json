@@ -1,0 +1,76 @@
+{
+ "title": "Pre-registered analysis plan for QGUC hardware run 2 (dynamical decoupling, replication, second device)",
+ "written_utc": "2026-12-02T13:49:48+00:00",
+ "preregistration": {
+  "file": "results/hardware/run2/preregistration_dd.json"
+ },
+ "status": "Written and committed together with the pre-registration, BEFORE any run-2 job was submitted.",
+ "rules": [
+  "Every test below is reported regardless of outcome.",
+  "No test is added, dropped, or re-thresholded after data are seen.",
+  "Any analysis not listed here is labelled EXPLORATORY wherever it is reported.",
+  "A test whose data are missing (job not run, failed, or dropped by the budget) is reported as INCOMPLETE / NOT RUN, never re-defined."
+ ],
+ "metrics": {
+  "primary": {
+   "name": "per-shot P_opt, readout-mitigated",
+   "definition": "probability mass on the exact ground state(s) after tensored readout mitigation from the SAME job's all-|0> / all-|1> calibration circuits (scripts/h6_retrieve.py confusion + mitigate: per measured physical qubit, inverse 2x2 confusion matrix; negatives clipped, renormalised)"
+  },
+  "reported_alongside": "per-shot P_opt, raw; every test is also computed on raw and printed; pass/fail on primary",
+  "shots": 4096,
+  "floor": "before any logarithm, P is floored at 0.5 / shots = 1.22e-4",
+  "conditions": "DD-off = run-1 ISA circuit; DD-on = same + ALAP X-X DD (preregistration_dd.json: dd_config)",
+  "predictions": "preregistration_dd.json predictions[device].per_circuit: pred_{off,on}_{mit,raw}"
+ },
+ "tests": [
+  {
+   "id": "T1",
+   "name": "dd_effect",
+   "primary": true,
+   "statistic": "Per device, paired over all circuits (both levels, 7 arms x 3 scenarios x 2 levels = 42): d = log(P_DD-on / P_DD-off), primary metric, restricted to circuits with P_DD-off >= 0.005. One-sided Wilcoxon signed-rank test, H1: d > 0 (scipy.stats.wilcoxon(d, alternative='greater', zero_method='wilcox')).",
+   "min_P_off": 0.005,
+   "alpha": 0.01,
+   "pass_rule": "CONFIRMED if, on ibm_kingston, median d > 0 AND one-sided Wilcoxon p < 0.01; NOT CONFIRMED otherwise. ibm_fez is computed and reported the same way (verdict reported, not part of the T1 pass rule).",
+   "report": "n eligible, median d, exp(median d), p, for both devices; raw too"
+  },
+  {
+   "id": "T2",
+   "name": "dd_closes_gap",
+   "statistic": "Per device x level x condition, implied s by least squares over the 21 circuits as run-1 test 6: s = sum(a b) / sum(a^2), a = P_ideal - u, b = P_obs - u, u = g / 2^n; primary (mitigated) and raw. Predicted s: the same estimator applied to the pre-registered predictions (mitigated: pred_*_mit; raw: pred_*_raw).",
+   "pass_rule": "CONFIRMED if s_DD-on,observed > s_DD-off,observed (mitigated) at BOTH ibm_kingston levels; NOT CONFIRMED otherwise.",
+   "report": "per device x level x condition: s_obs, s_pred, |log(s_obs / s_pred)| (each condition against its own prediction: DD-off vs s_extended, DD-on vs s_DD), mitigated and raw; ibm_fez the same."
+  },
+  {
+   "id": "T3",
+   "name": "replication",
+   "statistic": "ibm_kingston DD-off vs run 1 (results/hardware/hw_results.csv, mit_P1), per circuit (same 42 circuits, same layout, same transpiled circuits). ratio = P_run2 / P_run1 over circuits with run-1 mitigated P_opt >= 0.005 (19 of 42); Spearman rho over all 42.",
+   "min_P_run1": 0.005,
+   "interval": [
+    0.67,
+    1.5
+   ],
+   "spearman_threshold": 0.8,
+   "pass_rule": "CONFIRMED if the median ratio lies in [0.67, 1.5] AND Spearman rho >= 0.8; NOT CONFIRMED otherwise."
+  },
+  {
+   "id": "T4",
+   "name": "ranking",
+   "statistic": "Kendall tau-a between predicted (predictions.summaries.ranking[L_on].mean_predicted_mit_P1) and observed (primary metric) per-shot P_opt across the 7 arms, each arm averaged over the 3 scenarios, per level; DD-on; ibm_kingston. One-sided permutation p over all 7! orderings reported.",
+   "threshold": 0.6,
+   "pass_rule": "CONFIRMED if tau >= 0.6 at both levels (ibm_kingston, DD-on); NOT CONFIRMED otherwise. Reported also for DD-off and for ibm_fez (not part of the pass rule)."
+  },
+  {
+   "id": "T5",
+   "name": "band_share",
+   "statistic": "R^2 of the logistic least-squares fit (h2_noise_prediction.logistic_r2) of observed per-shot P_opt (primary) on x = log10(overlap0 / m_e05), ibm_kingston DD-on, pooled over L0 and L1 (42 circuits).",
+   "threshold": 0.8,
+   "pass_rule": "CONFIRMED if R^2 >= 0.8; NOT CONFIRMED otherwise. Reported also per level, for DD-off and for ibm_fez, with the pre-registered predicted R^2."
+  },
+  {
+   "id": "T6",
+   "name": "cross_device",
+   "statistic": "Spearman rho of per-circuit P_opt (primary), ibm_kingston DD-on vs ibm_fez DD-on, 42 circuits.",
+   "pass_rule": "REPORTED only (no threshold)."
+  }
+ ]
+}

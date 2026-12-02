@@ -1,0 +1,121 @@
+{
+ "observed": {
+  "n": 42,
+  "n_ratio": 19,
+  "median": 1.65550844860446,
+  "q25": 1.1116611537880856,
+  "q75": 2.1109840589784605,
+  "min": 0.21639697342888767,
+  "max": 4.782887286761821,
+  "frac_above_1": 0.7894736842105263,
+  "spearman": {
+   "rho": 0.8629254457050242,
+   "p": 2.0034989591970822e-13,
+   "n": 42
+  },
+  "per_level": {
+   "L0": 1.2930375668492853,
+   "L1": 1.6790987275942841
+  }
+ },
+ "models": {
+  "L0": {
+   "predicted_P_ratio_run2_over_run1": {
+    "s_gate_readout_raw": 1.0086078723429142,
+    "s_gate_readout_mit": 1.0086078723429142,
+    "s_extended_raw": 0.9623460876403737,
+    "s_extended_mit": 0.9394203452592367
+   },
+   "drift": {
+    "cz_error": {
+     "median_run1": 0.0013427415087991779,
+     "median_run2": 0.0014388574585178504,
+     "median_ratio": 1.0775180640555047,
+     "min_ratio": 0.7387194777128804,
+     "max_ratio": 2.2812630097667346,
+     "n": 23,
+     "n_changed": 23
+    },
+    "readout_error": {
+     "median_run1": 0.00836181640625,
+     "median_run2": 0.0064697265625,
+     "median_ratio": 0.9059083263246426,
+     "min_ratio": 0.6707317073170732,
+     "max_ratio": 1.25,
+     "n": 10,
+     "n_changed": 9
+    },
+    "T1_us": {
+     "median_run1": 290.6561041289692,
+     "median_run2": 235.47295829191808,
+     "median_ratio": 0.8163020190009836,
+     "min_ratio": 0.611902701946558,
+     "max_ratio": 1.8961382288323534,
+     "n": 15,
+     "n_changed": 15
+    },
+    "T2_us": {
+     "median_run1": 155.72929552284347,
+     "median_run2": 141.80435015752306,
+     "median_ratio": 0.9779188301081427,
+     "min_ratio": 0.5327695730260115,
+     "max_ratio": 1.7773896649175631,
+     "n": 15,
+     "n_changed": 15
+    }
+   },
+   "run1_utc": "2026-11-29T18:54:46.235984+00:00",
+   "run2_utc": "2026-12-02T15:39:30.630363+00:00"
+  },
+  "L1": {
+   "predicted_P_ratio_run2_over_run1": {
+    "s_gate_readout_raw": 0.9966171710406097,
+    "s_gate_readout_mit": 0.9966171710406097,
+    "s_extended_raw": 0.9558669573354713,
+    "s_extended_mit": 0.9602744459420908
+   },
+   "drift": {
+    "cz_error": {
+     "median_run1": 0.0016386373762576623,
+     "median_run2": 0.00165200818484465,
+     "median_ratio": 1.0373796107459357,
+     "min_ratio": 0.8500773210568011,
+     "max_ratio": 1.247881133464064,
+     "n": 20,
+     "n_changed": 20
+    },
+    "readout_error": {
+     "median_run1": 0.0057373046875,
+     "median_run2": 0.005859375,
+     "median_ratio": 0.9903846153846154,
+     "min_ratio": 0.6428571428571429,
+     "max_ratio": 2.6103896103896105,
+     "n": 12,
+     "n_changed": 11
+    },
+    "T1_us": {
+     "median_run1": 290.3225557810131,
+     "median_run2": 244.8592524244047,
+     "median_ratio": 0.813908869992704,
+     "min_ratio": 0.5656641096635406,
+     "max_ratio": 1.8894735160659841,
+     "n": 12,
+     "n_changed": 12
+    },
+    "T2_us": {
+     "median_run1": 176.5948405596116,
+     "median_run2": 174.76483840594122,
+     "median_ratio": 0.9269334962724336,
+     "min_ratio": 0.3988187438150663,
+     "max_ratio": 1.8320123260046328,
+     "n": 12,
+     "n_changed": 12
+    }
+   },
+   "run1_utc": "2026-11-29T18:54:48.092308+00:00",
+   "run2_utc": "2026-12-02T15:39:32.167531+00:00"
+  }
+ },
+ "calibration_explains": false,
+ "statement": "The reported calibration predicts at most a x1.01 change between the sessions (median over circuits, any model); observed x1.66. The reported calibration does NOT explain the difference."
+}

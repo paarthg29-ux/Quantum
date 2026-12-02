@@ -1,0 +1,81 @@
+{
+ "A": {
+  "above": 0,
+  "cells": 30,
+  "by_run": {
+   "run1": 0,
+   "run2": 0
+  },
+  "detail": []
+ },
+ "B": {
+  "above": 0,
+  "cells": 30,
+  "by_run": {
+   "run1": 0,
+   "run2": 0
+  },
+  "detail": []
+ },
+ "C-milp": {
+  "above": 1,
+  "cells": 30,
+  "by_run": {
+   "run1": 0,
+   "run2": 1
+  },
+  "detail": [
+   "run2 ibm_fez on L0 s9: obs 0.0168 ideal 0.0126 (z +2.1)"
+  ]
+ },
+ "C-oracle": {
+  "above": 0,
+  "cells": 30,
+  "by_run": {
+   "run1": 0,
+   "run2": 0
+  },
+  "detail": []
+ },
+ "D": {
+  "above": 1,
+  "cells": 30,
+  "by_run": {
+   "run1": 1,
+   "run2": 0
+  },
+  "detail": [
+   "run1 ibm_kingston off L0 s24: obs 0.0024 ideal 0.0002 (z +2.9)"
+  ]
+ },
+ "E": {
+  "above": 2,
+  "cells": 30,
+  "by_run": {
+   "run1": 1,
+   "run2": 1
+  },
+  "detail": [
+   "run1 ibm_kingston off L0 s7: obs 0.0027 ideal 0.0001 (z +3.2)",
+   "run2 ibm_fez on L0 s9: obs 0.0018 ideal 0.0004 (z +2.1)"
+  ]
+ },
+ "F": {
+  "above": 8,
+  "cells": 30,
+  "by_run": {
+   "run1": 2,
+   "run2": 6
+  },
+  "detail": [
+   "run1 ibm_kingston off L0 s7: obs 0.0684 ideal 0.0069 (z +15.6)",
+   "run1 ibm_kingston off L0 s24: obs 0.0054 ideal 0.0008 (z +4.1)",
+   "run2 ibm_kingston on L0 s9: obs 0.0099 ideal 0.0062 (z +2.4)",
+   "run2 ibm_kingston off L0 s7: obs 0.0148 ideal 0.0069 (z +4.2)",
+   "run2 ibm_kingston on L0 s7: obs 0.0103 ideal 0.0069 (z +2.2)",
+   "run2 ibm_fez on L0 s7: obs 0.0118 ideal 0.0069 (z +2.9)",
+   "run2 ibm_fez off L0 s7: obs 0.0103 ideal 0.0069 (z +2.2)",
+   "run2 ibm_fez on L1 s24: obs 0.0023 ideal 0.0006 (z +2.2)"
+  ]
+ }
+}
