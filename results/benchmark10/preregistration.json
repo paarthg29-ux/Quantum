@@ -1,0 +1,879 @@
+{
+ "title": "Generalisation of band share to the standard 10-unit UC benchmark (Kazarlis, Bakirtzis & Petridis, IEEE Trans. Power Systems 11(1), 1996)",
+ "written_utc": "2026-12-05T15:22:13+00:00",
+ "status": "written before any QAOA run on the benchmark; to be committed alone and pushed before scripts/b1_run.py, which refuses to run otherwise",
+ "rule": "All tests below are reported, whatever their outcome or sign. No threshold is changed after the data are seen. Everything not listed here is exploratory.",
+ "data": {
+  "module": "qguc/benchmarks/kazarlis10.py",
+  "units": [
+   {
+    "name": "U1",
+    "pmax": 455,
+    "pmin": 150,
+    "a": 1000.0,
+    "b": 16.19,
+    "c": 0.00048,
+    "min_up": 8,
+    "min_down": 8,
+    "hot_start": 4500,
+    "cold_start": 9000,
+    "cold_start_hours": 5,
+    "initial_status": 8
+   },
+   {
+    "name": "U2",
+    "pmax": 455,
+    "pmin": 150,
+    "a": 970.0,
+    "b": 17.26,
+    "c": 0.00031,
+    "min_up": 8,
+    "min_down": 8,
+    "hot_start": 5000,
+    "cold_start": 10000,
+    "cold_start_hours": 5,
+    "initial_status": 8
+   },
+   {
+    "name": "U3",
+    "pmax": 130,
+    "pmin": 20,
+    "a": 700.0,
+    "b": 16.6,
+    "c": 0.002,
+    "min_up": 5,
+    "min_down": 5,
+    "hot_start": 550,
+    "cold_start": 1100,
+    "cold_start_hours": 4,
+    "initial_status": -5
+   },
+   {
+    "name": "U4",
+    "pmax": 130,
+    "pmin": 20,
+    "a": 680.0,
+    "b": 16.5,
+    "c": 0.00211,
+    "min_up": 5,
+    "min_down": 5,
+    "hot_start": 560,
+    "cold_start": 1120,
+    "cold_start_hours": 4,
+    "initial_status": -5
+   },
+   {
+    "name": "U5",
+    "pmax": 162,
+    "pmin": 25,
+    "a": 450.0,
+    "b": 19.7,
+    "c": 0.00398,
+    "min_up": 6,
+    "min_down": 6,
+    "hot_start": 900,
+    "cold_start": 1800,
+    "cold_start_hours": 4,
+    "initial_status": -6
+   },
+   {
+    "name": "U6",
+    "pmax": 80,
+    "pmin": 20,
+    "a": 370.0,
+    "b": 22.26,
+    "c": 0.00712,
+    "min_up": 3,
+    "min_down": 3,
+    "hot_start": 170,
+    "cold_start": 340,
+    "cold_start_hours": 2,
+    "initial_status": -3
+   },
+   {
+    "name": "U7",
+    "pmax": 85,
+    "pmin": 25,
+    "a": 480.0,
+    "b": 27.74,
+    "c": 0.00079,
+    "min_up": 3,
+    "min_down": 3,
+    "hot_start": 260,
+    "cold_start": 520,
+    "cold_start_hours": 2,
+    "initial_status": -3
+   },
+   {
+    "name": "U8",
+    "pmax": 55,
+    "pmin": 10,
+    "a": 660.0,
+    "b": 25.92,
+    "c": 0.00413,
+    "min_up": 1,
+    "min_down": 1,
+    "hot_start": 30,
+    "cold_start": 60,
+    "cold_start_hours": 0,
+    "initial_status": -1
+   },
+   {
+    "name": "U9",
+    "pmax": 55,
+    "pmin": 10,
+    "a": 665.0,
+    "b": 27.27,
+    "c": 0.00222,
+    "min_up": 1,
+    "min_down": 1,
+    "hot_start": 30,
+    "cold_start": 60,
+    "cold_start_hours": 0,
+    "initial_status": -1
+   },
+   {
+    "name": "U10",
+    "pmax": 55,
+    "pmin": 10,
+    "a": 670.0,
+    "b": 27.79,
+    "c": 0.00173,
+    "min_up": 1,
+    "min_down": 1,
+    "hot_start": 30,
+    "cold_start": 60,
+    "cold_start_hours": 0,
+    "initial_status": -1
+   }
+  ],
+  "load_24h": [
+   700,
+   750,
+   850,
+   950,
+   1000,
+   1100,
+   1150,
+   1200,
+   1300,
+   1400,
+   1450,
+   1500,
+   1400,
+   1300,
+   1200,
+   1050,
+   1000,
+   1100,
+   1200,
+   1400,
+   1300,
+   1100,
+   900,
+   800
+  ],
+  "sources": [
+   "original: Kazarlis, Bakirtzis & Petridis 1996 (not accessible to us)",
+   "R1: P. de Mars, PhD thesis, UCL 2022, arXiv:2212.06001, Table 4.1",
+   "R2: K. Alqunun, Int. J. Adv. Appl. Sci. 5(9):18-22, 2018, Tables 1-2",
+   "R3: github.com/pwdemars/UC_GA data/, github.com/grubdragon/MILP-UC Data/"
+  ],
+  "discrepancies": [
+   {
+    "unit": "U2",
+    "field": "a",
+    "used": 970.0,
+    "R1": 970.0,
+    "R2": 917.0,
+    "R3": 970.0
+   },
+   {
+    "unit": "U10",
+    "field": "a",
+    "used": 670.0,
+    "R1": 670.0,
+    "R2": 770.0,
+    "R3": 670.0
+   }
+  ],
+  "mapping": "fixed block: output Pmax, hourly cost a + b Pmax + c Pmax^2, start-up = hot-start cost; Pmin, cold start, min up/down not used; hour -1 = benchmark initial status (U1, U2 on)"
+ },
+ "scenarios": {
+  "n_hours": 2,
+  "n_qubits": 20,
+  "windows": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "jitter": 0.02,
+  "jitter_seed": 1996,
+  "n_jitters": 2,
+  "train_windows": [
+   0,
+   2,
+   4,
+   8,
+   10,
+   12,
+   16,
+   18,
+   22
+  ],
+  "val_windows": [
+   6,
+   14,
+   20
+  ],
+  "held_windows": [
+   1,
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19,
+   21
+  ],
+  "held_scenarios": [
+   2,
+   3,
+   6,
+   7,
+   10,
+   11,
+   14,
+   15,
+   18,
+   19,
+   22,
+   23,
+   26,
+   27,
+   30,
+   31,
+   34,
+   35,
+   38,
+   39,
+   42,
+   43
+  ],
+  "held_detail": {
+   "2": {
+    "window": 1,
+    "jitter": 0,
+    "demand_mw": [
+     753.032,
+     841.438
+    ],
+    "ground": [
+     "10110001001011100000"
+    ],
+    "lp_pins": "1.000000001.0.000000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "3": {
+    "window": 1,
+    "jitter": 1,
+    "demand_mw": [
+     753.868,
+     834.215
+    ],
+    "ground": [
+     "10110100001011010100"
+    ],
+    "lp_pins": "1.000000001.0.000000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "6": {
+    "window": 3,
+    "jitter": 0,
+    "demand_mw": [
+     935.971,
+     986.141
+    ],
+    "ground": [
+     "11000001001100010000"
+    ],
+    "lp_pins": "110.000000110.000000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "7": {
+    "window": 3,
+    "jitter": 1,
+    "demand_mw": [
+     950.939,
+     981.346
+    ],
+    "ground": [
+     "11000100001100010000"
+    ],
+    "lp_pins": "110.000000110.000000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "10": {
+    "window": 5,
+    "jitter": 0,
+    "demand_mw": [
+     1082.982,
+     1149.213
+    ],
+    "ground": [
+     "11010100001111000000"
+    ],
+    "lp_pins": "11.10000001111000000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "11": {
+    "window": 5,
+    "jitter": 1,
+    "demand_mw": [
+     1117.442,
+     1149.444
+    ],
+    "ground": [
+     "11010100001111000000"
+    ],
+    "lp_pins": "11.10000001111000000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "14": {
+    "window": 7,
+    "jitter": 0,
+    "demand_mw": [
+     1189.042,
+     1282.073
+    ],
+    "ground": [
+     "11011000001101110000"
+    ],
+    "lp_pins": "1111.000001111.00000",
+    "n_ground": 1,
+    "adequate_ground": false
+   },
+   "15": {
+    "window": 7,
+    "jitter": 1,
+    "demand_mw": [
+     1199.746,
+     1280.447
+    ],
+    "ground": [
+     "11110001001111010100"
+    ],
+    "lp_pins": "1111.000001111.00000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "18": {
+    "window": 9,
+    "jitter": 0,
+    "demand_mw": [
+     1376.693,
+     1433.38
+    ],
+    "ground": [
+     "11111100001111110100"
+    ],
+    "lp_pins": "1111110000111111.000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "19": {
+    "window": 9,
+    "jitter": 1,
+    "demand_mw": [
+     1427.75,
+     1478.208
+    ],
+    "ground": [
+     "11111101001111111000"
+    ],
+    "lp_pins": "111111.0001111111.00",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "22": {
+    "window": 11,
+    "jitter": 0,
+    "demand_mw": [
+     1484.901,
+     1393.164
+    ],
+    "ground": [
+     "11111110001111110000"
+    ],
+    "lp_pins": "1111111.00111111.000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "23": {
+    "window": 11,
+    "jitter": 1,
+    "demand_mw": [
+     1479.861,
+     1403.294
+    ],
+    "ground": [
+     "11111110001111110000"
+    ],
+    "lp_pins": "1111111.00111111.000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "26": {
+    "window": 13,
+    "jitter": 0,
+    "demand_mw": [
+     1276.391,
+     1181.137
+    ],
+    "ground": [
+     "11011100001101100000"
+    ],
+    "lp_pins": "1111.000001111.00000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "27": {
+    "window": 13,
+    "jitter": 1,
+    "demand_mw": [
+     1298.347,
+     1223.798
+    ],
+    "ground": [
+     "11111000001111010000"
+    ],
+    "lp_pins": "11111000001111.00000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "30": {
+    "window": 15,
+    "jitter": 0,
+    "demand_mw": [
+     1060.2,
+     999.087
+    ],
+    "ground": [
+     "11010001001101000000"
+    ],
+    "lp_pins": "11.10000001101000000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "31": {
+    "window": 15,
+    "jitter": 1,
+    "demand_mw": [
+     1052.831,
+     999.157
+    ],
+    "ground": [
+     "11001000001101000000"
+    ],
+    "lp_pins": "11.10000001101000000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "34": {
+    "window": 17,
+    "jitter": 0,
+    "demand_mw": [
+     1090.054,
+     1191.657
+    ],
+    "ground": [
+     "11010100001101100000"
+    ],
+    "lp_pins": "11.10000001111.00000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "35": {
+    "window": 17,
+    "jitter": 1,
+    "demand_mw": [
+     1085.78,
+     1209.353
+    ],
+    "ground": [
+     "11010100001111010000"
+    ],
+    "lp_pins": "11.10000001111.00000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "38": {
+    "window": 19,
+    "jitter": 0,
+    "demand_mw": [
+     1378.803,
+     1292.388
+    ],
+    "ground": [
+     "11111100001111100000"
+    ],
+    "lp_pins": "11111100001111100000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "39": {
+    "window": 19,
+    "jitter": 1,
+    "demand_mw": [
+     1402.421,
+     1307.693
+    ],
+    "ground": [
+     "11111100001111100000"
+    ],
+    "lp_pins": "111111.0001111100000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "42": {
+    "window": 21,
+    "jitter": 0,
+    "demand_mw": [
+     1100.036,
+     898.957
+    ],
+    "ground": [
+     "11010100001100000000"
+    ],
+    "lp_pins": "11.1000000110.000000",
+    "n_ground": 1,
+    "adequate_ground": true
+   },
+   "43": {
+    "window": 21,
+    "jitter": 1,
+    "demand_mw": [
+     1117.528,
+     906.818
+    ],
+    "ground": [
+     "11001100001100000000"
+    ],
+    "lp_pins": "11.1000000110.000000",
+    "n_ground": 1,
+    "adequate_ground": true
+   }
+  }
+ },
+ "operating_point": {
+  "model": "kazarlis10",
+  "lambda_demand": 1.7782794100389228,
+  "demand_bias_mw": 30.0,
+  "lambda_switch": 0.0,
+  "calibrated_n_hours": 2,
+  "rule": "qguc.calibrate.select_operating_point(grid, plateau=1)",
+  "selection_set": {
+   "windows": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22
+   ],
+   "n": 24
+  },
+  "test_set": {
+   "windows": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21
+   ],
+   "n": 22
+  },
+  "lambda_grid": {
+   "log10_min": -4.0,
+   "log10_max": 3.5,
+   "step_decades": 0.125,
+   "n": 61
+  },
+  "bias_grid_mw": [
+   0.0,
+   10.0,
+   20.0,
+   25.0,
+   30.0,
+   35.0,
+   50.0,
+   55.0,
+   75.0,
+   95.0,
+   100.0,
+   110.0,
+   150.0,
+   200.0,
+   250.0,
+   300.0,
+   400.0
+  ],
+  "selection": {
+   "adequacy": 1.0,
+   "gap_mean": 0.0072489909336804935,
+   "gap_worst": 0.04452756513930429,
+   "match_milp": 0.4583333333333333,
+   "dyn_worst": 73557.24926056074
+  },
+  "test": {
+   "adequacy": 0.9545454545454546,
+   "gap_mean": 0.00979438251521218,
+   "gap_worst": 0.04650144045370943,
+   "match_milp": 0.4090909090909091,
+   "dyn_worst": 73366.43743910591
+  },
+  "sweep_s": 1231.0748246999974
+ },
+ "gnn": {
+  "model": "models/benchmark10/gnn_milp_kazarlis10.pt",
+  "procedure": "qguc.gnn.train unchanged, MILP labels, train/val windows, seed 0; graph: one bus per unit, no lines",
+  "heldout_accuracy": 0.8590909090909091,
+  "majority_baseline": 0.8090909090909091,
+  "load_check": {
+   "mean_abs_diff": 0.45787192368879914,
+   "committed_mw_diff": [
+    845.2629612777382,
+    745.1646990589797
+   ],
+   "load_diff_mw": [
+    750.0,
+    750.0
+   ]
+  }
+ },
+ "design": {
+  "arms_main": [
+   "A",
+   "C-milp",
+   "D",
+   "E",
+   "F"
+  ],
+  "main_eps": 0.1,
+  "main_p": [
+   1,
+   2,
+   3
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "sweep_arms": [
+   "C-milp",
+   "D",
+   "F"
+  ],
+  "sweep_eps": [
+   0.0,
+   0.05,
+   0.1,
+   0.15,
+   0.25,
+   0.35,
+   0.5
+  ],
+  "sweep_p": 1,
+  "sweep_extra": "arm A at p = 1",
+  "n_runs": 2178,
+  "scenarios": "the 22 held-out scenarios",
+  "optimiser": "COBYLA, qguc.qaoa.OptimiserSettings() defaults (rhobeg 0.5, rhoend 1e-3, cap 200 evals per parameter, patience 50 evals without +1e-4 in ratio); initial parameters from (seed, p), identical for all arms; exact sampling metrics; complex64",
+  "outcome": "P = p_ground_K1024 (probability that the best of 1024 samples is a QUBO ground state)"
+ },
+ "structural_groups_GL": {
+  "2": 0,
+  "3": 1,
+  "6": 2,
+  "7": 3,
+  "10": 4,
+  "11": 4,
+  "14": 5,
+  "15": 6,
+  "18": 7,
+  "19": 8,
+  "22": 9,
+  "23": 9,
+  "26": 10,
+  "27": 11,
+  "30": 12,
+  "31": 13,
+  "34": 14,
+  "35": 15,
+  "38": 16,
+  "39": 17,
+  "42": 18,
+  "43": 19
+ },
+ "n_structural_groups": 20,
+ "primary": {
+  "statement": "The band-share model fitted on Haryana L2 (scripts/s8_mass.py, results/s8_mass_phase1.json, p = 1, model 'ov + m_e05', coefficients unchanged) predicts P on the benchmark held-out runs.",
+  "runs": "every held-out benchmark run at p = 1 (all arms and eps of the design) with overlap0 > 0",
+  "model": "P_hat = sigmoid(b0 + b1 log10 overlap0 + b2 log10 m_e05)",
+  "coefficients": [
+   13.080541939167327,
+   3.7039519644236183,
+   -4.793649583001934
+  ],
+  "statistic": "out-of-sample R^2 = 1 - sum (P - P_hat)^2 / sum (P - mean P)^2 over those runs",
+  "threshold_r2": 0.7,
+  "verdicts": [
+   "CONFIRMED (R^2 >= 0.7)",
+   "NOT CONFIRMED (R^2 < 0.7)"
+  ]
+ },
+ "secondary": {
+  "S1": {
+   "statement": "Refit R^2 of the same model, least-squares logistic (s8_mass.fit), on the same runs >= 0.8",
+   "threshold_r2": 0.8,
+   "verdicts": [
+    "MET",
+    "NOT MET"
+   ]
+  },
+  "S2": {
+   "statement": "Band share adds to overlap: Gaussian likelihood ratio of the least-squares logistic fits 'ov' vs 'ov + m_e05' on the same runs, LR = n ln(RSS_ov / RSS_band), chi^2 with 1 df, p < 0.01",
+   "alpha": 0.01,
+   "verdicts": [
+    "MET",
+    "NOT MET"
+   ]
+  },
+  "S3": {
+   "statement": "C-milp beats D on P: eps = 0.1, per held-out scenario the mean of P over seeds 0-2 and p = 1, 2, 3 for each arm, paired difference C-milp - D, averaged within each GL structural group; 95% t interval over groups; MET if its lower bound > 0",
+   "verdicts": [
+    "MET",
+    "NOT MET",
+    "NOT TESTABLE (< 3 groups)"
+   ]
+  }
+ },
+ "wrong_pins": {
+  "statement": "Arms with >= 3 wrong pins have lower P than arms with 0 wrong pins at the same scenario.",
+  "definition": "eps = 0.1; arms that pin bits: C-milp, D, F (A and E pin none and are excluded); wrong pins = qguc.arms.frozen_bits (tau 0.1) on the raw c; for each (scenario, p) with at least one arm with >= 3 and one with 0 wrong pins, d = mean P (seed-mean) of the >= 3 arms - that of the 0 arms; d averaged over p per scenario, then within GL groups; 95% t interval over groups",
+  "verdicts": [
+   "CONFIRMED (upper bound < 0)",
+   "NOT CONFIRMED",
+   "NOT TESTABLE (< 3 groups)"
+  ]
+ },
+ "reported": {
+  "overlap_only_coefficients": [
+   6.007530126869317,
+   1.2766688251705345
+  ],
+  "phase2_coefficients": {
+   "1": [
+    12.782950606854815,
+    3.6173798445852494,
+    -4.772957900755609
+   ],
+   "2": [
+    12.4783804258994,
+    3.4766714648743386,
+    -4.791033359703534
+   ],
+   "3": [
+    13.06957971986684,
+    3.633457345322002,
+    -5.195481753134504
+   ]
+  },
+  "note": "Without threshold: the Haryana overlap-only fit applied unchanged (p = 1), and the Haryana per-depth fits (s8_mass_phase2.json) applied unchanged at eps = 0.1, p = 1, 2, 3."
+ },
+ "analysis_script": "scripts/b2_analysis.py",
+ "code": {
+  "git_head": "956398a41db50744af920cdde3e2af016a58bba4",
+  "uncommitted_qguc_changes": [
+   " M qguc/pure/circuit.py",
+   " M qguc/pure/hamiltonian.py",
+   " M qguc/pure/measure.py",
+   " M qguc/pure/optimise.py",
+   " M qguc/pure/statevector.py",
+   " M qguc/qaoa.py",
+   "?? qguc/benchmarks/"
+  ],
+  "note": "the only uncommitted change under qguc/ used by the runs is whitespace (qguc/qaoa.py, a trailing space); qguc/pure/ is not used"
+ },
+ "frozen_files_sha256": {
+  "qguc/benchmarks/kazarlis10.py": "4138229c8835bd67abd955cb8d1805f06c5b94b92bd75160edcb7c87f8420aa6",
+  "qguc/benchmarks/__init__.py": "34e883165b5504f819974e288c8b94712205cdb3f84d47b928dae68b426ca6a7",
+  "scripts/b0_calibrate.py": "52abdc5c68615fb55c581c9cf958a952967fbb62236499067df43c0310cc1cc8",
+  "scripts/b0_train_gnn.py": "4a2469614d5e42aff5456fe5eb97806195452208a3d5ab191b007cd79f6ef414",
+  "scripts/b0_preregister.py": "ec555f84b46b4eac9a4ce9ba7a121924040f933b8bdbdc49b18d35c681a7e9d5",
+  "scripts/b1_run.py": "7739d0cbb0881ded745ca51676bdf2ab23324df14cdb9b3b1064ae46e11bacb7",
+  "scripts/b2_analysis.py": "1296b03fbb6b4751b7b2c3ed04dabdc0912c6b4293dc55ccba09398f1cc2b17c",
+  "scripts/s8_mass.py": "0e0e16a9711bef0284ff8e94ac93dd4a15ed6ed5275d7fcd0c6ea6ee7204a1ea",
+  "results/benchmark10/operating_point.json": "4b83f0c0b31771de92d54434d8a6378cda31a2cdf1a6d13371a6a6e6c639f8a9",
+  "results/benchmark10/calibration.txt": "94beb4c49c33c0d5dede5c35e520eb5b22d14cad7f518de02b5a9518b2202456",
+  "results/benchmark10/gnn.txt": "42a23711852968b91d2f73f0a24de84574bfe71ea10c0cb65682f24f691355be",
+  "models/benchmark10/gnn_milp_kazarlis10.pt": "47f08ff0c4ac8e29ccb92837da7c9a8f7ac9f1e247dd5d3c1be2428693fca845",
+  "results/s8_mass_phase1.json": "d02a13d4a61eab61256cccc92faa1108b68dc86745547b666ac90156309b956c",
+  "results/s8_mass_phase2.json": "67f19fdd622832ced5711ea0e2bcd02cf0fe13db8a8b21525f5f6b0f0b763e6a",
+  "qguc/arms.py": "453cfcb71d31d8192c8c3e98e3d9b47d0613b0aec750e163b0b8fe4e7a713319",
+  "qguc/qaoa.py": "2dbe09f5d64481b9b8b3b7e77c710f12b48c0b9f232a4371a491f1436cc5620b",
+  "qguc/fastsim.py": "fb27d05db186b7e7e89afb921e928a356428483e5ef36d569650e6a78d26a94a",
+  "qguc/warmstart.py": "31e961215754985446ef6349e2fe80e7ff5357fa67b13435ed5647eeb3367a76",
+  "qguc/exact.py": "3e2365bdc7bbaf3cbdc1c9340ee2deb97f01dd4a95fe18f3dec1f2facf2f4b4c",
+  "qguc/sampling.py": "2bd338d6a58dce7ed18a5ce0d5632f32e1d7d7fff12f390899a9c3505939e436",
+  "qguc/qubo.py": "ceae90cc3db1be046c879db879f92c70f8574ddc736b5575cd76670782eb5871",
+  "qguc/instance.py": "ae12590ce04616920f899bf5f119bb5fe60a38855cddd389bbeb615b44894e39",
+  "qguc/calibrate.py": "a1cdcbb78ac134f07880c03f1c6791bac870fa3c3505757f2905b5ae8dff48e3",
+  "qguc/gnn.py": "e0474252e20013458fbbe085c8484f5bd7b919ee4c9474c2121dc37edfad10d5",
+  "qguc/repair.py": "39b4cc84b129673b8359344b620a60e2eaa9da284a3fe1f89cfbc12cc17e04cf",
+  "qguc/metrics.py": "b361c0625a607332ba0a0598bab9eaf3fe889031e976c166e3dab57ab2091a14",
+  "qguc/ising.py": "77e4b26dd360db7815c7612a053d9a81a640254ef554c2da48cb5d7aed3ce177",
+  "qguc/config.py": "8010c13f107bc2b545190561c8d25df6be4755782f09e29aa3e7a7d20aef0d78"
+ }
+}
