@@ -8,7 +8,7 @@ The results above are noise-free. Before running on hardware we asked three ques
 \subsection{Circuit construction and equivalence}
 \label{sec:noise-build}
 
-We build each circuit in Qiskit~\cite{javadi2024qiskit} from the normalised Ising form (Section~\ref{sec:ising}): $R_Y(\theta_j)$ prepares the warm state, the cost layer is $R_Z(2\gamma h_j)$ on every qubit and $R_{ZZ}(2\gamma J_{jk})$ on every coupling, the $X$ mixer is $R_X(2\beta)$, and the warm mixer on qubit $j$ is $R_Y(\theta_j)R_Z(-2\beta)R_Y(-\theta_j)$. Qiskit's little-endian statevector index equals our basis numbering, $x_j=(k\gg j)\,\&\,1$. Against the simulator of Section~\ref{sec:sim}, the worst $\max_k|\Delta P_k|$ over \HWEquivCases\ circuits (L0 and L1, every arm, the stored optimised angles) is \HWEquivWorst, against a tolerance of \HWEquivTol.
+We built each circuit in Qiskit~\cite{javadi2024qiskit} from the normalised Ising form (Section~\ref{sec:ising}): $R_Y(\theta_j)$ prepares the warm state, the cost layer is $R_Z(2\gamma h_j)$ on every qubit and $R_{ZZ}(2\gamma J_{jk})$ on every coupling, the $X$ mixer is $R_X(2\beta)$, and the warm mixer on qubit $j$ is $R_Y(\theta_j)R_Z(-2\beta)R_Y(-\theta_j)$. Qiskit's little-endian statevector index equals our basis numbering, $x_j=(k\gg j)\,\&\,1$. Against the simulator of Section~\ref{sec:sim}, the worst $\max_k|\Delta P_k|$ over \HWEquivCases\ circuits (L0 and L1, every arm, the stored optimised angles) is \HWEquivWorst, against a tolerance of \HWEquivTol.
 
 \subsection{Transpilation to IBM Heron}
 \label{sec:noise-transpile}

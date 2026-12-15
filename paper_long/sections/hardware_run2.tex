@@ -3,7 +3,7 @@
 \subsection{Second hardware run: dynamical decoupling, replication and a second device}
 \label{sec:hw-run2}
 
-The first run's exploratory analysis attributed most of the gap between predicted and observed survival to idle dephasing (Section~\ref{sec:hw-exploratory}). Dynamical decoupling (DD) suppresses idle dephasing, so the hypothesis was that DD would raise per-shot $P_{\mathrm{opt}}$ and move the implied $s$ toward the idle-aware model. The second run tested this, repeated the first run's circuits on the same qubits, and added a second device.
+The first run's exploratory analysis attributed most of the gap between predicted and observed survival to idle dephasing (Section~\ref{sec:hw-exploratory}). Dynamical decoupling (DD)~\cite{viola1999dd} suppresses idle dephasing, so the hypothesis was that DD would raise per-shot $P_{\mathrm{opt}}$ and move the implied $s$ toward the idle-aware model. The second run tested this, repeated the first run's circuits on the same qubits, and added a second device.
 
 \paragraph{Protocol} The run was pre-registered before submission. Commit \texttt{\HWRCommitPrereg} (\HWRCommitTimePrereg\ UTC) holds the circuits, layouts, DD placement, circuit order, every prediction, and the analysis plan with its six tests and pass rules. It was pushed before submission: the submission script refuses to run unless the pre-registration commit is on the remote, rebuilds every circuit, and refuses if any gate count, physical qubit, DD pulse, delay or the circuit order differs from the pre-registration.
 \begin{itemize}

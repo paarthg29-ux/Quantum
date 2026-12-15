@@ -92,10 +92,13 @@ BKSignHarN	30	results/benchmark10/exploratory.json
 BKSignHarRho	\ensuremath{+0.88}	results/benchmark10/exploratory.json
 BKSignHarTies	2	results/benchmark10/exploratory.json
 BKSignMaterial	0.01	results/benchmark10/exploratory.json
+BKSweepCmilpQuarter	0.359	results/benchmark10/analysis.json
+BKSweepCmilpTen	0.567	results/benchmark10/analysis.json
 BKSweepCmilpZero	0.690	results/benchmark10/analysis.json
 BKSweepDBest	0.604	results/benchmark10/analysis.json
 BKSweepDBestEps	0.1	results/benchmark10/analysis.json
 BKSweepDZero	0.182	results/benchmark10/analysis.json
+BKSweepEpsQuarter	0.25	results/benchmark10/analysis.json
 BKTestAdequacy	95	results/benchmark10/operating_point.json
 BKTestGapMean	0.98	results/benchmark10/operating_point.json
 BKTestGapWorst	4.7	results/benchmark10/operating_point.json

@@ -173,6 +173,9 @@ def main():
     es = an["eps_sweep"]
     mac("BKSweepCmilpZero", f3(es["C-milp"]["0.0"]), A)
     mac("BKSweepDZero", f3(es["D"]["0.0"]), A)
+    mac("BKSweepCmilpTen", f3(es["C-milp"]["0.1"]), A)
+    mac("BKSweepCmilpQuarter", f3(es["C-milp"]["0.25"]), A)
+    mac("BKSweepEpsQuarter", next(k for k in es["C-milp"] if float(k) == 0.25), A)
     best_d = max(es["D"].items(), key=lambda kv: kv[1])
     mac("BKSweepDBest", f3(best_d[1]), A)
     mac("BKSweepDBestEps", best_d[0], A)

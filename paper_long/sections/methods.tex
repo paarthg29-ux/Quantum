@@ -67,7 +67,7 @@ We also injected \ValBugN\ bugs: reversed bit order, a flipped cost-phase sign, 
 \subsection{Warm starts and arms}
 \label{sec:warm}
 
-A warm start is a vector $\mathbf c\in[0,1]^n$ of desired probabilities, regularised to $c_j\in[\varepsilon,1-\varepsilon]$ (default $\varepsilon=\EpsDefault$). With $\theta_j=2\arcsin\sqrt{c_j}$, the initial state is $|\psi_0\rangle=\bigotimes_jR_Y(\theta_j)|0\rangle$.
+A warm start is a vector $\mathbf c\in[0,1]^n$ of desired probabilities, regularised to $c_j\in[\varepsilon,1-\varepsilon]$ (default $\varepsilon=\EpsDefault$). With $\theta_j=2\arcsin\sqrt{c_j}$, the initial state is $|\psi_0\rangle=\bigotimes_jR_Y(\theta_j)|0\rangle$, as in Egger et al.~\cite{egger2021warm}.
 
 \paragraph{Mixer} Following Egger et al.~\cite{egger2021warm}, the mixer is $H_M^{(j)}=-(\cos\theta_jZ_j+\sin\theta_jX_j)$. Its ground state is exactly $|\psi_0\rangle$, whereas the $X$ mixer would pull a warm state back towards uniform. Regularisation is a correctness requirement: at $c_j\in\{0,1\}$, $H_M^{(j)}=\mp Z_j$ commutes with $H_C$, so a wrongly pinned bit can never flip, and the ground-state probability is exactly zero.
 
@@ -87,13 +87,13 @@ A warm start is a vector $\mathbf c\in[0,1]^n$ of desired probabilities, regular
 \subsection{Learned warm start}
 \label{sec:gcn}
 
-\paragraph{Model} A two-layer GCN~\cite{kipf2017gcn}, applied once per hour: logits $=\hat A\,\mathrm{ReLU}(\hat AXW_1+b_1)W_2+b_2$, with $\hat A=D^{-1/2}(A+I)D^{-1/2}$ and \GCNHidden\ hidden units. The graph places the five stations on the generator buses of the IEEE 14-bus system; blocks are adjacent if they share a bus or a line. This mapping is an assumption, not Haryana's network.
+\paragraph{Model} A two-layer GCN~\cite{kipf2017gcn}, applied once per hour: logits $=\hat A\,\mathrm{ReLU}(\hat AXW_1+b_1)W_2+b_2$, with $\hat A=D^{-1/2}(A+I)D^{-1/2}$ and \GCNHidden\ hidden units. The graph places the five stations on the generator buses of the IEEE 14-bus system~\cite{christie1993ieee14}; blocks are adjacent if they share a bus or a line. This mapping is an assumption, not Haryana's network.
 
 \paragraph{Features} The \GCNNFeatures\ node features are capacity, the cost coefficients, the hour-$-1$ state, demand in the previous, current and next hour, the hour's position, and demand over capacity.
 
 \paragraph{Labels} Labels are the MILP commitments (C-oracle: the QUBO ground states), averaged within groups of interchangeable units.
 
-\paragraph{Training} Training used BCE and Adam (learning rate \GCNLr) on \GCNNTrain/\GCNNVal\ train/validation scenarios from disjoint seeds, with default hyperparameters and no tuning anywhere. At L2 it took \GCNLabelsMilpLtwo\,s for labels and \GCNTrainMilpLtwo\,s for training (oracle labels: \GCNLabelsOracleLtwo\,s). Inference takes \GCNInferUsLtwo\,$\mu$s.
+\paragraph{Training} Training used BCE and Adam~\cite{kingma2015adam} (learning rate \GCNLr) on \GCNNTrain/\GCNNVal\ train/validation scenarios from disjoint seeds, with default hyperparameters and no tuning anywhere. At L2 it took \GCNLabelsMilpLtwo\,s for labels and \GCNTrainMilpLtwo\,s for training (oracle labels: \GCNLabelsOracleLtwo\,s). Inference takes \GCNInferUsLtwo\,$\mu$s.
 
 \paragraph{Accuracy} On held-out scenarios the mean absolute error is \GCNMaeLtwo\ (L2) and \GCNMaeLfour\ (L4), against \GCNMaeConstLtwo\ and \GCNMaeConstLfour\ for a constant predictor.
 
@@ -123,9 +123,9 @@ At $n=\NLtwo$ many scenarios share a ground state and an LP pin pattern, so outc
 
 When an arm's $\varepsilon$ is chosen on the data, we cross-validate by splitting the \emph{groups} in half, \NSplits\ times. Splitting scenarios instead leaked, because near-duplicate scenarios sat on both sides; group folds are primary.
 
-\paragraph{\NLfour\ qubits} From \LfourPool\ draws (\LfourPoolSignatures\ distinct ground-state/pin signatures) we selected \LfourNStruct\ structurally distinct instances by farthest-point sampling, each carrying its signature's population weight. They cover \LfourCoverage\% of the demand distribution, and over-represent instances where the LP pins two or more bits wrongly (\LfourSelFracTwo\% vs.\ \LfourPoolFracTwo\%). We report per-structure and reweighted means; the population frequency of hard instances comes from the census, which counted wrong pins on \NCensus\ paired draws per cell, without running QAOA.
+\paragraph{\NLfour\ qubits} From \LfourPool\ draws (\LfourPoolSignatures\ distinct ground-state/pin signatures) we selected \LfourNStruct\ structurally distinct instances by farthest-point sampling~\cite{gonzalez1985clustering}, each carrying its signature's population weight. They cover \LfourCoverage\% of the demand distribution, and over-represent instances where the LP pins two or more bits wrongly (\LfourSelFracTwo\% vs.\ \LfourPoolFracTwo\%). We report per-structure and reweighted means; the population frequency of hard instances comes from the census, which counted wrong pins on \NCensus\ paired draws per cell, without running QAOA.
 
-\paragraph{Robustness and baselines} These reuse the main scenarios: finite-shot optimisation (metrics still exact at the chosen parameters), Nelder--Mead, out-of-distribution tests of the unchanged L2 GCN, and simulated annealing on the identical QUBO, compiled with numba~\cite{lam2015numba}.
+\paragraph{Robustness and baselines} These reuse the main scenarios: finite-shot optimisation (metrics still exact at the chosen parameters), Nelder--Mead~\cite{nelder1965simplex}, out-of-distribution tests of the unchanged L2 GCN, and simulated annealing~\cite{kirkpatrick1983sa} and tabu search~\cite{glover1989tabu} on the identical QUBO, compiled with numba~\cite{lam2015numba}.
 
 \subsection{MaxCut}
 \label{sec:maxcut}
@@ -133,7 +133,7 @@ When an arm's $\varepsilon$ is chosen on the data, we cross-validate by splittin
 To test what carries over to a second problem class, we repeated the protocol on 3-regular MaxCut, $H_C=\sum_{(i,j)}Z_iZ_j$, with \MCGraphs\ random connected graphs at each of $n=\MCSizeTwelve$, \MCSizeSixteen\ and \MCSizeTwenty. The warm state, mixer, optimiser, stopping rule, $\varepsilon$ sweep, metric and initial-state features are those of the UC study, unchanged; the sources and the analysis were fixed before any run. The sources are:
 \begin{itemize}
 \item the cold start;
-\item Goemans--Williamson (GW): the SDP relaxation, with optimality certified by its dual, rounded with one random hyperplane, the cut taken as $\mathbf c$;
+\item Goemans--Williamson (GW)~\cite{goemans1995gw}: the SDP relaxation, with optimality certified by its dual, rounded with one random hyperplane, the cut taken as $\mathbf c$;
 \item GW followed by single-flip local search;
 \item the random control E;
 \item \emph{badly pinned} starts: one optimal cut with $k$ vertices flipped, $k$ from zero to four, nested along a fixed random order. With $k=0$ this is the optimum itself, used only as the zero-dose reference.

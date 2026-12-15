@@ -4,10 +4,10 @@
 \section{Results}
 \label{sec:results}
 
-\subsection{Learned warm starts sample the ground state far more reliably}
+\subsection{On the Haryana fleet, learned warm starts sample the ground state far more reliably}
 \label{sec:res-arms}
 
-At $n=\NLtwo$ and $p=1$, the learned warm starts make QAOA return an exact ground state among \KMax{} samples almost always. The LP relaxation, the merit-order heuristic and the cold start do so much less often.
+On the Haryana fleet at $n=\NLtwo$ and $p=1$, the learned warm starts make QAOA return an exact ground state among \KMax{} samples almost always. The LP relaxation, the merit-order heuristic and the cold start do so much less often.
 
 Table~\ref{tab:arms} gives the main table: \NScen\ held-out scenarios $\times$ \NSeedsMain\ seeds, $\varepsilon=\EpsMain$.
 \begin{itemize}
@@ -178,7 +178,7 @@ Band share is a diagnostic, not a predictor: computing it needs the full spectru
 
 \input{sections/benchmark}
 
-\subsection{The LP needs its regularisation tuned; the learned start does not}
+\subsection{The LP needs its regularisation tuned; on the Haryana fleet the learned start does not}
 \label{sec:res-eps}
 
 A wrong $\varepsilon$ is expensive for the LP and nearly free for the learned starts (Fig.~\ref{fig:eps}, Table~\ref{tab:eps}). Regret is the drop in group-level $P_{\KMax}$ from an arm's best $\varepsilon$.
@@ -279,7 +279,7 @@ The LP has no training distribution to fall out of, which is a genuine advantage
 \input{tables/ood}
 \end{table}
 
-\paragraph{All warm starts are equivalent on cost} The learned starts sample the ground state more often, but their best-of-\KMax operating cost is no better than the LP's. At L2, C-milp $-$ D in repaired cost gap is \GapCmilpMinusD\ percentage points \GapCmilpMinusDCI\ at the scenario level, and \GapCmilpMinusDGL\ \GapCmilpMinusDGLCI\ at the group level. At L4 it is \LfourFrzGapCmilpMinusD\ \LfourFrzGapCmilpMinusDCI\ (frozen point) and \LfourOwnGapCmilpMinusD\ \LfourOwnGapCmilpMinusDCI\ (own point). When the LP misses the ground state, it lands on a near-optimal adequate schedule.
+\paragraph{All warm starts are equivalent on cost} On the Haryana fleet the learned starts sample the ground state more often, but their best-of-\KMax operating cost is no better than the LP's. At L2, C-milp $-$ D in repaired cost gap is \GapCmilpMinusD\ percentage points \GapCmilpMinusDCI\ at the scenario level, and \GapCmilpMinusDGL\ \GapCmilpMinusDGLCI\ at the group level. At L4 it is \LfourFrzGapCmilpMinusD\ \LfourFrzGapCmilpMinusDCI\ (frozen point) and \LfourOwnGapCmilpMinusD\ \LfourOwnGapCmilpMinusDCI\ (own point). When the LP misses the ground state, it lands on a near-optimal adequate schedule.
 
 \paragraph{A classical sampler solves these instances in milliseconds} We ran simulated annealing on the identical QUBO, with every returned state's energy checked against the brute-force energy vector, compiled with numba (Table~\ref{tab:classical}, Fig.~\ref{fig:classical}).
 \begin{itemize}
@@ -289,7 +289,7 @@ The LP has no training distribution to fall out of, which is a genuine advantage
 \end{itemize}
 Only when SA is limited to the number of objective evaluations QAOA's optimiser makes (counting each expectation estimate as one evaluation, a counting generous to QAOA) does QAOA win: SA then reaches \SAPgndEvalLtwo\ and \SAPgndEvalLfour.
 
-Both classical baselines were lightly tuned on L2 scenarios, in their own favour: SA's final temperature among three options, and tabu's tenure and restart rule among six. We make no claim of quantum advantage. The contribution is what determines warm-start quality within QAOA.
+Both classical baselines were lightly tuned on L2 scenarios, in their own favour: SA's final temperature among three options, and tabu's tenure and restart rule among six. We make no claim of quantum advantage.
 
 \paragraph{On MaxCut the cold start is at ceiling} The cold start alone returns a maximum cut with probability \MCColdTwelve\ and \MCColdSixteen\ at $n=\MCSizeTwelve$ and \MCSizeSixteen, and at $n=\MCSizeTwenty$ it does better than the Goemans--Williamson start at $\varepsilon=\EpsMain$ (\MCColdTwenty\ against \MCGWTwenty): warm-starting is no advantage on that benchmark at these sizes, and only $n=\MCSizeTwenty$ discriminates between sources.
 

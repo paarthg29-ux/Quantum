@@ -34,11 +34,12 @@ Reported without a threshold: the per-depth L2 fits, applied unchanged at $\vare
 
 \paragraph{Exploratory} The following results were not pre-registered:
 \begin{itemize}
-\item \textbf{Overlap matters more here.} On this benchmark overlap alone explains most of the variance, unlike on the Haryana fleet ($R^2=\BSRtwoOverlap$). Band mass adds less, but significantly.
+\item \textbf{Overlap matters more here.} On this benchmark overlap alone explains most of the variance, unlike on the Haryana fleet ($R^2=\BSRtwoOverlap$). Band mass adds less, but the gain is significant (S2).
 \item \textbf{The LP ties the learned start.} At $\varepsilon=\BKEpsMain$ and $p=1$, the LP reaches $P_{\KMax}=\BKPgndD$ and C-milp \BKPgndCmilp. At $p=\BKPMax$ the values are \BKPgndDThree\ and \BKPgndCmilpThree. Merit order reaches \BKPgndF, the cold start \BKPgndA\ and the random control \BKPgndE.
 \item \textbf{Wrong pins.} The learned start pins fewer bits wrongly than the LP (\BKWrongCmilp\ against \BKWrongD\ per instance; merit order \BKWrongF). Here this does not give it a higher $P_{\KMax}$.
 \item \textbf{Band share still picks the winner.} On each held-out scenario we compared the sign of the band-share difference between C-milp and D (overlap$/m_5$ at $p=1$, $\varepsilon=\BKEpsMain$) with the sign of their $P_{\KMax}$ difference. The signs agree on \BKSignBenchAgree\ of \BKSignBenchN\ scenarios, and the two differences have Spearman correlation \BKSignBenchRho. On the Haryana L2 held-out scenarios they agree on \BKSignHarAgree\ of \BKSignHarN, with \BKSignHarTies\ ties and \BKSignHarDisagree\ disagreements (Spearman \BKSignHarRho). Restricted to scenarios where $P_{\KMax}$ differs by at least \BKSignMaterial, they agree on \BKSignBenchMatAgree\ of \BKSignBenchMatN\ and \BKSignHarMatAgree\ of \BKSignHarMatN.
 \item \textbf{Without regularisation} ($\varepsilon=0$), the LP drops to \BKSweepDZero, and C-milp reaches \BKSweepCmilpZero.
+\item \textbf{The learned start is sensitive to $\varepsilon$ here.} Its $P_{\KMax}$ is \BKSweepCmilpZero\ at $\varepsilon=0$, \BKSweepCmilpTen\ at $\varepsilon=\BKEpsMain$ and \BKSweepCmilpQuarter\ at $\varepsilon=\BKSweepEpsQuarter$, unlike on the Haryana fleet, where its regret is at most \RegretMaxCmilp\ (Section~\ref{sec:res-eps}).
 \end{itemize}
 
 On a standard benchmark it was not fitted on, the band-share curve transfers. The learned start's advantage over the LP does not.
