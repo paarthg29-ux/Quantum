@@ -1,0 +1,114 @@
+BKBias	30	results/benchmark10/operating_point.json
+BKCpuH	58	results/benchmark10/analysis.json
+BKDepthRtwoOne	0.922	results/benchmark10/analysis.json
+BKDepthRtwoThree	0.917	results/benchmark10/analysis.json
+BKDepthRtwoTwo	0.925	results/benchmark10/analysis.json
+BKDiscAltTen	770	results/benchmark10/preregistration.json
+BKDiscAltTwo	917	results/benchmark10/preregistration.json
+BKDiscUsedTen	670	results/benchmark10/preregistration.json
+BKDiscUsedTwo	970	results/benchmark10/preregistration.json
+BKEpsMain	0.1	results/benchmark10/preregistration.json
+BKGnnAcc	0.859	results/benchmark10/gnn.json
+BKGnnBase	0.809	results/benchmark10/gnn.json
+BKGroups	20	results/benchmark10/preregistration.json
+BKHeldScenarios	22	results/benchmark10/preregistration.json
+BKHeldWindows	11	results/benchmark10/preregistration.json
+BKHours	2	results/benchmark10/preregistration.json
+BKInadequateGround	1	results/benchmark10/preregistration.json
+BKJitterPct	2	results/benchmark10/preregistration.json
+BKJitters	2	results/benchmark10/preregistration.json
+BKLambda	1.78	results/benchmark10/operating_point.json
+BKNDiscrepancies	2	results/benchmark10/preregistration.json
+BKNEps	7	results/benchmark10/preregistration.json
+BKNMissing	0	results/benchmark10/analysis.json
+BKNRuns	2178	results/benchmark10/analysis.json
+BKNRunsPlanned	2178	results/benchmark10/preregistration.json
+BKPMax	3	results/benchmark10/preregistration.json
+BKPgndA	0.010	results/benchmark10/analysis.json (mean_P, p = 1, eps = 0.1)
+BKPgndAThree	0.019	results/benchmark10/analysis.json (mean_P, p = 3, eps = 0.1)
+BKPgndCmilp	0.567	results/benchmark10/analysis.json (mean_P, p = 1, eps = 0.1)
+BKPgndCmilpThree	0.603	results/benchmark10/analysis.json (mean_P, p = 3, eps = 0.1)
+BKPgndD	0.604	results/benchmark10/analysis.json (mean_P, p = 1, eps = 0.1)
+BKPgndDThree	0.612	results/benchmark10/analysis.json (mean_P, p = 3, eps = 0.1)
+BKPgndE	0.009	results/benchmark10/analysis.json (mean_P, p = 1, eps = 0.1)
+BKPgndEThree	0.012	results/benchmark10/analysis.json (mean_P, p = 3, eps = 0.1)
+BKPgndF	0.372	results/benchmark10/analysis.json (mean_P, p = 1, eps = 0.1)
+BKPgndFThree	0.391	results/benchmark10/analysis.json (mean_P, p = 3, eps = 0.1)
+BKPreregCommit	eef37ee	git log results/benchmark10/preregistration.json
+BKPreregSha	a0fa3a2db3fe	results/benchmark10/preregistration.json (sha256, first 12 hex)
+BKPrimMAE	0.091	results/benchmark10/analysis.json
+BKPrimN	1464	results/benchmark10/analysis.json
+BKPrimNZero	54	results/benchmark10/analysis.json
+BKPrimOverlapRtwo	0.349	results/benchmark10/analysis.json
+BKPrimResidA	\ensuremath{+0.003}	results/benchmark10/analysis.json
+BKPrimResidCmilp	\ensuremath{-0.097}	results/benchmark10/analysis.json
+BKPrimResidD	\ensuremath{-0.082}	results/benchmark10/analysis.json
+BKPrimResidE	\ensuremath{-0.006}	results/benchmark10/analysis.json
+BKPrimResidF	\ensuremath{-0.104}	results/benchmark10/analysis.json
+BKPrimResidWarmMax	0.104	results/benchmark10/analysis.json
+BKPrimResidWarmMin	0.082	results/benchmark10/analysis.json
+BKPrimRtwo	0.846	results/benchmark10/analysis.json
+BKPrimThreshold	0.7	results/benchmark10/preregistration.json
+BKPrimVerdict	CONFIRMED	results/benchmark10/analysis.json
+BKQubits	20	results/benchmark10/preregistration.json
+BKSOneCoefBand	\ensuremath{-2.92}	results/benchmark10/analysis.json
+BKSOneCoefOv	3.39	results/benchmark10/analysis.json
+BKSOneRtwo	0.983	results/benchmark10/analysis.json
+BKSOneThreshold	0.8	results/benchmark10/preregistration.json
+BKSOneVerdict	MET	results/benchmark10/analysis.json
+BKSThreeCI	\ensuremath{[-0.192,\,+0.225]}	results/benchmark10/analysis.json
+BKSThreeCITwo	\ensuremath{[-0.19,\,+0.23]}	results/benchmark10/analysis.json
+BKSThreeLosses	14	results/benchmark10/analysis.json
+BKSThreeMean	\ensuremath{+0.017}	results/benchmark10/analysis.json
+BKSThreeN	20	results/benchmark10/analysis.json
+BKSThreeScenCI	\ensuremath{[-0.222,\,+0.182]}	results/benchmark10/analysis.json
+BKSThreeScenMean	\ensuremath{-0.020}	results/benchmark10/analysis.json
+BKSThreeScenN	22	results/benchmark10/analysis.json
+BKSThreeVerdict	NOT MET	results/benchmark10/analysis.json
+BKSThreeWins	8	results/benchmark10/analysis.json
+BKSTwoAlpha	0.01	results/benchmark10/preregistration.json
+BKSTwoLR	1029	results/benchmark10/analysis.json
+BKSTwoOvRtwo	0.966	results/benchmark10/analysis.json
+BKSTwoP	\ensuremath{10^{-225}}	results/benchmark10/analysis.json
+BKSTwoVerdict	MET	results/benchmark10/analysis.json
+BKScenarios	46	results/benchmark10/preregistration.json
+BKSeeds	3	results/benchmark10/preregistration.json
+BKSelAdequacy	100	results/benchmark10/operating_point.json
+BKSelGapMean	0.72	results/benchmark10/operating_point.json
+BKSelGapWorst	4.5	results/benchmark10/operating_point.json
+BKSelN	24	results/benchmark10/operating_point.json
+BKSignBenchAgree	22	results/benchmark10/exploratory.json
+BKSignBenchDisagree	0	results/benchmark10/exploratory.json
+BKSignBenchMatAgree	18	results/benchmark10/exploratory.json
+BKSignBenchMatN	18	results/benchmark10/exploratory.json
+BKSignBenchN	22	results/benchmark10/exploratory.json
+BKSignBenchRho	\ensuremath{+0.81}	results/benchmark10/exploratory.json
+BKSignBenchTies	0	results/benchmark10/exploratory.json
+BKSignHarAgree	28	results/benchmark10/exploratory.json
+BKSignHarDisagree	0	results/benchmark10/exploratory.json
+BKSignHarMatAgree	8	results/benchmark10/exploratory.json
+BKSignHarMatN	8	results/benchmark10/exploratory.json
+BKSignHarN	30	results/benchmark10/exploratory.json
+BKSignHarRho	\ensuremath{+0.88}	results/benchmark10/exploratory.json
+BKSignHarTies	2	results/benchmark10/exploratory.json
+BKSignMaterial	0.01	results/benchmark10/exploratory.json
+BKSweepCmilpZero	0.690	results/benchmark10/analysis.json
+BKSweepDBest	0.604	results/benchmark10/analysis.json
+BKSweepDBestEps	0.1	results/benchmark10/analysis.json
+BKSweepDZero	0.182	results/benchmark10/analysis.json
+BKTestAdequacy	95	results/benchmark10/operating_point.json
+BKTestGapMean	0.98	results/benchmark10/operating_point.json
+BKTestGapWorst	4.7	results/benchmark10/operating_point.json
+BKTrainWindows	9	results/benchmark10/preregistration.json
+BKUnits	10	results/benchmark10/preregistration.json
+BKValWindows	3	results/benchmark10/preregistration.json
+BKWCI	\ensuremath{[-0.78,\,-0.25]}	results/benchmark10/analysis.json
+BKWGroups	9	results/benchmark10/analysis.json
+BKWMean	\ensuremath{-0.51}	results/benchmark10/analysis.json
+BKWScen	10	results/benchmark10/analysis.json
+BKWVerdict	CONFIRMED	results/benchmark10/analysis.json
+BKWallH	2.7	results/benchmark10/analysis.json
+BKWindows	23	results/benchmark10/preregistration.json
+BKWrongCmilp	0.41	results/benchmark10/runs.jsonl (mean n_pinned_wrong, eps 0.1, p = 1)
+BKWrongD	1.82	results/benchmark10/runs.jsonl
+BKWrongF	3.41	results/benchmark10/runs.jsonl
