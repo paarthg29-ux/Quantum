@@ -1,0 +1,10 @@
+[
+ {
+  "started": 1797322019.4981441,
+  "finished": 1797331768.3180966,
+  "wall_s": 9748.819952964783,
+  "jobs": 176,
+  "workers": 14,
+  "prereg_commit": "eef37eecce154a8d08900a17910596bb9e0c56b9"
+ }
+]

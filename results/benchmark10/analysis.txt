@@ -1,0 +1,37 @@
+2178 runs (0 of the pre-registered tasks missing); held-out scenarios 22; GL groups 20
+
+PRIMARY: Haryana L2 band-share fit [13.081, 3.704, -4.794] applied unchanged to 1464 held-out runs at p = 1: R^2 = 0.846 (threshold 0.7) -> CONFIRMED
+  mean |error| 0.091; observed - predicted by arm: A +0.003, C-milp -0.097, D -0.082, E -0.006, F -0.104
+  (reported) Haryana overlap-only fit applied unchanged: R^2 = 0.349
+S1: refit on the benchmark, R^2 = 0.983 (coef [11.259, 3.391, -2.922]; threshold 0.8) -> MET
+S2: overlap alone R^2 = 0.966; + band mass R^2 = 0.983; LR = 1028.9, p = 9.53e-226 (alpha 0.01) -> MET
+S3: C-milp - D in P (eps 0.1, mean over seeds and p = 1-3): 20 GL groups, +0.017 [-0.192, +0.225] -> NOT MET; scenario level (22): -0.020 [-0.222, +0.182], C-milp better/tie/worse [8, 0, 14]
+W: P(arms with >= 3 wrong pins) - P(arms with 0), same scenario: 10 scenarios, 9 GL groups, -0.514 [-0.783, -0.245] -> CONFIRMED
+
+REPORTED (pre-registered, no threshold): Haryana fits per depth (s8_mass_phase2.json) at eps = 0.1:
+  p = 1: 330 runs, R^2 = 0.922
+  p = 2: 330 runs, R^2 = 0.925
+  p = 3: 330 runs, R^2 = 0.917
+
+EXPLORATORY
+  mean P (over held-out scenarios and seeds) at eps = 0.1:
+          A: p1 0.010  p2 0.017  p3 0.019
+     C-milp: p1 0.567  p2 0.596  p3 0.603
+          D: p1 0.604  p2 0.612  p3 0.612
+          E: p1 0.009  p2 0.013  p3 0.012
+          F: p1 0.372  p2 0.393  p3 0.391
+  mean final gain g at eps = 0.1:
+          A: p1 0.693  p2 0.839  p3 0.861
+     C-milp: p1 0.864  p2 0.913  p3 0.920
+          D: p1 0.885  p2 0.937  p3 0.942
+          E: p1 0.699  p2 0.803  p3 0.829
+          F: p1 0.879  p2 0.928  p3 0.934
+  eps sweep, p = 1, mean P:
+     C-milp: 0:0.690  0.05:0.588  0.1:0.567  0.15:0.529  0.25:0.359  0.35:0.143  0.5:0.010
+          D: 0:0.182  0.05:0.563  0.1:0.604  0.15:0.603  0.25:0.486  0.35:0.219  0.5:0.010
+          F: 0:0.372  0.05:0.372  0.1:0.372  0.15:0.402  0.25:0.304  0.35:0.126  0.5:0.010
+  wrong pins per arm (held-out scenarios): C-milp mean 0.41, D mean 1.82, F mean 3.41
+  S3 per depth (scenario level): p1 -0.037; p2 -0.015; p3 -0.009
+  mean initial features at p = 1 by arm: A ov -6.02 m_e05 -0.79 P 0.010; C-milp ov -4.18 m_e05 -0.35 P 0.412; D ov -3.88 m_e05 -0.37 P 0.432; E ov -7.43 m_e05 -0.88 P 0.009; F ov -4.47 m_e05 -0.33 P 0.280
+  run wall time 2.71 h
+  summed per-run time 58.2 CPU-h

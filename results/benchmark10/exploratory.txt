@@ -1,0 +1,4 @@
+EXPLORATORY (not pre-registered): does sign(band share C-milp - D) predict sign(P_1024 C-milp - D)?
+(p = 1, eps = 0.1, band share = overlap0 / m_e05)
+  benchmark (Kazarlis 10-unit): 22 held-out scenarios; sign agrees 22, disagrees 0, ties 0; with |dP| >= 0.01: 18 of 18; Spearman(dBS, dP) = +0.814 (p = 4.12e-06, n = 22)
+  Haryana L2: 30 held-out scenarios; sign agrees 28, disagrees 0, ties 2; with |dP| >= 0.01: 8 of 8; Spearman(dBS, dP) = +0.883 (p = 1.01e-10, n = 30)

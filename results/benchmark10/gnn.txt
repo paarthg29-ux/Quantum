@@ -1,0 +1,17 @@
+Kazarlis 10 units x 2 h; train 18, val 6, held-out 22 scenarios; MILP labels in 57.6 s
+trained in 275.3 s: best epoch 646 of 1048, val BCE 0.4026; adjacency = identity: True
+held-out accuracy (threshold 0.5), mean |c - label|, majority-class baseline, per unit (both hours):
+    U1: acc 1.000  mae 0.012  base 1.000
+    U2: acc 1.000  mae 0.013  base 1.000
+    U3: acc 0.818  mae 0.347  base 0.568
+    U4: acc 0.750  mae 0.372  base 0.727
+    U5: acc 0.614  mae 0.372  base 0.523
+    U6: acc 0.727  mae 0.341  base 0.659
+    U7: acc 0.977  mae 0.234  base 0.909
+    U8: acc 0.727  mae 0.322  base 0.727
+    U9: acc 0.977  mae 0.131  base 0.977
+   U10: acc 1.000  mae 0.121  base 1.000
+  ALL : acc 0.859  mae 0.227  base 0.809
+load conditioning (window 0 vs window 10, unjittered): mean |dc| = 0.458; expected committed MW rises by [845, 745] for load +[750, 750] -> PASS
+timing (1 thread): features + forward 15858 us
+saved models/benchmark10/gnn_milp_kazarlis10.pt
